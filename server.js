@@ -1,7 +1,7 @@
 import express from "express";
 import helmet from "helmet";
 import path from "node:path";
-import { createCipheriv, randomBytes } from "node:crypto";
+import { createCipheriv, createHash, randomBytes } from "node:crypto";
 import { fileURLToPath } from "node:url";
 
 const app = express();
@@ -241,6 +241,51 @@ app.delete("/api/bots/:id", async (req, res) => {
   } catch {
     return res.status(502).json({ error: "Falha ao excluir a aplicação." });
   }
+});
+
+
+function hashApiKey(value) {
+  return createHash("sha256").update(value, "utf8").digest("hex");
+}
+const API_KEY_SCOPES = ["bots:read", "bots:write", "runtime:control"];
+app.get("/api/keys", async (req, res) => {
+  if (!configured(res)) return;
+  try {
+    const session = await currentUser(req, res); if (!session) return;
+    const result = await supabase("/rest/v1/api_credentials?select=id,label,key_prefix,scopes,last_used_at,expires_at,revoked_at,created_at&owner_id=eq." + encodeURIComponent(session.user.id) + "&order=created_at.desc", { token: session.token });
+    return res.status(result.status).json(result.ok ? { keys: result.data || [] } : { error: "Não foi possível listar as chaves." });
+  } catch { return res.status(502).json({ error: "Falha ao listar as chaves." }); }
+});
+app.post("/api/keys", async (req, res) => {
+  if (!configured(res)) return;
+  try {
+    const session = await currentUser(req, res); if (!session) return;
+    const label = typeof req.body?.label === "string" ? req.body.label.trim().slice(0, 60) : "Integração IA";
+    const key = "nct_live_" + randomBytes(32).toString("base64url");
+    const scopes = Array.isArray(req.body?.scopes) ? [...new Set(req.body.scopes)].filter(s => API_KEY_SCOPES.includes(s)) : ["bots:read", "bots:write", "runtime:control"];
+    if (!scopes.includes("bots:read")) scopes.unshift("bots:read");
+    const result = await supabase("/rest/v1/api_credentials", {
+      method: "POST", token: session.token,
+      body: { owner_id: session.user.id, label: label || "Integração IA", key_hash: hashApiKey(key), key_prefix: key.slice(0, 16), scopes },
+      prefer: "return=representation"
+    });
+    if (!result.ok) return res.status(result.status).json({ error: "Não foi possível criar a chave. Verifique a configuração do banco." });
+    return res.status(201).json({ key, credential: result.data?.[0] });
+  } catch { return res.status(502).json({ error: "Falha ao criar a chave." }); }
+});
+app.delete("/api/keys/:id", async (req, res) => {
+  if (!configured(res)) return;
+  try {
+    const session = await currentUser(req, res); if (!session) return;
+    const id = String(req.params.id || "");
+    if (!/^[0-9a-f-]{36}$/i.test(id)) return res.status(400).json({ error: "ID de chave inválido." });
+    const result = await supabase("/rest/v1/api_credentials?id=eq." + encodeURIComponent(id) + "&owner_id=eq." + encodeURIComponent(session.user.id), {
+      method: "PATCH", token: session.token, body: { revoked_at: new Date().toISOString() }, prefer: "return=representation"
+    });
+    if (!result.ok) return res.status(result.status).json({ error: "Não foi possível revogar a chave." });
+    if (!result.data?.length) return res.status(404).json({ error: "Chave não encontrada." });
+    return res.json({ revoked: true });
+  } catch { return res.status(502).json({ error: "Falha ao revogar a chave." }); }
 });
 
 app.get("*", (_req, res) => res.sendFile(path.join(root, "public", "index.html")));
