@@ -98,16 +98,27 @@ async function loadBots() {
     if (emptyState) emptyState.hidden = bots.length > 0;
     for (const target of [document.querySelector("#botList"), document.querySelector("#routeBotList")].filter(Boolean)) {
       target.innerHTML = "";
-      if (!bots.length) { const p = document.createElement("p"); p.className = "muted-empty"; p.textContent = "Nenhuma aplicação cadastrada ainda."; target.append(p); }
+      if (!bots.length && target.id !== "botList") {
+        const p = document.createElement("p"); p.className = "muted-empty"; p.textContent = "Nenhuma aplicação cadastrada ainda."; target.append(p);
+      }
       for (const bot of bots) {
-        const item = document.createElement("div"); item.className = "bot-item";
-        const info = document.createElement("div"), name = document.createElement("b"), meta = document.createElement("small"), status = document.createElement("span");
-        name.textContent = bot.name; meta.textContent = (bot.runtime || "node") + " · " + (bot.status || "stopped");
-        status.className = "route-state pending"; status.textContent = bot.status === "running" ? "ONLINE" : "PARADO";
-        info.append(name, meta); item.append(info, status); item.style.cursor = "pointer"; item.addEventListener("click", () => render("app:" + bot.id)); target.append(item);
+        const item = document.createElement("button"); item.type = "button"; item.className = "bot-item";
+        const info = document.createElement("span"); info.className = "dash-bot-project";
+        const name = document.createElement("b"); name.textContent = bot.name;
+        const meta = document.createElement("small"); meta.textContent = "ID " + String(bot.id).slice(0, 8);
+        info.append(name, meta);
+        const runtime = document.createElement("span"); runtime.className = "dash-bot-runtime"; runtime.textContent = (bot.runtime || "node").toUpperCase();
+        const status = document.createElement("span"); status.className = "route-state " + (bot.status === "running" ? "ready" : "pending");
+        status.textContent = bot.status === "running" ? "ONLINE" : "PARADO";
+        item.append(info, runtime, status);
+        item.addEventListener("click", () => render("app:" + bot.id));
+        target.append(item);
       }
     }
-  } catch (error) { const target = document.querySelector("#routeBotList") || document.querySelector("#botList"); if (target) target.textContent = error.message; }
+  } catch (error) {
+    const target = document.querySelector("#routeBotList") || document.querySelector("#botList");
+    if (target) target.textContent = error.message;
+  }
 }
 async function loadStoragePage() {
   const select = document.querySelector("#zipBotSelect");
@@ -187,6 +198,8 @@ async function refreshHealth() {
     const data = await fetch("/api/health", { cache: "no-store" }).then(r => r.json());
     const a = document.querySelector("#apiStatus"), b = document.querySelector("#databaseStatus"), e = document.querySelector("#engineStatus");
     if (a) a.textContent = data.ok ? "Online" : "Indisponível";
+    const dashApi = document.querySelector("#dashApiStatus");
+    if (dashApi) dashApi.textContent = data.ok ? "Online" : "Indisponível";
     if (b) b.textContent = data.database === "configured" ? "Conectado" : "Não configurado";
     if (e) e.textContent = data.executor === "ready" ? "Online" : "Não conectado";
   } catch {}
