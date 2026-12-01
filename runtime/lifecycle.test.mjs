@@ -57,7 +57,7 @@ test("restarts an existing sandbox", async () => {
     ...f,
     job: { ...f.job, action: "restart" },
     files: {},
-    instance: { bot_id: f.bot.id, owner_id: f.bot.owner_id, provider_sandbox_id: "existing-1", state: "running" },
+    instance: { bot_id: f.bot.id, owner_id: f.bot.owner_id, provider_instance_id: "existing-1", state: "running" },
   });
   assert.ok(f.calls.some(([name, id]) => name === "restart" && id === "existing-1"));
 });
@@ -68,7 +68,7 @@ test("stops an existing sandbox", async () => {
     ...f,
     job: { ...f.job, action: "stop" },
     files: {},
-    instance: { bot_id: f.bot.id, owner_id: f.bot.owner_id, provider_sandbox_id: "existing-1", state: "running" },
+    instance: { bot_id: f.bot.id, owner_id: f.bot.owner_id, provider_instance_id: "existing-1", state: "running" },
   });
   assert.equal(result.status, "stopped");
   assert.ok(f.calls.some(([name, id]) => name === "stop" && id === "existing-1"));
@@ -78,7 +78,7 @@ test("reads bounded logs and redacts credentials", async () => {
   const f = fixture();
   const logs = await readBotLogs({
     bot: f.bot,
-    instance: { provider_sandbox_id: "existing-1" },
+    instance: { provider_instance_id: "existing-1" },
     adapter: f.adapter,
     tail: 9999,
   });
