@@ -1678,7 +1678,8 @@
         const config = await response.json();
         if (!response.ok || !config.url || !config.publishableKey) throw new Error('A autenticação ainda não está configurada no servidor.');
         const redirectTo = window.location.origin + window.location.pathname;
-        const authorizeUrl = new URL(config.url.replace(/\\/$/, '') + '/auth/v1/authorize');
+        const baseUrl = config.url.endsWith('/') ? config.url.slice(0, -1) : config.url;
+        const authorizeUrl = new URL(baseUrl + '/auth/v1/authorize');
         authorizeUrl.searchParams.set('provider', 'discord');
         authorizeUrl.searchParams.set('redirect_to', redirectTo);
         authorizeUrl.searchParams.set('apikey', config.publishableKey);
