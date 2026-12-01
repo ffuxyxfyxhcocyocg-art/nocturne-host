@@ -65,10 +65,24 @@
   <article class="stat-card"><div class="stat-head"><span>IMPLANTAÇÕES</span><b class="stat-icon violet">⇧</b></div><strong>0</strong><small>Nenhuma implantação registrada</small><a href="#deployments">Ver implantações <span>→</span></a></article>
  </section>
  <section class="overview-bottom">
-  <article class="panel applications-panel" id="applications"><div class="panel-heading"><div><div class="section-eyebrow">WORKSPACE</div><h2>Suas aplicações</h2><p>Seus bots e serviços aparecerão nesta área.</p></div><button id="addBtn">＋ Nova aplicação</button></div><div class="empty"><div class="empty-symbol">☾</div><h3>Seu próximo projeto começa aqui</h3><p>Adicione uma aplicação quando o motor de execução estiver configurado e pronto para receber bots com segurança.</p><span class="tag">EXECUTOR NÃO CONECTADO</span></div></article>
+  <article class="panel applications-panel" id="applications"><div class="panel-heading"><div><div class="section-eyebrow">WORKSPACE</div><h2>Suas aplicações</h2><p>Seus bots e serviços aparecerão nesta área.</p></div><button id="addBtn">＋ Nova aplicação</button></div><div id="accountPanel" style="margin:18px 0;padding:18px;border:1px solid #30313a;border-radius:14px;background:#15161c">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><div class="section-eyebrow">CONTA NOCTURNE</div><h3 id="accountTitle" style="margin:5px 0">Entre para conectar seu ambiente</h3><p id="accountMessage" style="margin:0;color:#9b9ca8">Suas aplicações serão salvas na sua conta.</p></div><button id="logoutBtn" type="button" style="display:none">Sair</button></div>
+  <form id="authForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:15px">
+   <input id="authEmail" type="email" autocomplete="email" placeholder="Seu e-mail" required style="padding:12px;border:1px solid #383944;border-radius:9px;background:#101116;color:#fff;min-width:0">
+   <input id="authPassword" type="password" autocomplete="current-password" placeholder="Senha (mínimo 8 caracteres)" minlength="8" required style="padding:12px;border:1px solid #383944;border-radius:9px;background:#101116;color:#fff;min-width:0">
+   <div style="display:flex;gap:8px;flex-wrap:wrap"><button id="loginBtn" type="submit">Entrar</button><button id="signupBtn" type="button" class="secondary">Criar conta</button></div>
+  </form>
+  <form id="botForm" style="display:none;gap:10px;grid-template-columns:1fr auto auto;margin-top:15px">
+   <input id="botName" type="text" maxlength="80" placeholder="Nome da aplicação" required style="padding:12px;border:1px solid #383944;border-radius:9px;background:#101116;color:#fff;min-width:0">
+   <select id="botRuntime" style="padding:12px;border:1px solid #383944;border-radius:9px;background:#101116;color:#fff"><option value="node">Node.js</option><option value="python">Python</option></select>
+   <button type="submit">＋ Adicionar</button>
+  </form>
+  <div id="botList" style="display:grid;gap:8px;margin-top:14px"></div>
+ </div>
+ <div class="empty"><div class="empty-symbol">☾</div><h3>Seu próximo projeto começa aqui</h3><p>Adicione uma aplicação quando o motor de execução estiver configurado e pronto para receber bots com segurança.</p><span class="tag">EXECUTOR NÃO CONECTADO</span></div></article>
   <article class="panel platform-panel" id="resources"><div class="panel-heading"><div><div class="section-eyebrow">SISTEMA</div><h2>Status da plataforma</h2><p>Condição dos serviços principais.</p></div><span class="live-dot"></span></div>
    <div class="service-row"><span><i class="service-ok"></i><span><b>Painel web</b><small>Interface hospedada</small></span></span><strong id="apiStatus">Verificando…</strong></div>
-   <div class="service-row"><span><i class="service-wait"></i><span><b>Motor de bots</b><small>Execução de processos</small></span></span><strong id="engineStatus">Pendente</strong></div>
+   <div class="service-row"><span><i class="service-ok"></i><span><b>Banco de dados</b><small>Supabase · contas e aplicações</small></span></span><strong id="databaseStatus">Verificando…</strong></div>\n   <div class="service-row"><span><i class="service-wait"></i><span><b>Motor de bots</b><small>Execução de processos</small></span></span><strong id="engineStatus">Pendente</strong></div>
    <div class="service-row"><span><i class="service-wait"></i><span><b>Armazenamento</b><small>Arquivos das aplicações</small></span></span><strong>Não conectado</strong></div>
   </article>
  </section>
