@@ -13,11 +13,11 @@ The Supabase API can register bot metadata, store text files, and enqueue start/
 - `worker.mjs`: Supabase queue poller, heartbeat, lease renewal, retry handling.
 - `lifecycle.mjs`: per-bot create/start/stop/restart orchestration and log redaction.
 - `lifecycle.test.mjs` and `worker.test.mjs`: fake-provider tests for upload handoff, start, logs, stop, restart, ownership checks, and queue completion.
-- `Dockerfile`: non-root worker image.
+- `Dockerfile`: non-root worker image (build context: repository root).
 - `migrations/001_job_leases.sql`: lease/retry migration, applied and verified in Supabase.
 - The existing `bot_runtime_instances` table is reused; its live schema was inspected and the worker maps to `provider_instance_id`, `provider`, `desired_state`, and `status`.
 
-The latest GitHub Actions run on this branch passed all 15 runtime tests. These are unit tests with a fake adapter, not end-to-end infrastructure tests.
+The latest GitHub Actions run on this branch passed all 15 runtime tests at the last verified commit. New worker hardening changes are awaiting CI. These are unit tests with a fake adapter, not end-to-end infrastructure tests.
 
 ## Required worker environment
 
@@ -54,7 +54,7 @@ The lease/retry migration `runtime/migrations/001_job_leases.sql` has been appli
 
 - Railway Free: $1 monthly usage credit; services can remain active while continuously communicating, but the credit and resource ceilings are too small to promise a multi-bot service.
 - Render Free: free web services sleep after 15 minutes without inbound traffic; standalone background workers are not free.
-- Hostless is a candidate for a small always-on control-plane worker: its published free allowance is shared across the account (0.5 vCPU and 1 GiB RAM), with usage above the allowance billable. Verify the account's billing mode and hard-stop controls before creating anything. It is not itself a per-bot sandbox provider.
+- Hostless is a candidate for a small always-on control-plane worker: its published free allowance is shared across the account (0.5 vCPU, 1 GiB RAM, and 512 MiB database storage). Usage above the pool is billable; resource limits are not a guaranteed maximum invoice. Do not add a payment method or create resources without the account owner's review. It is not itself a per-bot sandbox provider. Its VM sandbox product is separately priced (smallest published VM $4.50/month), so it is not a free bot-isolation solution.
 - Oracle Cloud Always Free offers VM resources but requires payment-card identity verification and can reclaim idle instances; it is not a suitable zero-payment assumption for this project.
 
 No provider has been integrated or end-to-end tested. A free worker host does not automatically provide isolated bot sandboxes.
