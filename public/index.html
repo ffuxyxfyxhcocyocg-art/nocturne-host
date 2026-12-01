@@ -27,9 +27,9 @@
               border: '#262140',
               text: '#f5f3ff',
               muted: '#9b95b8',
-              violet: '#8b5cf6',
-              purple: '#a855f7',
-              indigo: '#6366f1',
+              violet: '#ef4444',
+              purple: '#dc2626',
+              indigo: '#991b1b',
             }
           }
         }
@@ -48,36 +48,36 @@
     }
     .nocturne-nebula {
       background-image:
-        radial-gradient(ellipse 75% 45% at 50% -10%, rgba(139, 92, 246, 0.22), transparent 65%),
-        radial-gradient(circle at 12% 35%, rgba(99, 102, 241, 0.12), transparent 45%),
-        radial-gradient(circle at 88% 72%, rgba(168, 85, 247, 0.14), transparent 50%),
+        radial-gradient(ellipse 75% 45% at 50% -10%, rgba(239, 68, 68, 0.22), transparent 65%),
+        radial-gradient(circle at 12% 35%, rgba(153, 27, 27, 0.12), transparent 45%),
+        radial-gradient(circle at 88% 72%, rgba(220, 38, 38, 0.14), transparent 50%),
         linear-gradient(180deg, #07060d 0%, #050508 100%);
     }
     .noc-glass {
       background: rgba(17, 15, 29, 0.74);
-      border: 1px solid rgba(139, 92, 246, 0.2);
+      border: 1px solid rgba(239, 68, 68, 0.2);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       box-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.78), inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
     }
     .noc-glass-hover:hover {
-      border-color: rgba(168, 85, 247, 0.42);
+      border-color: rgba(220, 38, 38, 0.42);
       background: rgba(24, 21, 41, 0.84);
     }
     .noc-gradient-btn {
-      background: linear-gradient(135deg, #8b5cf6 0%, #a855f7 50%, #6366f1 100%);
-      box-shadow: 0 4px 20px -4px rgba(139, 92, 246, 0.55);
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 50%, #991b1b 100%);
+      box-shadow: 0 4px 20px -4px rgba(239, 68, 68, 0.55);
       transition: all 0.2s ease;
     }
     .noc-gradient-btn:hover {
       filter: brightness(1.08);
-      box-shadow: 0 6px 26px -2px rgba(168, 85, 247, 0.75);
+      box-shadow: 0 6px 26px -2px rgba(220, 38, 38, 0.75);
     }
     .nav-item-active {
-      background: linear-gradient(90deg, rgba(139, 92, 246, 0.2) 0%, rgba(99, 102, 241, 0.08) 100%);
+      background: linear-gradient(90deg, rgba(239, 68, 68, 0.2) 0%, rgba(153, 27, 27, 0.08) 100%);
       color: #f5f3ff !important;
-      border-color: rgba(168, 85, 247, 0.38) !important;
-      box-shadow: inset 2px 0 0 0 #a855f7;
+      border-color: rgba(220, 38, 38, 0.38) !important;
+      box-shadow: inset 2px 0 0 0 #dc2626;
     }
     ::-webkit-scrollbar {
       width: 6px;
@@ -94,21 +94,21 @@
       background: #3d3469;
     }
     .pulse-violet {
-      box-shadow: 0 0 0 0 rgba(168, 85, 247, 0.75);
+      box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.75);
       animation: pulseViolet 2s infinite;
     }
     @keyframes pulseViolet {
-      0% { box-shadow: 0 0 0 0 rgba(168, 85, 247, 0.7); }
-      70% { box-shadow: 0 0 0 6px rgba(168, 85, 247, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(168, 85, 247, 0); }
+      0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.7); }
+      70% { box-shadow: 0 0 0 6px rgba(220, 38, 38, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
     }
     .cdn-dots-pattern {
-      background-image: radial-gradient(rgba(168, 85, 247, 0.28) 1.2px, transparent 1.2px);
+      background-image: radial-gradient(rgba(220, 38, 38, 0.28) 1.2px, transparent 1.2px);
       background-size: 16px 16px;
     }
   </style>
 </head>
-<body class="nocturne-nebula min-h-screen text-[#f5f3ff] antialiased selection:bg-purple-500/30 selection:text-purple-100">
+<body class="nocturne-nebula min-h-screen text-[#f5f3ff] antialiased selection:bg-red-500/30 selection:text-red-100">
 
   <!-- Toast Notification Container (no alert()) -->
   <div id="toastContainer" class="fixed top-4 right-4 z-[70] flex flex-col gap-2 pointer-events-none"></div>
@@ -123,15 +123,15 @@
       <div class="flex h-16 items-center justify-between border-b border-[#262140]/80 px-4">
         <button onclick="navigate('visao-geral')" class="flex items-center gap-2.5 text-left focus:outline-none group">
           <!-- Nocturne 4-point Orbital Star Emblem -->
-          <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-purple-500/35 bg-gradient-to-br from-purple-600/25 via-indigo-600/20 to-transparent shadow-inner">
+          <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-red-500/35 bg-gradient-to-br from-red-600/25 via-red-800/20 to-transparent shadow-inner">
             <svg class="h-6 w-6 transition-transform duration-300 group-hover:scale-110" viewBox="0 0 64 64" fill="none" aria-hidden="true">
               <path d="M32 5C34.7 20.6 43.4 29.3 59 32C43.4 34.7 34.7 43.4 32 59C29.3 43.4 20.6 34.7 5 32C20.6 29.3 29.3 20.6 32 5Z" fill="url(#nocStarGrad)" />
-              <ellipse cx="32" cy="32" rx="25" ry="8.5" transform="rotate(-24 32 32)" stroke="rgba(192,132,252,0.65)" stroke-width="1.6" />
+              <ellipse cx="32" cy="32" rx="25" ry="8.5" transform="rotate(-24 32 32)" stroke="rgba(252,165,165,0.65)" stroke-width="1.6" />
               <defs>
                 <linearGradient id="nocStarGrad" x1="5" y1="5" x2="59" y2="59" gradientUnits="userSpaceOnUse">
                   <stop stop-color="#ffffff" />
-                  <stop offset="0.5" stop-color="#c084fc" />
-                  <stop offset="1" stop-color="#6366f1" />
+                  <stop offset="0.5" stop-color="#fca5a5" />
+                  <stop offset="1" stop-color="#991b1b" />
                 </linearGradient>
               </defs>
             </svg>
@@ -139,7 +139,7 @@
           <div>
             <div class="flex items-center gap-1.5">
               <span class="text-[15px] font-black tracking-[0.14em] text-white">NOCTURNE</span>
-              <span class="rounded bg-purple-500/20 border border-purple-400/30 px-1.5 py-0.2 font-mono text-[9px] font-bold text-purple-300">CLOUD</span>
+              <span class="rounded bg-red-500/20 border border-red-400/30 px-1.5 py-0.2 font-mono text-[9px] font-bold text-red-300">CLOUD</span>
             </div>
             <p class="font-mono text-[9px] uppercase tracking-[0.18em] text-[#9b95b8]">PENSE • HOSPEDE • ESCALE</p>
           </div>
@@ -204,10 +204,10 @@
               </svg>
               <span>CDN</span>
             </span>
-            <span class="rounded-md bg-purple-500/20 border border-purple-400/35 px-1.5 py-0.5 text-[9px] font-bold tracking-wider text-purple-200">NOVO</span>
+            <span class="rounded-md bg-red-500/20 border border-red-400/35 px-1.5 py-0.5 text-[9px] font-bold tracking-wider text-red-200">NOVO</span>
           </button>
 
-          <div onclick="showToast('Nocturne Object Storage (S3) entra em beta privado em breve.', 'info')" class="flex w-full cursor-not-allowed items-center justify-between rounded-xl px-3 py-2 text-[13px] font-medium text-[#5e587a]">
+          <div onclick="showToast('Nocturne Object Storage (S3) entra em beta privado em breve.', 'info')" class="flex w-full cursor-not-allowed items-center justify-between rounded-xl px-3 py-2 text-[13px] font-medium text-[#7a5858]">
             <span class="flex items-center gap-2.5">
               <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
                 <path d="M21 8v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8" />
@@ -216,7 +216,7 @@
               </svg>
               <span>Object storage</span>
             </span>
-            <span class="rounded-md bg-[#131122] border border-[#221d38] px-1.5 py-0.5 text-[9px] font-semibold tracking-wider text-[#6e678f]">EM BREVE</span>
+            <span class="rounded-md bg-[#131122] border border-[#381d1d] px-1.5 py-0.5 text-[9px] font-semibold tracking-wider text-[#8f6767]">EM BREVE</span>
           </div>
         </nav>
 
@@ -302,19 +302,19 @@
         </button>
 
         <div onclick="showToast('Clusters Nocturne (NEBULA-01, VOID-EU, AETHER-BR) 100% operacionais.', 'success')" class="flex cursor-pointer items-center gap-2.5 rounded-xl px-2.5 py-1.5 text-[12.5px] font-medium text-[#9b95b8] hover:bg-[#181529] hover:text-[#f5f3ff] transition-colors">
-          <span class="h-2 w-2 rounded-full bg-[#a855f7] pulse-violet"></span>
+          <span class="h-2 w-2 rounded-full bg-[#dc2626] pulse-violet"></span>
           <span>Tudo operacional</span>
         </div>
 
         <!-- User Footer Card -->
-        <button onclick="openPlansModal()" class="mt-1 flex w-full items-center justify-between rounded-xl border border-purple-500/25 bg-[#131122] px-3 py-2.5 text-left hover:border-purple-400/50 hover:bg-[#1a1630] transition-all">
+        <button onclick="openPlansModal()" class="mt-1 flex w-full items-center justify-between rounded-xl border border-red-500/25 bg-[#131122] px-3 py-2.5 text-left hover:border-red-400/50 hover:bg-[#1a1630] transition-all">
           <div class="flex items-center gap-2.5 min-w-0">
-            <div class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-purple-600 to-indigo-600 text-xs font-extrabold text-white shadow">
+            <div class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-red-600 to-red-800 text-xs font-extrabold text-white shadow">
               M
             </div>
             <div class="min-w-0">
               <div id="sidebarUserName" class="truncate text-[13px] font-bold text-[#f5f3ff]">Mestre</div>
-              <div id="sidebarUserPlan" class="text-[11px] font-mono text-purple-300/80">Nocturne Free</div>
+              <div id="sidebarUserPlan" class="text-[11px] font-mono text-red-300/80">Nocturne Free</div>
             </div>
           </div>
           <svg class="h-4 w-4 shrink-0 text-[#9b95b8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -341,8 +341,8 @@
 
           <!-- Workspace Switcher Dropdown -->
           <div class="relative">
-            <button id="workspaceBtn" onclick="toggleWorkspaceMenu()" class="flex items-center gap-2 rounded-xl border border-purple-500/20 bg-[#110f1d] px-2.5 py-1.5 font-semibold text-[#f5f3ff] hover:border-purple-400/45 transition-colors">
-              <span class="flex h-5 w-5 items-center justify-center rounded-md bg-purple-500/25 text-[11px] font-extrabold text-purple-300">✦</span>
+            <button id="workspaceBtn" onclick="toggleWorkspaceMenu()" class="flex items-center gap-2 rounded-xl border border-red-500/20 bg-[#110f1d] px-2.5 py-1.5 font-semibold text-[#f5f3ff] hover:border-red-400/45 transition-colors">
+              <span class="flex h-5 w-5 items-center justify-center rounded-md bg-red-500/25 text-[11px] font-extrabold text-red-300">✦</span>
               <span id="headerWorkspaceName">Mestre</span>
               <svg class="h-3.5 w-3.5 text-[#9b95b8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M7 15l5 5 5-5" />
@@ -354,19 +354,19 @@
               <div class="px-2.5 py-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#9b95b8]">Workspaces Nocturne</div>
               <button onclick="selectWorkspace('Mestre', 'Nocturne Free')" class="flex w-full items-center justify-between rounded-xl bg-[#181529] px-2.5 py-2 text-left text-xs text-white">
                 <span class="flex items-center gap-2">
-                  <span class="flex h-5 w-5 items-center justify-center rounded bg-purple-500/25 font-bold text-purple-300">✦</span>
+                  <span class="flex h-5 w-5 items-center justify-center rounded bg-red-500/25 font-bold text-red-300">✦</span>
                   <span class="font-semibold">Mestre</span>
                 </span>
-                <span class="rounded bg-purple-500/20 px-1.5 py-0.5 font-mono text-[10px] text-purple-300">Free</span>
+                <span class="rounded bg-red-500/20 px-1.5 py-0.5 font-mono text-[10px] text-red-300">Free</span>
               </button>
               <button onclick="openPlansModal(); toggleWorkspaceMenu();" class="mt-1 flex w-full items-center gap-2 rounded-xl px-2.5 py-2 text-left text-xs text-[#9b95b8] hover:bg-[#181529] hover:text-white">
-                <span class="flex h-5 w-5 items-center justify-center rounded border border-dashed border-purple-400/40 text-xs text-purple-300">+</span>
+                <span class="flex h-5 w-5 items-center justify-center rounded border border-dashed border-red-400/40 text-xs text-red-300">+</span>
                 <span>Criar novo cluster (Singularity)</span>
               </button>
             </div>
           </div>
 
-          <span class="text-[#3f3766]">/</span>
+          <span class="text-[#663737]">/</span>
 
           <!-- Dynamic Breadcrumb Trail -->
           <div id="breadcrumbTrail" class="flex items-center gap-2 font-medium text-[#f5f3ff]">
@@ -376,7 +376,7 @@
 
         <!-- Right Quick Action -->
         <div class="flex items-center gap-2.5">
-          <button onclick="openPlansModal()" class="hidden md:inline-flex items-center gap-1.5 rounded-xl border border-purple-400/30 bg-purple-500/10 px-3 py-1.5 text-xs font-semibold text-purple-200 hover:bg-purple-500/20 transition-colors">
+          <button onclick="openPlansModal()" class="hidden md:inline-flex items-center gap-1.5 rounded-xl border border-red-400/30 bg-red-500/10 px-3 py-1.5 text-xs font-semibold text-red-200 hover:bg-red-500/20 transition-colors">
             <span>✦ Premium</span>
           </button>
           <button onclick="navigate('criar-aplicacao')" class="noc-gradient-btn inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold text-white">
@@ -406,17 +406,17 @@
   <div id="supportWidget" class="noc-glass fixed bottom-20 right-5 z-50 hidden w-80 rounded-2xl shadow-2xl overflow-hidden">
     <div class="flex items-center justify-between border-b border-[#262140] bg-[#181529] px-4 py-3">
       <div class="flex items-center gap-2">
-        <span class="h-2.5 w-2.5 rounded-full bg-[#a855f7] pulse-violet"></span>
+        <span class="h-2.5 w-2.5 rounded-full bg-[#dc2626] pulse-violet"></span>
         <span class="text-xs font-bold text-white">Nocturne Core Assistant</span>
       </div>
       <button onclick="toggleSupportWidget(false)" class="text-[#9b95b8] hover:text-white text-sm">✕</button>
     </div>
     <div class="p-4 space-y-3 text-xs">
-      <div class="rounded-xl border border-purple-500/20 bg-[#181529]/90 p-3 text-[#e9d5ff]">
+      <div class="rounded-xl border border-red-500/20 bg-[#181529]/90 p-3 text-[#fee2e2]">
         Olá, <strong class="text-white">Mestre</strong>! Todos os nós Nocturne estão operacionais. Como posso ajudar com suas aplicações hoje?
       </div>
       <div class="flex gap-2">
-        <input id="supportInput" type="text" placeholder="Digite sua mensagem..." class="flex-1 rounded-xl border border-[#262140] bg-[#0a0912] px-3 py-2 text-xs text-white placeholder-[#9b95b8] focus:border-purple-400 focus:outline-none" onkeydown="if(event.key==='Enter') sendSupportMsg()" />
+        <input id="supportInput" type="text" placeholder="Digite sua mensagem..." class="flex-1 rounded-xl border border-[#262140] bg-[#0a0912] px-3 py-2 text-xs text-white placeholder-[#9b95b8] focus:border-red-400 focus:outline-none" onkeydown="if(event.key==='Enter') sendSupportMsg()" />
         <button onclick="sendSupportMsg()" class="noc-gradient-btn rounded-xl px-3 py-2 font-semibold text-white">Enviar</button>
       </div>
     </div>
@@ -435,9 +435,9 @@
           <button onclick="closeConsoleModal()" class="rounded-lg p-1 text-[#9b95b8] hover:text-white">✕</button>
         </div>
       </div>
-      <div id="consoleOutput" class="h-72 overflow-y-auto bg-[#07060d] p-4 font-mono text-xs leading-relaxed text-[#e9d5ff] space-y-1"></div>
+      <div id="consoleOutput" class="h-72 overflow-y-auto bg-[#07060d] p-4 font-mono text-xs leading-relaxed text-[#fee2e2] space-y-1"></div>
       <div class="flex items-center gap-2 border-t border-[#262140] bg-[#141124] p-3">
-        <span class="font-mono text-xs text-purple-400">✦</span>
+        <span class="font-mono text-xs text-red-400">✦</span>
         <input id="consoleCmdInput" type="text" placeholder="Enviar comando para o container (ex: status, restart, node -v)..." class="flex-1 bg-transparent font-mono text-xs text-white placeholder-[#9b95b8] focus:outline-none" onkeydown="if(event.key==='Enter') runConsoleCommand()" />
         <button onclick="runConsoleCommand()" class="noc-gradient-btn rounded-lg px-3 py-1.5 text-xs font-semibold text-white">Executar</button>
       </div>
@@ -451,8 +451,8 @@
         <h3 class="text-sm font-bold text-white">Importar arquivo .env</h3>
         <button onclick="closeEnvPasteModal()" class="text-[#9b95b8] hover:text-white">✕</button>
       </div>
-      <p class="mt-1 text-xs text-[#9b95b8]">Cole o conteúdo do seu arquivo <code class="font-mono text-white">.env</code> no formato <code class="font-mono text-purple-300">CHAVE=VALOR</code> (uma por linha).</p>
-      <textarea id="envRawTextarea" rows="6" placeholder="DISCORD_TOKEN=seu_token_aqui&#10;MONGO_URI=mongodb+srv://...&#10;NODE_ENV=production" class="mt-3 w-full rounded-xl border border-[#262140] bg-[#0a0912] p-3 font-mono text-xs text-white placeholder-[#5e587a] focus:border-purple-400 focus:outline-none"></textarea>
+      <p class="mt-1 text-xs text-[#9b95b8]">Cole o conteúdo do seu arquivo <code class="font-mono text-white">.env</code> no formato <code class="font-mono text-red-300">CHAVE=VALOR</code> (uma por linha).</p>
+      <textarea id="envRawTextarea" rows="6" placeholder="DISCORD_TOKEN=seu_token_aqui&#10;MONGO_URI=mongodb+srv://...&#10;NODE_ENV=production" class="mt-3 w-full rounded-xl border border-[#262140] bg-[#0a0912] p-3 font-mono text-xs text-white placeholder-[#7a5858] focus:border-red-400 focus:outline-none"></textarea>
       <div class="mt-4 flex justify-end gap-2">
         <button onclick="closeEnvPasteModal()" class="rounded-xl border border-[#262140] bg-[#181529] px-3.5 py-2 text-xs font-medium text-[#9b95b8] hover:text-white">Cancelar</button>
         <button onclick="importEnvVariables()" class="noc-gradient-btn rounded-xl px-4 py-2 text-xs font-bold text-white">Importar variáveis</button>
@@ -465,9 +465,9 @@
     <div class="noc-glass my-8 w-full max-w-4xl rounded-3xl p-5 lg:p-6 shadow-2xl">
       <div class="flex items-start justify-between border-b border-[#262140] pb-4">
         <div>
-          <span class="rounded-md bg-purple-500/20 border border-purple-400/35 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-purple-300">Nocturne Tiers</span>
+          <span class="rounded-md bg-red-500/20 border border-red-400/35 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-red-300">Nocturne Tiers</span>
           <h2 class="mt-1.5 text-lg font-bold text-white">Escale suas aplicações na rede Nocturne</h2>
-          <p class="text-xs text-[#9b95b8]">Desbloqueie mais memória RAM dedicada, subdomínios <code class="text-purple-300">.nocturne.app</code>, projetos e bancos gerenciados.</p>
+          <p class="text-xs text-[#9b95b8]">Desbloqueie mais memória RAM dedicada, subdomínios <code class="text-red-300">.nocturne.app</code>, projetos e bancos gerenciados.</p>
         </div>
         <button onclick="closePlansModal()" class="rounded-xl p-1.5 text-[#9b95b8] hover:bg-[#181529] hover:text-white">✕</button>
       </div>
@@ -481,7 +481,7 @@
               <span class="rounded bg-[#262140] px-2 py-0.5 font-mono text-[10px] text-[#9b95b8]">Atual</span>
             </div>
             <div class="mt-3 text-2xl font-extrabold text-white">R$ 0<span class="text-xs font-normal text-[#9b95b8]">/mês</span></div>
-            <ul class="mt-4 space-y-2 text-xs text-[#c4b5fd]/80">
+            <ul class="mt-4 space-y-2 text-xs text-[#fecaca]/80">
               <li>• 300 MB de RAM total</li>
               <li>• 0.25 vCPU compartilhado</li>
               <li>• Deploy via ZIP e GitHub</li>
@@ -492,42 +492,42 @@
         </div>
 
         <!-- Nocturne Eclipse -->
-        <div class="flex flex-col justify-between rounded-2xl border border-indigo-400/40 bg-[#151226] p-4">
+        <div class="flex flex-col justify-between rounded-2xl border border-red-500/40 bg-[#151226] p-4">
           <div>
             <div class="flex items-center justify-between">
-              <span class="text-sm font-bold text-indigo-300">Eclipse</span>
-              <span class="rounded bg-indigo-500/20 px-2 py-0.5 font-mono text-[10px] font-semibold text-indigo-300">Popular</span>
+              <span class="text-sm font-bold text-red-300">Eclipse</span>
+              <span class="rounded bg-red-700/20 px-2 py-0.5 font-mono text-[10px] font-semibold text-red-300">Popular</span>
             </div>
             <div class="mt-3 text-2xl font-extrabold text-white">R$ 4,99<span class="text-xs font-normal text-[#9b95b8]">/mês</span></div>
-            <ul class="mt-4 space-y-2 text-xs text-[#e9d5ff]">
+            <ul class="mt-4 space-y-2 text-xs text-[#fee2e2]">
               <li>• 1 GB de RAM dedicada</li>
               <li>• Até 2 vCPUs NVMe</li>
               <li>• Reinício automático 24/7</li>
               <li>• Prioridade na fila de build</li>
             </ul>
           </div>
-          <button onclick="selectPlan('Eclipse', 1024)" class="mt-5 w-full rounded-xl bg-indigo-500 py-2 text-xs font-bold text-white hover:bg-indigo-400 transition-colors">Selecionar Eclipse</button>
+          <button onclick="selectPlan('Eclipse', 1024)" class="mt-5 w-full rounded-xl bg-red-700 py-2 text-xs font-bold text-white hover:bg-red-500 transition-colors">Selecionar Eclipse</button>
         </div>
 
         <!-- Nocturne Nebula -->
-        <div class="flex flex-col justify-between rounded-2xl border border-purple-400/45 bg-[#17132b] p-4">
+        <div class="flex flex-col justify-between rounded-2xl border border-red-400/45 bg-[#2b1313] p-4">
           <div>
             <div class="flex items-center justify-between">
-              <span class="text-sm font-bold text-purple-300">Nebula</span>
+              <span class="text-sm font-bold text-red-300">Nebula</span>
             </div>
             <div class="mt-3 text-2xl font-extrabold text-white">R$ 19,90<span class="text-xs font-normal text-[#9b95b8]">/mês</span></div>
-            <ul class="mt-4 space-y-2 text-xs text-[#e9d5ff]">
+            <ul class="mt-4 space-y-2 text-xs text-[#fee2e2]">
               <li>• 4 GB de RAM dedicada</li>
               <li>• Subdomínios .nocturne.app</li>
               <li>• Snapshots ilimitados</li>
               <li>• Suporte prioritário</li>
             </ul>
           </div>
-          <button onclick="selectPlan('Nebula', 4096)" class="mt-5 w-full rounded-xl bg-purple-500 py-2 text-xs font-bold text-white hover:bg-purple-400 transition-colors">Selecionar Nebula</button>
+          <button onclick="selectPlan('Nebula', 4096)" class="mt-5 w-full rounded-xl bg-red-500 py-2 text-xs font-bold text-white hover:bg-red-400 transition-colors">Selecionar Nebula</button>
         </div>
 
         <!-- Nocturne Singularity -->
-        <div class="flex flex-col justify-between rounded-2xl border border-fuchsia-400/50 bg-gradient-to-b from-[#1e1738] to-[#131024] p-4">
+        <div class="flex flex-col justify-between rounded-2xl border border-fuchsia-400/50 bg-gradient-to-b from-[#381717] to-[#240d0d] p-4">
           <div>
             <div class="flex items-center justify-between">
               <span class="text-sm font-bold text-fuchsia-300">Singularity</span>
@@ -671,15 +671,15 @@
     const TEMPLATES_DATA = [
       { id: 'wordpress', name: 'WordPress', desc: 'Template para criar uma instância WordPress completa com PHP e servidor web.', downloads: '2.3k', category: 'Web', tags: ['PHP', 'CMS'], color: 'bg-sky-500/15 text-sky-300 border-sky-400/30' },
       { id: 'n8n', name: 'n8n', desc: 'Template para criar uma instância do n8n para automação de fluxos e webhooks.', downloads: '2.1k', category: 'Automação', tags: ['Node.js', 'Workflow'], color: 'bg-rose-500/15 text-rose-300 border-rose-400/30' },
-      { id: 'evolution-api', name: 'Evolution API', desc: 'Template para executar uma API de WhatsApp multi-instância pronta para produção.', downloads: '1.9k', category: 'API', tags: ['WhatsApp', 'REST'], color: 'bg-purple-500/15 text-purple-300 border-purple-400/30' },
+      { id: 'evolution-api', name: 'Evolution API', desc: 'Template para executar uma API de WhatsApp multi-instância pronta para produção.', downloads: '1.9k', category: 'API', tags: ['WhatsApp', 'REST'], color: 'bg-red-500/15 text-red-300 border-red-400/30' },
       { id: 'adminer', name: 'Adminer Painel SQL', desc: 'Template para executar o painel web Adminer para gerenciar bancos SQL.', downloads: '450', category: 'Banco de dados', tags: ['SQL', 'Admin'], color: 'bg-amber-500/15 text-amber-300 border-amber-400/30' },
-      { id: 'sqlite3', name: 'SQLite3-editor', desc: 'Editor SQLite baseado na web para visualizar e editar tabelas rapidamente.', downloads: '128', category: 'Banco de dados', tags: ['SQLite', 'Web'], color: 'bg-indigo-500/15 text-indigo-300 border-indigo-400/30' },
-      { id: 'tunnel-tcp', name: 'Tunnel TCP', desc: 'Execute um servidor TCP para conectar a um banco de dados ou serviço privado.', downloads: '1.1k', category: 'Rede', tags: ['TCP', 'Proxy'], color: 'bg-violet-500/15 text-violet-300 border-violet-400/30' },
-      { id: 'modmail', name: 'ModMail Bot', desc: 'Bot para comunicação entre usuários e moderadores via DM no Discord.', downloads: '312', category: 'Bots', tags: ['Discord', 'Moderação'], color: 'bg-indigo-500/15 text-indigo-300 border-indigo-400/30' },
+      { id: 'sqlite3', name: 'SQLite3-editor', desc: 'Editor SQLite baseado na web para visualizar e editar tabelas rapidamente.', downloads: '128', category: 'Banco de dados', tags: ['SQLite', 'Web'], color: 'bg-red-700/15 text-red-300 border-red-500/30' },
+      { id: 'tunnel-tcp', name: 'Tunnel TCP', desc: 'Execute um servidor TCP para conectar a um banco de dados ou serviço privado.', downloads: '1.1k', category: 'Rede', tags: ['TCP', 'Proxy'], color: 'bg-red-600/15 text-red-300 border-red-500/30' },
+      { id: 'modmail', name: 'ModMail Bot', desc: 'Bot para comunicação entre usuários e moderadores via DM no Discord.', downloads: '312', category: 'Bots', tags: ['Discord', 'Moderação'], color: 'bg-red-700/15 text-red-300 border-red-500/30' },
       { id: 'home-assistant', name: 'Home Assistant', desc: 'Template para automação residencial inteligente e controle de dispositivos.', downloads: '640', category: 'Automação', tags: ['IoT', 'Smart Home'], color: 'bg-cyan-500/15 text-cyan-300 border-cyan-400/30' },
       { id: 'tailscale', name: 'Tailscale + Painel', desc: 'Gerencie sua rede mesh privada Tailscale com painel de controle integrado.', downloads: '890', category: 'Rede', tags: ['VPN', 'Mesh'], color: 'bg-fuchsia-500/15 text-fuchsia-300 border-fuchsia-400/30' },
       { id: 'uptime-kuma', name: 'Uptime Kuma', desc: 'Monitoramento self-hosted elegante para status pages e alertas em tempo real.', downloads: '1.4k', category: 'Monitoramento', tags: ['Status', 'Alertas'], color: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30' },
-      { id: 'openclaw', name: 'OpenClaw AI', desc: 'Plataforma para construção de agentes autônomos de IA, workflows e automações.', downloads: '520', category: 'IA & Agentes', tags: ['AI', 'Agents'], color: 'bg-purple-500/20 text-purple-200 border-purple-400/40' }
+      { id: 'openclaw', name: 'OpenClaw AI', desc: 'Plataforma para construção de agentes autônomos de IA, workflows e automações.', downloads: '520', category: 'IA & Agentes', tags: ['AI', 'Agents'], color: 'bg-red-500/20 text-red-200 border-red-400/40' }
     ];
 
     // =========================================================================
@@ -688,31 +688,31 @@
     function getAppAvatarSVG(type) {
       if (type === 'verify') {
         return `
-          <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#1b172e] border border-purple-400/25 overflow-hidden">
+          <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#2e1717] border border-red-400/25 overflow-hidden">
             <svg viewBox="0 0 36 36" class="h-8 w-8">
-              <rect width="36" height="36" fill="#1b172e"/>
-              <circle cx="18" cy="18" r="11" fill="#8b5cf6" opacity="0.25"/>
-              <path d="M12 18.5l4 4 8-9" stroke="#c084fc" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect width="36" height="36" fill="#2e1717"/>
+              <circle cx="18" cy="18" r="11" fill="#ef4444" opacity="0.25"/>
+              <path d="M12 18.5l4 4 8-9" stroke="#fca5a5" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </div>`;
       }
       if (type === 'nocturne') {
         return `
-          <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#1e1636] border border-purple-400/40 overflow-hidden">
+          <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#361616] border border-red-400/40 overflow-hidden">
             <svg viewBox="0 0 36 36" class="h-8 w-8">
-              <rect width="36" height="36" fill="#17112b"/>
-              <circle cx="18" cy="18" r="13" fill="#7c3aed" opacity="0.35"/>
-              <path d="M18 6l2.4 8.6L29 17l-8.6 2.4L18 28l-2.4-8.6L7 17l8.6-2.4L18 6z" fill="#e9d5ff"/>
+              <rect width="36" height="36" fill="#2b1111"/>
+              <circle cx="18" cy="18" r="13" fill="#dc2626" opacity="0.35"/>
+              <path d="M18 6l2.4 8.6L29 17l-8.6 2.4L18 28l-2.4-8.6L7 17l8.6-2.4L18 6z" fill="#fee2e2"/>
             </svg>
           </div>`;
       }
       return `
-        <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#191630] border border-indigo-400/30 overflow-hidden">
+        <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#301616] border border-red-500/30 overflow-hidden">
           <svg viewBox="0 0 36 36" class="h-8 w-8">
-            <rect width="36" height="36" fill="#161329"/>
-            <rect x="8" y="11" width="20" height="14" rx="3" fill="#6366f1" opacity="0.3" stroke="#a5b4fc" stroke-width="1.6"/>
-            <line x1="13" y1="16" x2="23" y2="16" stroke="#e0e7ff" stroke-width="1.8" stroke-linecap="round"/>
-            <line x1="13" y1="20" x2="19" y2="20" stroke="#c084fc" stroke-width="1.8" stroke-linecap="round"/>
+            <rect width="36" height="36" fill="#291313"/>
+            <rect x="8" y="11" width="20" height="14" rx="3" fill="#991b1b" opacity="0.3" stroke="#fca5a5" stroke-width="1.6"/>
+            <line x1="13" y1="16" x2="23" y2="16" stroke="#fee2e2" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="13" y1="20" x2="19" y2="20" stroke="#fca5a5" stroke-width="1.8" stroke-linecap="round"/>
           </svg>
         </div>`;
     }
@@ -726,9 +726,9 @@
       const borderClass = type === 'error'
         ? 'border-rose-500/45 bg-[#1e1018]/95 text-rose-200'
         : type === 'info'
-          ? 'border-purple-400/30 bg-[#151226]/95 text-purple-100'
-          : 'border-purple-400/45 bg-[#191330]/95 text-purple-100';
-      const dotColor = type === 'error' ? 'bg-rose-500' : type === 'info' ? 'bg-indigo-400' : 'bg-[#a855f7]';
+          ? 'border-red-400/30 bg-[#151226]/95 text-red-100'
+          : 'border-red-400/45 bg-[#191330]/95 text-red-100';
+      const dotColor = type === 'error' ? 'bg-rose-500' : type === 'info' ? 'bg-red-500' : 'bg-[#dc2626]';
 
       toast.className = `pointer-events-auto flex items-center gap-2.5 rounded-2xl border px-4 py-2.5 text-xs font-medium shadow-2xl backdrop-blur-xl transition-all duration-200 ${borderClass}`;
       toast.innerHTML = `<span class="h-2 w-2 shrink-0 rounded-full ${dotColor}"></span><span>${escapeHtml(message)}</span>`;
@@ -855,7 +855,7 @@
       if (state.currentRoute === 'criar-aplicacao') {
         trail.innerHTML = `
           <button onclick="navigate('aplicacoes')" class="text-[#9b95b8] hover:text-white transition-colors">Aplicações</button>
-          <span class="text-[#3f3766]">/</span>
+          <span class="text-[#663737]">/</span>
           <span class="text-[#f5f3ff] font-semibold">Criar aplicação</span>
         `;
       } else {
@@ -880,21 +880,21 @@
           <!-- Nocturne Greeting Header -->
           <div class="noc-glass flex flex-col justify-between gap-4 rounded-2xl p-5 sm:flex-row sm:items-center">
             <div class="flex items-center gap-3.5">
-              <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-purple-400/35 bg-purple-500/15 text-purple-200">
+              <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-red-400/35 bg-red-500/15 text-red-200">
                 <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z" />
                 </svg>
               </div>
               <div>
                 <h1 class="text-xl font-bold tracking-tight text-[#f5f3ff] sm:text-2xl">Olá, ${escapeHtml(state.user)}.</h1>
-                <p class="mt-0.5 text-[13px] text-[#9b95b8]">Aqui está o resumo da sua infraestrutura na <span class="font-semibold text-purple-300">Nocturne Cloud</span>.</p>
+                <p class="mt-0.5 text-[13px] text-[#9b95b8]">Aqui está o resumo da sua infraestrutura na <span class="font-semibold text-red-300">Nocturne Cloud</span>.</p>
               </div>
             </div>
             <div class="flex items-center gap-2.5">
               <button onclick="navigate('criar-aplicacao')" class="noc-gradient-btn inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2.5 text-xs font-bold text-white">
                 <span>+ Nova aplicação</span>
               </button>
-              <button onclick="navigate('projetos')" class="inline-flex items-center gap-1.5 rounded-xl border border-purple-400/25 bg-[#181529] px-3.5 py-2.5 text-xs font-semibold text-[#f5f3ff] hover:border-purple-400/50 transition-colors">
+              <button onclick="navigate('projetos')" class="inline-flex items-center gap-1.5 rounded-xl border border-red-400/25 bg-[#181529] px-3.5 py-2.5 text-xs font-semibold text-[#f5f3ff] hover:border-red-400/50 transition-colors">
                 <span>Ver projetos</span>
               </button>
             </div>
@@ -904,14 +904,14 @@
           <div class="noc-glass rounded-2xl p-5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2">
-                <span class="flex h-6 w-6 items-center justify-center rounded-lg bg-purple-500/20 text-purple-300 text-xs">✦</span>
+                <span class="flex h-6 w-6 items-center justify-center rounded-lg bg-red-500/20 text-red-300 text-xs">✦</span>
                 <span class="text-xs font-bold text-[#f5f3ff]">Uso do plano ${escapeHtml(state.plan)}</span>
               </div>
               <div class="flex items-center gap-2">
                 <span class="rounded-lg border border-rose-500/35 bg-rose-500/15 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-rose-300">
                   Limite: ${state.ramLimitMB} MB
                 </span>
-                <button onclick="openPlansModal()" class="rounded-lg border border-purple-400/35 bg-purple-500/15 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-purple-200 hover:bg-purple-500/25 transition-colors">
+                <button onclick="openPlansModal()" class="rounded-lg border border-red-400/35 bg-red-500/15 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-red-200 hover:bg-red-500/25 transition-colors">
                   0.25 vCPU (0.25/app)
                 </button>
               </div>
@@ -921,29 +921,29 @@
               <div class="font-mono text-2xl font-extrabold text-[#f5f3ff] sm:text-[26px]">
                 ${totalRam} MB <span class="text-sm font-normal text-[#9b95b8]">/ ${state.ramLimitMB} MB</span>
               </div>
-              <span class="font-mono text-sm font-extrabold ${overLimit ? 'text-rose-400' : 'text-purple-300'}">${pct}%</span>
+              <span class="font-mono text-sm font-extrabold ${overLimit ? 'text-rose-400' : 'text-red-300'}">${pct}%</span>
             </div>
 
             <!-- Violet Gradient Progress Bar -->
-            <div class="mt-2.5 h-2.5 w-full overflow-hidden rounded-full bg-[#1a162e]">
-              <div class="h-full rounded-full transition-all duration-300 ${overLimit ? 'bg-gradient-to-r from-purple-500 via-fuchsia-500 to-rose-500' : 'bg-gradient-to-r from-indigo-500 to-purple-500'}" style="width: ${pct}%"></div>
+            <div class="mt-2.5 h-2.5 w-full overflow-hidden rounded-full bg-[#2e1616]">
+              <div class="h-full rounded-full transition-all duration-300 ${overLimit ? 'bg-gradient-to-r from-red-500 via-fuchsia-500 to-rose-500' : 'bg-gradient-to-r from-red-700 to-red-500'}" style="width: ${pct}%"></div>
             </div>
 
             <div class="mt-3 flex flex-wrap items-center gap-4 text-xs text-[#9b95b8]">
               <span class="flex items-center gap-1.5">
-                <span class="h-2 w-2 rounded-full bg-[#a855f7]"></span>
+                <span class="h-2 w-2 rounded-full bg-[#dc2626]"></span>
                 Apps: <strong class="font-mono text-[#f5f3ff]">${totalRam} MB</strong>
               </span>
               <span class="flex items-center gap-1.5">
-                <span class="h-2 w-2 rounded-full bg-indigo-400"></span>
+                <span class="h-2 w-2 rounded-full bg-red-500"></span>
                 Banco de dados: <strong class="font-mono text-[#f5f3ff]">0 Bytes</strong>
               </span>
             </div>
 
             ${overLimit ? `
-            <div class="mt-3.5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-purple-400/30 bg-purple-500/10 px-3.5 py-2.5 text-xs text-purple-200">
+            <div class="mt-3.5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-red-400/30 bg-red-500/10 px-3.5 py-2.5 text-xs text-red-200">
               <span>Você está usando 100% da cota de RAM. Faça upgrade para escalar seus bots e APIs sem limites.</span>
-              <button onclick="openPlansModal()" class="font-bold text-purple-300 hover:text-white underline">Upgrade para Eclipse ›</button>
+              <button onclick="openPlansModal()" class="font-bold text-red-300 hover:text-white underline">Upgrade para Eclipse ›</button>
             </div>` : ''}
           </div>
 
@@ -952,7 +952,7 @@
             <div onclick="navigate('aplicacoes')" class="noc-glass noc-glass-hover cursor-pointer rounded-2xl p-4 transition-all">
               <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-[#9b95b8]">
                 <span>APLICAÇÕES</span>
-                <svg class="h-3.5 w-3.5 text-purple-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+                <svg class="h-3.5 w-3.5 text-red-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
               </div>
               <div class="mt-2 font-mono text-2xl font-extrabold text-[#f5f3ff]">${state.apps.length}</div>
               <div class="mt-1 text-[11px] text-[#9b95b8]">${state.apps.length} total</div>
@@ -961,7 +961,7 @@
             <div onclick="navigate('aplicacoes')" class="noc-glass noc-glass-hover cursor-pointer rounded-2xl p-4 transition-all">
               <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-[#9b95b8]">
                 <span>ONLINE</span>
-                <svg class="h-3.5 w-3.5 text-[#a855f7]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                <svg class="h-3.5 w-3.5 text-[#dc2626]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
               </div>
               <div class="mt-2 font-mono text-2xl font-extrabold text-[#f5f3ff]">${onlineCount}</div>
               <div class="mt-1 text-[11px] text-[#9b95b8]">${onlinePct}% do total</div>
@@ -970,7 +970,7 @@
             <div onclick="navigate('projetos')" class="noc-glass noc-glass-hover cursor-pointer rounded-2xl p-4 transition-all">
               <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-[#9b95b8]">
                 <span>PROJETOS</span>
-                <svg class="h-3.5 w-3.5 text-purple-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg>
+                <svg class="h-3.5 w-3.5 text-red-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg>
               </div>
               <div class="mt-2 font-mono text-2xl font-extrabold text-[#f5f3ff]">0</div>
               <div class="mt-1 text-[11px] text-[#9b95b8]">0 arquivos</div>
@@ -979,7 +979,7 @@
             <div onclick="navigate('banco-de-dados')" class="noc-glass noc-glass-hover col-span-2 sm:col-span-1 cursor-pointer rounded-2xl p-4 transition-all">
               <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-[#9b95b8]">
                 <span>BANCOS DE DADOS</span>
-                <svg class="h-3.5 w-3.5 text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+                <svg class="h-3.5 w-3.5 text-red-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
               </div>
               <div class="mt-2 font-mono text-2xl font-extrabold text-[#f5f3ff]">0</div>
               <div class="mt-1 text-[11px] text-[#9b95b8]">0 online</div>
@@ -990,7 +990,7 @@
           <div class="noc-glass rounded-2xl p-5">
             <div class="flex items-center justify-between">
               <h2 class="text-sm font-bold text-[#f5f3ff]">Aplicações com maior consumo de RAM</h2>
-              <button onclick="navigate('aplicacoes')" class="text-xs font-semibold text-purple-300 hover:text-white transition-colors">Ver todos ›</button>
+              <button onclick="navigate('aplicacoes')" class="text-xs font-semibold text-red-300 hover:text-white transition-colors">Ver todos ›</button>
             </div>
             <div class="mt-3 divide-y divide-[#262140]/70">
               ${sortedByRam.map(app => {
@@ -1003,8 +1003,8 @@
                       <div class="min-w-0">
                         <div class="flex items-center gap-2">
                           <span class="truncate text-[13px] font-bold text-[#f5f3ff]">${escapeHtml(app.name)}</span>
-                          <span class="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold ${isOnline ? 'bg-purple-500/20 text-purple-200 border border-purple-400/30' : 'bg-rose-500/10 text-rose-300 border border-rose-500/20'}">
-                            <span class="h-1.5 w-1.5 rounded-full ${isOnline ? 'bg-[#a855f7]' : 'bg-rose-500'}"></span>
+                          <span class="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold ${isOnline ? 'bg-red-500/20 text-red-200 border border-red-400/30' : 'bg-rose-500/10 text-rose-300 border border-rose-500/20'}">
+                            <span class="h-1.5 w-1.5 rounded-full ${isOnline ? 'bg-[#dc2626]' : 'bg-rose-500'}"></span>
                             ${app.status}
                           </span>
                         </div>
@@ -1012,10 +1012,10 @@
                       </div>
                     </div>
                     <div class="flex items-center gap-3 shrink-0">
-                      <div class="hidden sm:block h-1.5 w-28 overflow-hidden rounded-full bg-[#1a162e]">
-                        <div class="h-full rounded-full bg-gradient-to-r from-indigo-500 to-purple-500" style="width: ${barPct}%"></div>
+                      <div class="hidden sm:block h-1.5 w-28 overflow-hidden rounded-full bg-[#2e1616]">
+                        <div class="h-full rounded-full bg-gradient-to-r from-red-700 to-red-500" style="width: ${barPct}%"></div>
                       </div>
-                      <span class="font-mono text-xs font-semibold text-[#e9d5ff] w-14 text-right">${app.ramAllocated} MB</span>
+                      <span class="font-mono text-xs font-semibold text-[#fee2e2] w-14 text-right">${app.ramAllocated} MB</span>
                     </div>
                   </div>
                 `;
@@ -1029,16 +1029,16 @@
             <div class="noc-glass rounded-2xl p-5">
               <div class="flex items-center justify-between">
                 <h2 class="text-sm font-bold text-[#f5f3ff]">Atividade recente</h2>
-                <button onclick="navigate('atividade')" class="text-xs font-semibold text-purple-300 hover:text-white">${state.recentActivity.length} eventos</button>
+                <button onclick="navigate('atividade')" class="text-xs font-semibold text-red-300 hover:text-white">${state.recentActivity.length} eventos</button>
               </div>
               <div class="mt-3 max-h-72 overflow-y-auto divide-y divide-[#262140]/60 pr-1">
                 ${state.recentActivity.map(ev => {
                   const badgeColor = ev.type === 'commit'
-                    ? 'bg-indigo-500/20 text-indigo-300'
+                    ? 'bg-red-700/20 text-red-300'
                     : ev.type === 'ram'
                       ? 'bg-amber-500/15 text-amber-300'
                       : ev.type === 'start'
-                        ? 'bg-purple-500/20 text-purple-300'
+                        ? 'bg-red-500/20 text-red-300'
                         : 'bg-rose-500/15 text-rose-300';
                   return `
                     <div class="flex items-center justify-between py-2.5 text-xs">
@@ -1066,7 +1066,7 @@
                 <div class="mt-3 divide-y divide-[#262140]/60">
                   ${state.renamedApps.map(item => `
                     <div class="flex items-center justify-between py-2.5 text-xs">
-                      <span class="font-mono font-medium text-[#e9d5ff]">${escapeHtml(item.name)}</span>
+                      <span class="font-mono font-medium text-[#fee2e2]">${escapeHtml(item.name)}</span>
                       <span class="font-mono text-[11px] text-[#9b95b8]">${escapeHtml(item.date)}</span>
                     </div>
                   `).join('')}
@@ -1074,14 +1074,14 @@
               </div>
 
               <!-- Bottom Promo Banner -->
-              <div class="noc-glass rounded-2xl border-purple-400/35 bg-gradient-to-r from-[#17122b] via-[#1f163b] to-[#131024] p-5">
+              <div class="noc-glass rounded-2xl border-red-400/35 bg-gradient-to-r from-[#2b1212] via-[#3b1616] to-[#240d0d] p-5">
                 <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
                   <div>
                     <div class="flex items-center gap-2">
-                      <span class="rounded-md bg-purple-500/25 border border-purple-400/35 px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-purple-200">Nocturne Pro</span>
+                      <span class="rounded-md bg-red-500/25 border border-red-400/35 px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-red-200">Nocturne Pro</span>
                       <h3 class="text-sm font-bold text-white">Pronto para escalar?</h3>
                     </div>
-                    <p class="mt-1 text-xs text-[#c4b5fd]/80">Planos a partir de R$4,99/mês com até 16 GB de RAM e até 16 cores dedicados.</p>
+                    <p class="mt-1 text-xs text-[#fecaca]/80">Planos a partir de R$4,99/mês com até 16 GB de RAM e até 16 cores dedicados.</p>
                   </div>
                   <button onclick="openPlansModal()" class="noc-gradient-btn shrink-0 rounded-xl px-4 py-2 text-xs font-bold text-white">
                     Conhecer planos
@@ -1121,35 +1121,35 @@
                   value="${escapeHtml(state.filters.search)}"
                   oninput="updateAppSearch(this.value)"
                   placeholder="Buscar por nome ou ID..."
-                  class="w-full rounded-xl border border-[#262140] bg-[#110f1d] py-2 pl-8 pr-3 text-xs text-white placeholder-[#9b95b8] focus:border-purple-400 focus:outline-none"
+                  class="w-full rounded-xl border border-[#262140] bg-[#110f1d] py-2 pl-8 pr-3 text-xs text-white placeholder-[#9b95b8] focus:border-red-400 focus:outline-none"
                 />
               </div>
 
-              <button onclick="cycleAppView()" class="inline-flex items-center gap-1.5 rounded-xl border border-[#262140] bg-[#110f1d] px-3 py-2 text-xs font-medium text-[#e9d5ff] hover:border-purple-400/40">
+              <button onclick="cycleAppView()" class="inline-flex items-center gap-1.5 rounded-xl border border-[#262140] bg-[#110f1d] px-3 py-2 text-xs font-medium text-[#fee2e2] hover:border-red-400/40">
                 <span>☰ View</span>
               </button>
 
-              <button onclick="cycleStatusFilter()" class="inline-flex items-center gap-1.5 rounded-xl border border-[#262140] bg-[#110f1d] px-3 py-2 text-xs font-medium text-[#e9d5ff] hover:border-purple-400/40">
-                <span class="text-purple-400">⊕</span>
+              <button onclick="cycleStatusFilter()" class="inline-flex items-center gap-1.5 rounded-xl border border-[#262140] bg-[#110f1d] px-3 py-2 text-xs font-medium text-[#fee2e2] hover:border-red-400/40">
+                <span class="text-red-400">⊕</span>
                 <span>Status${state.filters.status !== 'Todos' ? `: ${state.filters.status}` : ''}</span>
               </button>
 
-              <button onclick="showToast('Filtro Tipo: Todos os tipos ativos (Bot, Web, API).', 'info')" class="inline-flex items-center gap-1.5 rounded-xl border border-[#262140] bg-[#110f1d] px-3 py-2 text-xs font-medium text-[#e9d5ff] hover:border-purple-400/40">
-                <span class="text-purple-400">⊕</span>
+              <button onclick="showToast('Filtro Tipo: Todos os tipos ativos (Bot, Web, API).', 'info')" class="inline-flex items-center gap-1.5 rounded-xl border border-[#262140] bg-[#110f1d] px-3 py-2 text-xs font-medium text-[#fee2e2] hover:border-red-400/40">
+                <span class="text-red-400">⊕</span>
                 <span>Tipo</span>
               </button>
 
-              <button onclick="cycleLangFilter()" class="inline-flex items-center gap-1.5 rounded-xl border border-[#262140] bg-[#110f1d] px-3 py-2 text-xs font-medium text-[#e9d5ff] hover:border-purple-400/40">
-                <span class="text-purple-400">⊕</span>
+              <button onclick="cycleLangFilter()" class="inline-flex items-center gap-1.5 rounded-xl border border-[#262140] bg-[#110f1d] px-3 py-2 text-xs font-medium text-[#fee2e2] hover:border-red-400/40">
+                <span class="text-red-400">⊕</span>
                 <span>Linguagem${state.filters.lang !== 'Todas' ? `: ${state.filters.lang}` : ''}</span>
               </button>
             </div>
 
             <div class="flex items-center gap-2">
-              <button onclick="navigate('projetos')" class="inline-flex items-center gap-1.5 rounded-xl border border-[#262140] bg-[#110f1d] px-3 py-2 text-xs font-medium text-[#e9d5ff] hover:border-purple-400/40">
+              <button onclick="navigate('projetos')" class="inline-flex items-center gap-1.5 rounded-xl border border-[#262140] bg-[#110f1d] px-3 py-2 text-xs font-medium text-[#fee2e2] hover:border-red-400/40">
                 <span>⊕ Projeto</span>
               </button>
-              <button onclick="refreshAppsList()" title="Atualizar lista" class="rounded-xl border border-[#262140] bg-[#110f1d] p-2 text-[#9b95b8] hover:border-purple-400/40 hover:text-white">
+              <button onclick="refreshAppsList()" title="Atualizar lista" class="rounded-xl border border-[#262140] bg-[#110f1d] p-2 text-[#9b95b8] hover:border-red-400/40 hover:text-white">
                 <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <polyline points="23 4 23 10 17 10" />
                   <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
@@ -1168,7 +1168,7 @@
                 <thead>
                   <tr class="border-b border-[#262140] bg-[#151226]/90 text-[11px] font-bold text-[#9b95b8]">
                     <th class="w-10 px-4 py-3">
-                      <input type="checkbox" onclick="toggleSelectAllApps(this.checked)" class="h-3.5 w-3.5 rounded border-[#3f3766] bg-[#181529] accent-[#a855f7]" />
+                      <input type="checkbox" onclick="toggleSelectAllApps(this.checked)" class="h-3.5 w-3.5 rounded border-[#663737] bg-[#181529] accent-[#dc2626]" />
                     </th>
                     <th class="px-3 py-3 text-[#f5f3ff]">Nome ⌄</th>
                     <th class="px-3 py-3">Status</th>
@@ -1192,7 +1192,7 @@
                     return `
                       <tr class="hover:bg-[#181529]/70 transition-colors">
                         <td class="px-4 py-3">
-                          <input type="checkbox" ${app.selected ? 'checked' : ''} onchange="toggleSelectApp('${app.id}', this.checked)" class="h-3.5 w-3.5 rounded border-[#3f3766] bg-[#181529] accent-[#a855f7]" />
+                          <input type="checkbox" ${app.selected ? 'checked' : ''} onchange="toggleSelectApp('${app.id}', this.checked)" class="h-3.5 w-3.5 rounded border-[#663737] bg-[#181529] accent-[#dc2626]" />
                         </td>
                         <td class="px-3 py-3">
                           <div class="flex items-center gap-3">
@@ -1204,22 +1204,22 @@
                           </div>
                         </td>
                         <td class="px-3 py-3 whitespace-nowrap">
-                          <span class="inline-flex items-center gap-1.5 font-semibold ${isOnline ? 'text-purple-300' : 'text-[#9b95b8]'}">
-                            <span class="h-2 w-2 rounded-full ${isOnline ? 'bg-[#a855f7] pulse-violet' : 'bg-rose-500'}"></span>
+                          <span class="inline-flex items-center gap-1.5 font-semibold ${isOnline ? 'text-red-300' : 'text-[#9b95b8]'}">
+                            <span class="h-2 w-2 rounded-full ${isOnline ? 'bg-[#dc2626] pulse-violet' : 'bg-rose-500'}"></span>
                             ${app.status}
                           </span>
                         </td>
                         <td class="px-3 py-3 whitespace-nowrap font-mono text-[11px]">
-                          <span class="rounded-md bg-[#181529] border border-purple-400/20 px-2 py-0.5 text-[#e9d5ff]">${app.ramAllocated} MB</span>
+                          <span class="rounded-md bg-[#181529] border border-red-400/20 px-2 py-0.5 text-[#fee2e2]">${app.ramAllocated} MB</span>
                           <span class="ml-1 text-[#9b95b8]">${app.cpuLimit}</span>
                         </td>
-                        <td class="px-3 py-3 whitespace-nowrap font-mono text-[11px] text-[#e9d5ff]">${app.cpuUsed}</td>
-                        <td class="px-3 py-3 whitespace-nowrap font-mono text-[11px] text-[#e9d5ff]">${app.ramUsed} MB</td>
+                        <td class="px-3 py-3 whitespace-nowrap font-mono text-[11px] text-[#fee2e2]">${app.cpuUsed}</td>
+                        <td class="px-3 py-3 whitespace-nowrap font-mono text-[11px] text-[#fee2e2]">${app.ramUsed} MB</td>
                         <td class="px-3 py-3 whitespace-nowrap font-mono text-[11px] text-[#9b95b8]">${app.net}</td>
-                        <td class="px-3 py-3 whitespace-nowrap font-mono text-[11px] font-semibold text-purple-300/80">${app.cluster}</td>
+                        <td class="px-3 py-3 whitespace-nowrap font-mono text-[11px] font-semibold text-red-300/80">${app.cluster}</td>
                         <td class="px-4 py-3 whitespace-nowrap text-right">
                           <div class="inline-flex items-center gap-1.5">
-                            <button onclick="toggleAppPower('${app.id}')" title="${isOnline ? 'Desligar' : 'Iniciar'}" class="rounded-lg border border-[#262140] bg-[#181529] p-1.5 ${isOnline ? 'text-rose-400 hover:bg-rose-500/15' : 'text-purple-300 hover:bg-purple-500/20'} transition-colors">
+                            <button onclick="toggleAppPower('${app.id}')" title="${isOnline ? 'Desligar' : 'Iniciar'}" class="rounded-lg border border-[#262140] bg-[#181529] p-1.5 ${isOnline ? 'text-rose-400 hover:bg-rose-500/15' : 'text-red-300 hover:bg-red-500/20'} transition-colors">
                               ${isOnline
                                 ? '<svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>'
                                 : '<svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>'
@@ -1249,7 +1249,7 @@
             </div>
             <div class="flex items-center gap-1.5 font-mono">
               <button class="rounded-lg border border-[#262140] bg-[#110f1d] px-2.5 py-1 hover:text-white">&lt;</button>
-              <button class="rounded-lg border border-purple-400/45 bg-purple-500/20 px-2.5 py-1 font-bold text-white">1</button>
+              <button class="rounded-lg border border-red-400/45 bg-red-500/20 px-2.5 py-1 font-bold text-white">1</button>
               <button class="rounded-lg border border-[#262140] bg-[#110f1d] px-2.5 py-1 hover:text-white">&gt;</button>
             </div>
             <div class="font-mono">${filteredApps.length} apps</div>
@@ -1284,19 +1284,19 @@
               </div>
 
               <div>
-                <label class="block text-xs font-semibold text-[#e9d5ff]">Tipo de deploy</label>
+                <label class="block text-xs font-semibold text-[#fee2e2]">Tipo de deploy</label>
                 <div class="mt-2.5 grid grid-cols-1 gap-3 sm:grid-cols-3">
-                  <button type="button" onclick="setDeployMode('zip')" class="flex flex-col items-center justify-center gap-2 rounded-2xl border p-4 text-center transition-all ${mode === 'zip' ? 'border-purple-400 bg-purple-500/15 text-white' : 'border-[#262140] bg-[#110f1d] text-[#9b95b8] hover:border-purple-400/40'}">
+                  <button type="button" onclick="setDeployMode('zip')" class="flex flex-col items-center justify-center gap-2 rounded-2xl border p-4 text-center transition-all ${mode === 'zip' ? 'border-red-400 bg-red-500/15 text-white' : 'border-[#262140] bg-[#110f1d] text-[#9b95b8] hover:border-red-400/40'}">
                     <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
                     <span class="text-xs font-bold">Upload ZIP</span>
                   </button>
 
-                  <button type="button" onclick="setDeployMode('github')" class="flex flex-col items-center justify-center gap-2 rounded-2xl border p-4 text-center transition-all ${mode === 'github' ? 'border-purple-400 bg-purple-500/15 text-white' : 'border-[#262140] bg-[#110f1d] text-[#9b95b8] hover:border-purple-400/40'}">
+                  <button type="button" onclick="setDeployMode('github')" class="flex flex-col items-center justify-center gap-2 rounded-2xl border p-4 text-center transition-all ${mode === 'github' ? 'border-red-400 bg-red-500/15 text-white' : 'border-[#262140] bg-[#110f1d] text-[#9b95b8] hover:border-red-400/40'}">
                     <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
                     <span class="text-xs font-bold">GitHub</span>
                   </button>
 
-                  <button type="button" onclick="setDeployMode('templates')" class="flex flex-col items-center justify-center gap-2 rounded-2xl border p-4 text-center transition-all ${mode === 'templates' ? 'border-purple-400 bg-purple-500/15 text-white' : 'border-[#262140] bg-[#110f1d] text-[#9b95b8] hover:border-purple-400/40'}">
+                  <button type="button" onclick="setDeployMode('templates')" class="flex flex-col items-center justify-center gap-2 rounded-2xl border p-4 text-center transition-all ${mode === 'templates' ? 'border-red-400 bg-red-500/15 text-white' : 'border-[#262140] bg-[#110f1d] text-[#9b95b8] hover:border-red-400/40'}">
                     <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
                     <span class="text-xs font-bold">Templates</span>
                   </button>
@@ -1306,22 +1306,22 @@
               ${mode === 'zip' ? `
                 <div>
                   <input id="zipFileInput" type="file" accept=".zip" class="hidden" onchange="handleZipFileSelected(this)" />
-                  <div onclick="document.getElementById('zipFileInput').click()" class="flex cursor-pointer flex-col items-center justify-center rounded-2xl border border-dashed border-purple-400/35 bg-[#0a0912] px-6 py-12 text-center hover:border-purple-400 hover:bg-[#131024] transition-colors">
-                    <div class="flex h-11 w-11 items-center justify-center rounded-xl border border-purple-400/30 bg-purple-500/15 text-purple-200">
+                  <div onclick="document.getElementById('zipFileInput').click()" class="flex cursor-pointer flex-col items-center justify-center rounded-2xl border border-dashed border-red-400/35 bg-[#0a0912] px-6 py-12 text-center hover:border-red-400 hover:bg-[#240d0d] transition-colors">
+                    <div class="flex h-11 w-11 items-center justify-center rounded-xl border border-red-400/30 bg-red-500/15 text-red-200">
                       <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
                     </div>
                     <p class="mt-3 text-sm font-bold text-[#f5f3ff]">
                       ${state.deployForm.fileName ? `Arquivo selecionado: ${escapeHtml(state.deployForm.fileName)}` : 'Arraste o arquivo .zip aqui'}
                     </p>
-                    <p class="mt-1 text-xs text-purple-300 underline">ou clique para selecionar</p>
+                    <p class="mt-1 text-xs text-red-300 underline">ou clique para selecionar</p>
                     <p class="mt-2 text-[11px] text-[#9b95b8]">Apenas arquivos .zip aceitos (inclua o arquivo nocturne.config ou discloud.config na raiz)</p>
                   </div>
                 </div>
               ` : mode === 'github' ? `
                 <div class="space-y-3 rounded-2xl border border-[#262140] bg-[#0a0912] p-4">
                   <label class="block text-xs font-bold text-[#f5f3ff]">URL do Repositório GitHub</label>
-                  <input type="text" value="${escapeHtml(state.deployForm.githubRepo)}" oninput="state.deployForm.githubRepo = this.value" placeholder="https://github.com/mestre/nocturne-bot" class="w-full rounded-xl border border-[#262140] bg-[#110f1d] px-3 py-2.5 font-mono text-xs text-white placeholder-[#9b95b8] focus:border-purple-400 focus:outline-none" />
-                  <p class="text-[11px] text-[#9b95b8]">Auto-deploy ativado automaticamente a cada <code class="text-purple-300">git push</code> na branch principal.</p>
+                  <input type="text" value="${escapeHtml(state.deployForm.githubRepo)}" oninput="state.deployForm.githubRepo = this.value" placeholder="https://github.com/mestre/nocturne-bot" class="w-full rounded-xl border border-[#262140] bg-[#110f1d] px-3 py-2.5 font-mono text-xs text-white placeholder-[#9b95b8] focus:border-red-400 focus:outline-none" />
+                  <p class="text-[11px] text-[#9b95b8]">Auto-deploy ativado automaticamente a cada <code class="text-red-300">git push</code> na branch principal.</p>
                 </div>
               ` : `
                 <div class="space-y-3 rounded-2xl border border-[#262140] bg-[#0a0912] p-4">
@@ -1341,8 +1341,8 @@
 
                 <div>
                   <div class="flex items-center justify-between">
-                    <label class="text-xs font-medium text-[#e9d5ff]">Imagem Runtime</label>
-                    <span class="rounded bg-purple-500/20 border border-purple-400/30 px-1.5 py-0.5 font-mono text-[10px] text-purple-200">Nocturne OS</span>
+                    <label class="text-xs font-medium text-[#fee2e2]">Imagem Runtime</label>
+                    <span class="rounded bg-red-500/20 border border-red-400/30 px-1.5 py-0.5 font-mono text-[10px] text-red-200">Nocturne OS</span>
                   </div>
                   <select onchange="state.deployForm.image = this.value" class="mt-2 w-full rounded-xl border border-[#262140] bg-[#181529] px-3 py-2 text-xs font-medium text-white focus:outline-none">
                     <option value="Small" ${state.deployForm.image === 'Small' ? 'selected' : ''}>Small</option>
@@ -1353,14 +1353,14 @@
 
                 <div>
                   <div class="flex items-center justify-between text-xs">
-                    <span class="text-[#e9d5ff]">Memória RAM</span>
-                    <span class="font-mono font-bold text-purple-300">${state.deployForm.ram} MB</span>
+                    <span class="text-[#fee2e2]">Memória RAM</span>
+                    <span class="font-mono font-bold text-red-300">${state.deployForm.ram} MB</span>
                   </div>
-                  <input type="range" min="100" max="512" step="50" value="${state.deployForm.ram}" oninput="state.deployForm.ram = Number(this.value); render();" class="mt-2 w-full accent-[#a855f7]" />
+                  <input type="range" min="100" max="512" step="50" value="${state.deployForm.ram}" oninput="state.deployForm.ram = Number(this.value); render();" class="mt-2 w-full accent-[#dc2626]" />
                 </div>
 
                 <div class="rounded-xl border border-[#262140] bg-[#0a0912] p-3 text-[11px] text-[#9b95b8] space-y-1">
-                  <div class="flex justify-between"><span>Nó destino:</span><span class="font-mono text-purple-300">NEBULA-01</span></div>
+                  <div class="flex justify-between"><span>Nó destino:</span><span class="font-mono text-red-300">NEBULA-01</span></div>
                   <div class="flex justify-between"><span>vCPU alocada:</span><span class="font-mono text-white">0.25 vCPU</span></div>
                 </div>
               </div>
@@ -1382,7 +1382,7 @@
         <div class="space-y-4">
           <div class="noc-glass flex flex-col justify-between gap-3 rounded-2xl p-4 sm:flex-row sm:items-center">
             <div class="flex items-start gap-3">
-              <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-purple-400/30 bg-purple-500/15 text-purple-200">
+              <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-red-400/30 bg-red-500/15 text-red-200">
                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
               </div>
               <div>
@@ -1406,7 +1406,7 @@
           </div>
 
           <div class="noc-glass flex flex-col items-center justify-center rounded-2xl px-6 py-16 text-center">
-            <div class="flex h-12 w-12 items-center justify-center rounded-2xl border border-purple-400/25 bg-purple-500/15 text-purple-300">
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl border border-red-400/25 bg-red-500/15 text-red-300">
               <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg>
             </div>
             <h3 class="mt-4 text-sm font-bold text-[#f5f3ff]">Nenhum projeto ainda</h3>
@@ -1425,7 +1425,7 @@
         <div class="space-y-4">
           <div class="noc-glass flex flex-col justify-between gap-3 rounded-2xl p-4 sm:flex-row sm:items-center">
             <div class="flex items-start gap-3">
-              <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-purple-400/30 bg-purple-500/15 text-purple-200">
+              <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-red-400/30 bg-red-500/15 text-red-200">
                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
               </div>
               <div>
@@ -1443,13 +1443,13 @@
               <svg class="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#9b95b8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
               <input type="text" placeholder="Nome do serviço ou ID..." class="w-full rounded-xl border border-[#262140] bg-[#110f1d] py-2 pl-8 pr-3 text-xs text-white placeholder-[#9b95b8] focus:outline-none" />
             </div>
-            <button onclick="showToast('Engines suportadas: PostgreSQL, MySQL, MongoDB, Redis.', 'info')" class="rounded-xl border border-[#262140] bg-[#110f1d] px-3 py-2 text-xs font-medium text-[#e9d5ff] hover:border-purple-400/40">
+            <button onclick="showToast('Engines suportadas: PostgreSQL, MySQL, MongoDB, Redis.', 'info')" class="rounded-xl border border-[#262140] bg-[#110f1d] px-3 py-2 text-xs font-medium text-[#fee2e2] hover:border-red-400/40">
               ⊕ Tipo
             </button>
           </div>
 
           <div class="noc-glass flex flex-col items-center justify-center rounded-2xl px-6 py-14 text-center">
-            <div class="flex h-12 w-12 items-center justify-center rounded-2xl border border-purple-400/25 bg-purple-500/15 text-purple-300">
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl border border-red-400/25 bg-red-500/15 text-red-300">
               <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
             </div>
             <h3 class="mt-4 text-base font-bold text-[#f5f3ff]">Crie seu primeiro banco gerenciado</h3>
@@ -1457,7 +1457,7 @@
               SQL, NoSQL e cache em um clique. Conexão interna privada com seus apps, backups diários e painel visual integrado ao Nocturne.
             </p>
             <div class="mt-5 flex flex-wrap justify-center gap-2 max-w-xl">
-              ${badges.map(b => `<span class="rounded-xl border border-purple-400/20 bg-[#181529] px-2.5 py-1 text-[11px] font-medium text-[#e9d5ff]">${escapeHtml(b)}</span>`).join('')}
+              ${badges.map(b => `<span class="rounded-xl border border-red-400/20 bg-[#181529] px-2.5 py-1 text-[11px] font-medium text-[#fee2e2]">${escapeHtml(b)}</span>`).join('')}
             </div>
           </div>
         </div>
@@ -1482,11 +1482,11 @@
             </div>
 
             <div class="noc-glass flex flex-col items-center justify-center rounded-2xl px-6 py-10 text-center">
-              <div class="flex h-10 w-10 items-center justify-center rounded-xl border border-purple-400/25 bg-purple-500/15 text-purple-300">
+              <div class="flex h-10 w-10 items-center justify-center rounded-xl border border-red-400/25 bg-red-500/15 text-red-300">
                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
               </div>
               <h3 class="mt-3 text-sm font-bold text-[#f5f3ff]">Recurso indisponível no plano atual</h3>
-              <p class="mt-1 text-xs text-[#9b95b8]">Subdomínios <code class="text-purple-300">.nocturne.app</code> estão disponíveis a partir do plano Nebula.</p>
+              <p class="mt-1 text-xs text-[#9b95b8]">Subdomínios <code class="text-red-300">.nocturne.app</code> estão disponíveis a partir do plano Nebula.</p>
               <button onclick="openPlansModal()" class="noc-gradient-btn mt-4 rounded-xl px-4 py-2 text-xs font-bold text-white">
                 Ver planos
               </button>
@@ -1499,7 +1499,7 @@
                 <h2 class="text-base font-bold text-[#f5f3ff]">Domínios personalizados</h2>
                 <p class="text-xs text-[#9b95b8]">Conecte seu próprio domínio (.com, .com.br, .io) apontando para a rede Nocturne.</p>
               </div>
-              <button onclick="showToast('Registros DNS verificados.', 'info')" class="inline-flex items-center gap-1.5 rounded-xl border border-[#262140] bg-[#110f1d] px-3 py-1.5 text-xs font-medium text-[#e9d5ff] hover:border-purple-400/40">
+              <button onclick="showToast('Registros DNS verificados.', 'info')" class="inline-flex items-center gap-1.5 rounded-xl border border-[#262140] bg-[#110f1d] px-3 py-1.5 text-xs font-medium text-[#fee2e2] hover:border-red-400/40">
                 <span>↻ Atualizar</span>
               </button>
             </div>
@@ -1534,7 +1534,7 @@
           </div>
 
           <div class="noc-glass flex flex-col items-center justify-center rounded-2xl px-6 py-16 text-center">
-            <div class="flex h-12 w-12 items-center justify-center rounded-2xl border border-purple-400/25 bg-purple-500/15 text-purple-300">
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl border border-red-400/25 bg-red-500/15 text-red-300">
               <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 16l-4-4-4 4m4-4v9"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg>
             </div>
             <h3 class="mt-4 text-base font-bold text-[#f5f3ff]">CDN Global Nocturne</h3>
@@ -1542,10 +1542,10 @@
               Distribua imagens, vídeos, bundles e arquivos estáticos globalmente com cache inteligente na borda.
             </p>
             <div class="mt-5 flex flex-wrap justify-center gap-2 max-w-xl">
-              ${badges.map(b => `<span class="rounded-xl border border-purple-400/20 bg-[#181529] px-2.5 py-1 text-[11px] font-medium text-[#e9d5ff]">${escapeHtml(b)}</span>`).join('')}
+              ${badges.map(b => `<span class="rounded-xl border border-red-400/20 bg-[#181529] px-2.5 py-1 text-[11px] font-medium text-[#fee2e2]">${escapeHtml(b)}</span>`).join('')}
             </div>
 
-            <div class="cdn-dots-pattern mt-8 h-24 w-full max-w-2xl rounded-2xl border border-purple-400/20 opacity-75"></div>
+            <div class="cdn-dots-pattern mt-8 h-24 w-full max-w-2xl rounded-2xl border border-red-400/20 opacity-75"></div>
           </div>
         </div>
       `;
@@ -1563,9 +1563,9 @@
               ${tabs.map(t => {
                 const active = state.buildsFilter === t;
                 return `
-                  <button onclick="state.buildsFilter='${t}'; render();" class="inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors ${active ? 'border-purple-400/50 bg-purple-500/20 text-white' : 'border-[#262140] bg-[#110f1d] text-[#9b95b8] hover:text-white'}">
+                  <button onclick="state.buildsFilter='${t}'; render();" class="inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors ${active ? 'border-red-400/50 bg-red-500/20 text-white' : 'border-[#262140] bg-[#110f1d] text-[#9b95b8] hover:text-white'}">
                     <span>${t}</span>
-                    <span class="rounded bg-[#181529] px-1.5 py-0.2 font-mono text-[10px] text-[#e9d5ff]">0</span>
+                    <span class="rounded bg-[#181529] px-1.5 py-0.2 font-mono text-[10px] text-[#fee2e2]">0</span>
                   </button>
                 `;
               }).join('')}
@@ -1578,7 +1578,7 @@
           </div>
 
           <div class="noc-glass flex flex-col items-center justify-center rounded-2xl px-6 py-20 text-center">
-            <div class="flex h-12 w-12 items-center justify-center rounded-2xl border border-purple-400/25 bg-purple-500/15 text-purple-300">
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl border border-red-400/25 bg-red-500/15 text-red-300">
               <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
             </div>
             <h3 class="mt-4 text-sm font-bold text-[#f5f3ff]">Sem builds para exibir</h3>
@@ -1629,17 +1629,17 @@
               <h1 class="text-base font-bold text-[#f5f3ff]">Registro de Atividades</h1>
               <p class="text-xs text-[#9b95b8]">Histórico completo de deploys, alterações de RAM e eventos dos seus containers.</p>
             </div>
-            <span class="rounded-xl border border-[#262140] bg-[#110f1d] px-3 py-1.5 font-mono text-xs text-purple-300">${state.recentActivity.length} eventos</span>
+            <span class="rounded-xl border border-[#262140] bg-[#110f1d] px-3 py-1.5 font-mono text-xs text-red-300">${state.recentActivity.length} eventos</span>
           </div>
 
           <div class="noc-glass rounded-2xl divide-y divide-[#262140]/70">
             ${state.recentActivity.map(ev => {
               const badgeColor = ev.type === 'commit'
-                ? 'bg-indigo-500/20 text-indigo-300 border-indigo-400/30'
+                ? 'bg-red-700/20 text-red-300 border-red-500/30'
                 : ev.type === 'ram'
                   ? 'bg-amber-500/15 text-amber-300 border-amber-400/30'
                   : ev.type === 'start'
-                    ? 'bg-purple-500/20 text-purple-300 border-purple-400/30'
+                    ? 'bg-red-500/20 text-red-300 border-red-400/30'
                     : 'bg-rose-500/15 text-rose-300 border-rose-400/30';
               return `
                 <div class="flex items-center justify-between px-4 py-3 text-xs hover:bg-[#181529]/60">
@@ -1682,7 +1682,7 @@
             </select>
           </div>
 
-          <div class="text-[11px] font-mono text-purple-300/80">${filtered.length} templates disponíveis</div>
+          <div class="text-[11px] font-mono text-red-300/80">${filtered.length} templates disponíveis</div>
 
           <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
             ${filtered.map(t => `
@@ -1700,9 +1700,9 @@
                 </div>
 
                 <div class="mt-4 flex items-center justify-between border-t border-[#262140]/70 pt-3 text-[11px]">
-                  <span class="font-mono text-purple-300">↓ ${escapeHtml(t.downloads)}</span>
+                  <span class="font-mono text-red-300">↓ ${escapeHtml(t.downloads)}</span>
                   <div class="flex items-center gap-1.5">
-                    ${t.tags.map(tag => `<span class="rounded-md bg-[#181529] border border-[#262140] px-1.5 py-0.5 text-[10px] text-[#e9d5ff]">${escapeHtml(tag)}</span>`).join('')}
+                    ${t.tags.map(tag => `<span class="rounded-md bg-[#181529] border border-[#262140] px-1.5 py-0.5 text-[10px] text-[#fee2e2]">${escapeHtml(tag)}</span>`).join('')}
                   </div>
                 </div>
               </div>
@@ -1729,18 +1729,18 @@
           <div class="noc-glass rounded-2xl p-5 space-y-4">
             <div>
               <h2 class="text-sm font-bold text-[#f5f3ff]">Sua API Key</h2>
-              <p class="text-xs text-[#9b95b8]">Envie no header <code class="rounded bg-[#181529] px-1.5 py-0.5 font-mono text-purple-300">api-token</code> das suas requisições.</p>
+              <p class="text-xs text-[#9b95b8]">Envie no header <code class="rounded bg-[#181529] px-1.5 py-0.5 font-mono text-red-300">api-token</code> das suas requisições.</p>
             </div>
 
-            <div class="rounded-xl border border-[#262140] bg-[#0a0912] px-3.5 py-2.5 font-mono text-xs text-[#e9d5ff] overflow-x-auto">
+            <div class="rounded-xl border border-[#262140] bg-[#0a0912] px-3.5 py-2.5 font-mono text-xs text-[#fee2e2] overflow-x-auto">
               ${state.apiKeyVisible ? escapeHtml(state.apiKey) : masked}
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
-              <button onclick="state.apiKeyVisible = !state.apiKeyVisible; render();" class="inline-flex items-center gap-1.5 rounded-xl border border-[#262140] bg-[#181529] px-3.5 py-1.5 text-xs font-semibold text-white hover:border-purple-400/40">
+              <button onclick="state.apiKeyVisible = !state.apiKeyVisible; render();" class="inline-flex items-center gap-1.5 rounded-xl border border-[#262140] bg-[#181529] px-3.5 py-1.5 text-xs font-semibold text-white hover:border-red-400/40">
                 <span>${state.apiKeyVisible ? 'Ocultar' : 'Mostrar'}</span>
               </button>
-              <button onclick="copyTextToClipboard(state.apiKey, 'Nocturne API Key copiada!')" class="inline-flex items-center gap-1.5 rounded-xl border border-[#262140] bg-[#181529] px-3.5 py-1.5 text-xs font-semibold text-white hover:border-purple-400/40">
+              <button onclick="copyTextToClipboard(state.apiKey, 'Nocturne API Key copiada!')" class="inline-flex items-center gap-1.5 rounded-xl border border-[#262140] bg-[#181529] px-3.5 py-1.5 text-xs font-semibold text-white hover:border-red-400/40">
                 <span>Copiar</span>
               </button>
               <button onclick="regenerateApiKey()" class="inline-flex items-center gap-1.5 rounded-xl border border-rose-500/35 bg-rose-500/10 px-3.5 py-1.5 text-xs font-semibold text-rose-300 hover:bg-rose-500/20">
@@ -1751,15 +1751,15 @@
 
           <div class="noc-glass rounded-2xl p-5 space-y-4">
             <div class="flex items-center gap-2">
-              <span class="font-mono text-xs text-purple-400">&lt;/&gt;</span>
+              <span class="font-mono text-xs text-red-400">&lt;/&gt;</span>
               <h2 class="text-sm font-bold text-[#f5f3ff]">Como usar</h2>
             </div>
 
             <p class="text-xs text-[#9b95b8]">Inclua o header <code class="font-mono text-white">api-token</code> em cada requisição feita à API Nocturne:</p>
 
-            <div class="flex items-center justify-between gap-2 rounded-xl border border-[#262140] bg-[#0a0912] p-3 font-mono text-xs text-purple-300 overflow-x-auto">
+            <div class="flex items-center justify-between gap-2 rounded-xl border border-[#262140] bg-[#0a0912] p-3 font-mono text-xs text-red-300 overflow-x-auto">
               <code>curl -H "api-token: SUA_API_KEY" https://api.nocturne.cloud/v2/user</code>
-              <button onclick="copyTextToClipboard('curl -H &quot;api-token: ' + state.apiKey + '&quot; https://api.nocturne.cloud/v2/user', 'Comando curl copiado!')" class="shrink-0 rounded-lg border border-[#262140] bg-[#181529] px-2.5 py-1 text-[10px] font-semibold text-white hover:border-purple-400/40">
+              <button onclick="copyTextToClipboard('curl -H &quot;api-token: ' + state.apiKey + '&quot; https://api.nocturne.cloud/v2/user', 'Comando curl copiado!')" class="shrink-0 rounded-lg border border-[#262140] bg-[#181529] px-2.5 py-1 text-[10px] font-semibold text-white hover:border-red-400/40">
                 Copiar
               </button>
             </div>
@@ -1784,7 +1784,7 @@
             <div>
               <div class="flex items-center gap-2">
                 <h1 class="text-base font-bold text-[#f5f3ff]">Variáveis globais da conta</h1>
-                <span class="rounded-lg bg-[#181529] border border-purple-400/25 px-2 py-0.5 font-mono text-[11px] text-purple-300">${validCount}/50</span>
+                <span class="rounded-lg bg-[#181529] border border-red-400/25 px-2 py-0.5 font-mono text-[11px] text-red-300">${validCount}/50</span>
               </div>
               <p class="mt-0.5 text-xs text-[#9b95b8]">Disponíveis para todos os seus aplicativos Nocturne. Variáveis de projeto e de aplicação têm precedência.</p>
             </div>
@@ -1798,13 +1798,13 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
-              <button onclick="state.globalVarsVisible = !state.globalVarsVisible; render();" class="rounded-xl border border-[#262140] bg-[#110f1d] px-3 py-2 text-xs font-medium text-[#e9d5ff] hover:border-purple-400/40">
+              <button onclick="state.globalVarsVisible = !state.globalVarsVisible; render();" class="rounded-xl border border-[#262140] bg-[#110f1d] px-3 py-2 text-xs font-medium text-[#fee2e2] hover:border-red-400/40">
                 ${state.globalVarsVisible ? 'Ocultar' : 'Mostrar'}
               </button>
-              <button onclick="copyAllGlobalVars()" class="rounded-xl border border-[#262140] bg-[#110f1d] px-3 py-2 text-xs font-medium text-[#e9d5ff] hover:border-purple-400/40">
+              <button onclick="copyAllGlobalVars()" class="rounded-xl border border-[#262140] bg-[#110f1d] px-3 py-2 text-xs font-medium text-[#fee2e2] hover:border-red-400/40">
                 Copiar tudo
               </button>
-              <button onclick="openEnvPasteModal()" class="rounded-xl border border-[#262140] bg-[#110f1d] px-3 py-2 text-xs font-medium text-[#e9d5ff] hover:border-purple-400/40">
+              <button onclick="openEnvPasteModal()" class="rounded-xl border border-[#262140] bg-[#110f1d] px-3 py-2 text-xs font-medium text-[#fee2e2] hover:border-red-400/40">
                 Colar .env
               </button>
               <button onclick="addGlobalVarRow()" class="noc-gradient-btn rounded-xl px-3.5 py-2 text-xs font-bold text-white">
@@ -1814,8 +1814,8 @@
           </div>
 
           <div class="noc-glass flex items-center gap-2 rounded-xl px-3.5 py-2.5 text-xs text-[#9b95b8]">
-            <span class="font-mono text-purple-300">✦</span>
-            <span>Quando a mesma chave existe em mais de um nível, vale a mais específica: <code class="font-mono text-[#e9d5ff]">app &gt; projeto &gt; conta(global)</code>.</span>
+            <span class="font-mono text-red-300">✦</span>
+            <span>Quando a mesma chave existe em mais de um nível, vale a mais específica: <code class="font-mono text-[#fee2e2]">app &gt; projeto &gt; conta(global)</code>.</span>
           </div>
 
           <!-- Key-Value Table -->
@@ -1830,10 +1830,10 @@
               ${filteredVars.map(item => `
                 <div class="grid grid-cols-12 items-center gap-2 px-4 py-2.5">
                   <div class="col-span-5">
-                    <input type="text" value="${escapeHtml(item.key)}" oninput="updateGlobalVar(${item.idx}, 'key', this.value)" placeholder="NOME" class="w-full rounded-xl border border-[#262140] bg-[#0a0912] px-3 py-1.5 font-mono text-xs text-white placeholder-[#5e587a] focus:border-purple-400 focus:outline-none" />
+                    <input type="text" value="${escapeHtml(item.key)}" oninput="updateGlobalVar(${item.idx}, 'key', this.value)" placeholder="NOME" class="w-full rounded-xl border border-[#262140] bg-[#0a0912] px-3 py-1.5 font-mono text-xs text-white placeholder-[#7a5858] focus:border-red-400 focus:outline-none" />
                   </div>
                   <div class="col-span-6">
-                    <input type="${state.globalVarsVisible ? 'text' : 'password'}" value="${escapeHtml(item.value)}" oninput="updateGlobalVar(${item.idx}, 'value', this.value)" placeholder="VALOR" class="w-full rounded-xl border border-[#262140] bg-[#0a0912] px-3 py-1.5 font-mono text-xs text-white placeholder-[#5e587a] focus:border-purple-400 focus:outline-none" />
+                    <input type="${state.globalVarsVisible ? 'text' : 'password'}" value="${escapeHtml(item.value)}" oninput="updateGlobalVar(${item.idx}, 'value', this.value)" placeholder="VALOR" class="w-full rounded-xl border border-[#262140] bg-[#0a0912] px-3 py-1.5 font-mono text-xs text-white placeholder-[#7a5858] focus:border-red-400 focus:outline-none" />
                   </div>
                   <div class="col-span-1 text-right">
                     <button onclick="removeGlobalVarRow(${item.idx})" title="Remover" class="rounded-lg p-1.5 text-[#9b95b8] hover:bg-rose-500/15 hover:text-rose-400">
@@ -1845,7 +1845,7 @@
             </div>
 
             <div class="flex items-center justify-between border-t border-[#262140] bg-[#151226]/70 px-4 py-2.5 text-xs">
-              <button onclick="addGlobalVarRow()" class="font-semibold text-purple-300 hover:text-white">+ Adicionar linha</button>
+              <button onclick="addGlobalVarRow()" class="font-semibold text-red-300 hover:text-white">+ Adicionar linha</button>
               <button onclick="clearAllGlobalVars()" class="text-[#9b95b8] hover:text-rose-400">Remover todos</button>
             </div>
           </div>
@@ -2083,7 +2083,7 @@
       state.activeConsoleAppId = appId;
       document.getElementById('consoleAppTitle').textContent = `nocturne-shell — ${app.name} (${app.id})`;
       const dot = document.getElementById('consoleStatusDot');
-      dot.className = `h-2.5 w-2.5 rounded-full ${app.status === 'Online' ? 'bg-[#a855f7]' : 'bg-rose-500'}`;
+      dot.className = `h-2.5 w-2.5 rounded-full ${app.status === 'Online' ? 'bg-[#dc2626]' : 'bg-rose-500'}`;
       renderConsoleLogs();
       const modal = document.getElementById('consoleModal');
       modal.classList.remove('hidden');
