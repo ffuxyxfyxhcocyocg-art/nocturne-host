@@ -322,6 +322,38 @@ async function nocturneLoadApplications(){
   });
  }catch(error){target.textContent="Falha ao carregar: "+error.message;}
 }
+
+async function nocturneLoadEnv(id) {
+ const list=routeView.querySelector("#botEnvList"); if(!list)return;
+ list.textContent="Carregando variáveis…";
+ try {
+  const {variables=[]}=await api("/api/bots/"+encodeURIComponent(id)+"/env");
+  list.replaceChildren();
+  if(!variables.length){const p=document.createElement("p");p.className="muted-empty";p.textContent="Nenhuma variável configurada.";list.append(p);return;}
+  variables.forEach(item=>{
+   const row=document.createElement("div");row.className="nocturne-env-row";
+   const name=document.createElement("code");name.textContent=item.name;
+   const masked=document.createElement("span");masked.textContent="••••••••";masked.setAttribute("aria-label","Valor protegido");
+   const remove=document.createElement("button");remove.type="button";remove.className="danger-action";remove.textContent="Excluir";
+   remove.addEventListener("click",async()=>{if(!confirm("Excluir a variável "+item.name+"?"))return;remove.disabled=true;try{await api("/api/bots/"+encodeURIComponent(id)+"/env/"+encodeURIComponent(item.name),{method:"DELETE"});await nocturneLoadEnv(id);}catch(error){remove.disabled=false;alert(error.message);}});
+   row.append(name,masked,remove);list.append(row);
+  });
+ } catch(error){list.textContent="Falha ao carregar: "+error.message;}
+}
+async function nocturneSaveEnv(event,id) {
+ event.preventDefault();
+ const form=event.currentTarget, button=form.querySelector("button[type=submit]"), status=routeView.querySelector("#botEnvStatus");
+ const name=routeView.querySelector("#botEnvName").value.trim().toUpperCase();
+ const value=routeView.querySelector("#botEnvValue").value;
+ button.disabled=true;
+ try {
+  await api("/api/bots/"+encodeURIComponent(id)+"/env",{method:"POST",body:JSON.stringify({name,value})});
+  form.reset();status.textContent="Variável criptografada e salva. O worker ainda não injeta o valor no bot.";status.dataset.state="success";
+  await nocturneLoadEnv(id);
+ } catch(error){status.textContent="Erro: "+error.message;status.dataset.state="error";}
+ finally{button.disabled=false;}
+}
+
 async function nocturneAppDetail(id,tab="overview"){
  let bots=[];try{({bots=[]}=await api("/api/bots"));}catch{}
  const bot=bots.find(x=>String(x.id)===String(id));
@@ -332,7 +364,7 @@ async function nocturneAppDetail(id,tab="overview"){
  if(tab==="overview") content='<div class="nocturne-feature-grid">'+nocturneInfoCard("Status da aplicação","Estado atual: "+(bot.status||"stopped").toUpperCase(),bot.status==="running"?"ONLINE":"OFFLINE")+nocturneInfoCard("Runtime",(bot.runtime||"node").toUpperCase(),"CONFIGURADO")+nocturneInfoCard("Controles","Iniciar, parar e reiniciar ficarão disponíveis após a conexão do worker.","MOTOR PENDENTE")+'</div><div class="nocturne-inline-note">O cadastro do bot está salvo. A execução de código ainda não foi ativada.</div>';
  else if(tab==="logs") content='<div class="nocturne-console"><div class="console-head"><span>LOGS · '+nocturneEsc(bot.name)+'</span><span>AGUARDANDO WORKER</span></div><pre>Não há processo em execução para gerar logs.</pre></div>';
  else if(tab==="metrics") content='<div class="nocturne-feature-grid">'+nocturneInfoCard("CPU","Sem leitura de uso real.","SEM DADOS")+nocturneInfoCard("Memória RAM","Sem leitura de memória do processo.","SEM DADOS")+nocturneInfoCard("Rede e uptime","Métricas disponíveis após inicialização do worker.","SEM DADOS")+'</div>';
- else if(tab==="variables") content='<div class="nocturne-inline-note">O cofre de variáveis por aplicação ainda não foi implementado. Não armazene tokens nesta tela.</div>';
+ else if(tab==="variables") content="<section class=\"route-card\"><span class=\"section-eyebrow\">CONFIGURAÇÃO DO BOT</span><h2>Variáveis de ambiente</h2><p>Guarde o token do bot e outras configurações. Os valores são criptografados e nunca serão exibidos novamente.</p><form id=\"botEnvForm\" class=\"app-settings-form\"><label>Nome da variável<input id=\"botEnvName\" maxlength=\"64\" placeholder=\"DISCORD_TOKEN\" autocomplete=\"off\" required></label><label>Valor secreto<input id=\"botEnvValue\" type=\"password\" maxlength=\"16384\" placeholder=\"Cole o valor aqui\" autocomplete=\"new-password\" required></label><button type=\"submit\" class=\"nocturne-save\">Salvar variável</button><p id=\"botEnvStatus\" class=\"upload-status\" role=\"status\">O valor será guardado criptografado.</p></form><div class=\"nocturne-env-list\"><h3>Variáveis salvas</h3><div id=\"botEnvList\">Carregando…</div></div></section><div class=\"nocturne-inline-note\">Exemplo para bot Discord: DISCORD_TOKEN, CLIENT_ID e GUILD_ID. O token não aparece na tela após salvar. A injeção no processo depende da ativação do worker.</div>"
  else if(tab==="files") content='<div class="nocturne-inline-note">Envie pacotes ZIP pela área Arquivos. A navegação e edição de arquivos dentro do container será habilitada com o worker isolado.</div><button class="nocturne-action" id="goStorage">Abrir arquivos enviados</button>';
  else if(tab==="backups") content='<div class="nocturne-inline-note">Nenhum backup foi criado. O recurso será ativado quando o armazenamento e o worker estiverem conectados.</div>';
  else if(tab==="commit") content='<div class="nocturne-inline-note">Commit de código será conectado ao fluxo de upload e ao deploy. Nenhum commit fictício será exibido.</div>';
@@ -342,6 +374,7 @@ async function nocturneAppDetail(id,tab="overview"){
  routeView.innerHTML=nocturnePageShell(nocturneEsc(bot.name),"APPLICATION WORKSPACE","Gerencie os detalhes e recursos desta aplicação.",'<div class="nocturne-app-toolbar"><span class="nocturne-state">'+nocturneEsc(bot.status||"stopped").toUpperCase()+'</span><div class="nocturne-app-controls"><button disabled title="Worker ainda não conectado">▶ Iniciar</button><button disabled title="Worker ainda não conectado">↻ Reiniciar</button><button disabled title="Worker ainda não conectado">■ Parar</button></div></div><div class="nocturne-tabs">'+tabLinks+'</div><section class="nocturne-tab-content">'+content+'</section>');
  routeView.querySelectorAll("[data-app-tab]").forEach(btn=>btn.addEventListener("click",()=>render("app:"+id+":"+btn.dataset.appTab)));
  routeView.querySelector("#goStorage")?.addEventListener("click",()=>render("storage"));
+ if(tab==="variables"){routeView.querySelector("#botEnvForm")?.addEventListener("submit",event=>nocturneSaveEnv(event,id));nocturneLoadEnv(id);}
  routeView.querySelector("#appSettingsForm")?.addEventListener("submit",async event=>{
   event.preventDefault();const button=event.currentTarget.querySelector("button[type=submit]");const status=routeView.querySelector("#appSettingsStatus");button.disabled=true;
   try{await api("/api/bots/"+encodeURIComponent(id),{method:"PATCH",body:JSON.stringify({name:routeView.querySelector("#appEditName").value.trim(),runtime:routeView.querySelector("#appEditRuntime").value})});status.textContent="Alterações salvas.";status.dataset.state="success";await nocturneAppDetail(id,"settings");}
