@@ -1,107 +1,2296 @@
-<!doctype html>
-<html lang="pt-BR">
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#08070f"><title>NOCTURNE CLOUD — Painel de Hospedagem</title>
-<link rel="stylesheet" href="/styles.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOCTURNE — Cloud Engine & Hosting Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            noc: {
+              bg: '#06060a',
+              sidebar: '#0a0912',
+              card: '#110f1d',
+              elevated: '#181529',
+              hover: '#201c36',
+              border: '#262140',
+              text: '#f5f3ff',
+              muted: '#9b95b8',
+              violet: '#8b5cf6',
+              purple: '#a855f7',
+              indigo: '#6366f1',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background-color: #06060a;
+      color: #f5f3ff;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+    .nocturne-nebula {
+      background-image:
+        radial-gradient(ellipse 75% 45% at 50% -10%, rgba(139, 92, 246, 0.22), transparent 65%),
+        radial-gradient(circle at 12% 35%, rgba(99, 102, 241, 0.12), transparent 45%),
+        radial-gradient(circle at 88% 72%, rgba(168, 85, 247, 0.14), transparent 50%),
+        linear-gradient(180deg, #07060d 0%, #050508 100%);
+    }
+    .noc-glass {
+      background: rgba(17, 15, 29, 0.74);
+      border: 1px solid rgba(139, 92, 246, 0.2);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.78), inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+    }
+    .noc-glass-hover:hover {
+      border-color: rgba(168, 85, 247, 0.42);
+      background: rgba(24, 21, 41, 0.84);
+    }
+    .noc-gradient-btn {
+      background: linear-gradient(135deg, #8b5cf6 0%, #a855f7 50%, #6366f1 100%);
+      box-shadow: 0 4px 20px -4px rgba(139, 92, 246, 0.55);
+      transition: all 0.2s ease;
+    }
+    .noc-gradient-btn:hover {
+      filter: brightness(1.08);
+      box-shadow: 0 6px 26px -2px rgba(168, 85, 247, 0.75);
+    }
+    .nav-item-active {
+      background: linear-gradient(90deg, rgba(139, 92, 246, 0.2) 0%, rgba(99, 102, 241, 0.08) 100%);
+      color: #f5f3ff !important;
+      border-color: rgba(168, 85, 247, 0.38) !important;
+      box-shadow: inset 2px 0 0 0 #a855f7;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #08070f;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #282245;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3d3469;
+    }
+    .pulse-violet {
+      box-shadow: 0 0 0 0 rgba(168, 85, 247, 0.75);
+      animation: pulseViolet 2s infinite;
+    }
+    @keyframes pulseViolet {
+      0% { box-shadow: 0 0 0 0 rgba(168, 85, 247, 0.7); }
+      70% { box-shadow: 0 0 0 6px rgba(168, 85, 247, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(168, 85, 247, 0); }
+    }
+    .cdn-dots-pattern {
+      background-image: radial-gradient(rgba(168, 85, 247, 0.28) 1.2px, transparent 1.2px);
+      background-size: 16px 16px;
+    }
+  </style>
 </head>
-<body>
-<section id="loginScreen" class="login-screen"><div class="login-card"><div class="login-brand"><span>☾</span><div><b>NOCTURNE</b><small>BOT HOSTING PLATFORM</small></div></div><div class="login-divider"></div><div class="login-eyebrow">SEU ESPAÇO. SEUS BOTS.</div><h1>Entre na <em>NOCTURNE</em></h1><p>Conecte sua conta Discord para acessar sua hospedagem e gerenciar seus bots.</p><button id="discordLogin" class="discord-login" type="button"><span>◉</span> Continuar com Discord</button><div id="loginMessage" class="login-message" role="status"></div><small class="login-legal">Autorização segura pela sua conta Discord.</small></div><div class="login-footer">NOCTURNE HOST <span>SECURE ACCESS</span></div></section><div class="mobile-scrim" id="scrim"></div>
-<aside class="sidebar" id="sidebar" aria-label="Menu principal">
- <div class="side-head">
-  <a class="brand" href="#overview"><span class="brand-icon">☾</span><span><b>NOCTURNE <span class="brand-cloud">CLOUD</span></b><small>PENSE · HOSPEDE · ESCALE</small></span></a>
-  <button class="close-menu" id="closeMenu" aria-label="Fechar menu">×</button>
- </div>
- <div class="workspace"><span class="workspace-avatar">N</span><span><b>NOCTURNE HOST</b><small>Seu ambiente</small></span><span class="chevrons">⌃<br>⌄</span></div>
- <label class="menu-search"><span>⌕</span><input id="menuSearch" type="search" placeholder="Buscar no menu..." autocomplete="off"></label>
- <nav id="mainNav">
-  <div class="nav-section-title">WORKSPACE</div><div class="nav-group">
-   <a class="nav-link active" href="#overview"><span class="nav-icon">▱</span><span>Visão geral</span></a>
-   <a class="nav-link" href="#applications"><span class="nav-icon">▦</span><span>Aplicações</span></a>
-   <a class="nav-link" href="#resources"><span class="nav-icon">◉</span><span>Monitoramento</span></a>
-   <a class="nav-link" href="#databases"><span class="nav-icon">▤</span><span>Bancos de dados</span></a>
-   <a class="nav-link" href="#domains"><span class="nav-icon">◎</span><span>Domínios</span></a>
-   <a class="nav-link" href="#templates"><span class="nav-icon">✧</span><span>Templates</span></a>
+<body class="nocturne-nebula min-h-screen text-[#f5f3ff] antialiased selection:bg-purple-500/30 selection:text-purple-100">
+
+  <!-- Toast Notification Container (no alert()) -->
+  <div id="toastContainer" class="fixed top-4 right-4 z-[70] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebarBackdrop" class="fixed inset-0 z-40 hidden bg-black/75 backdrop-blur-xs lg:hidden" onclick="toggleMobileSidebar(false)"></div>
+
+  <div class="flex min-h-screen">
+    <!-- FIXED LEFT SIDEBAR (248px) -->
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 flex w-[248px] -translate-x-full flex-col border-r border-[#262140] bg-[#0a0912]/95 backdrop-blur-xl transition-transform duration-200 ease-out lg:translate-x-0">
+      <!-- Nocturne Brand Header -->
+      <div class="flex h-16 items-center justify-between border-b border-[#262140]/80 px-4">
+        <button onclick="navigate('visao-geral')" class="flex items-center gap-2.5 text-left focus:outline-none group">
+          <!-- Nocturne 4-point Orbital Star Emblem -->
+          <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-purple-500/35 bg-gradient-to-br from-purple-600/25 via-indigo-600/20 to-transparent shadow-inner">
+            <svg class="h-6 w-6 transition-transform duration-300 group-hover:scale-110" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <path d="M32 5C34.7 20.6 43.4 29.3 59 32C43.4 34.7 34.7 43.4 32 59C29.3 43.4 20.6 34.7 5 32C20.6 29.3 29.3 20.6 32 5Z" fill="url(#nocStarGrad)" />
+              <ellipse cx="32" cy="32" rx="25" ry="8.5" transform="rotate(-24 32 32)" stroke="rgba(192,132,252,0.65)" stroke-width="1.6" />
+              <defs>
+                <linearGradient id="nocStarGrad" x1="5" y1="5" x2="59" y2="59" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#ffffff" />
+                  <stop offset="0.5" stop-color="#c084fc" />
+                  <stop offset="1" stop-color="#6366f1" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="text-[15px] font-black tracking-[0.14em] text-white">NOCTURNE</span>
+              <span class="rounded bg-purple-500/20 border border-purple-400/30 px-1.5 py-0.2 font-mono text-[9px] font-bold text-purple-300">CLOUD</span>
+            </div>
+            <p class="font-mono text-[9px] uppercase tracking-[0.18em] text-[#9b95b8]">PENSE • HOSPEDE • ESCALE</p>
+          </div>
+        </button>
+
+        <button onclick="toggleMobileSidebar(false)" title="Recolher menu" class="rounded-lg p-1.5 text-[#9b95b8] hover:bg-[#181529] hover:text-white transition-colors lg:hidden">
+          ✕
+        </button>
+      </div>
+
+      <!-- Scrollable Navigation Area -->
+      <div class="flex-1 overflow-y-auto px-3 py-3.5 space-y-5">
+        <!-- Primary Nav -->
+        <nav class="space-y-1" aria-label="Navegação Principal">
+          <button data-nav="visao-geral" onclick="navigate('visao-geral')" class="nav-btn flex w-full items-center gap-2.5 rounded-xl border border-transparent px-3 py-2 text-[13px] font-medium text-[#9b95b8] hover:bg-[#181529] hover:text-[#f5f3ff] transition-all">
+            <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z" />
+            </svg>
+            <span>Visão geral</span>
+          </button>
+
+          <button data-nav="projetos" onclick="navigate('projetos')" class="nav-btn flex w-full items-center gap-2.5 rounded-xl border border-transparent px-3 py-2 text-[13px] font-medium text-[#9b95b8] hover:bg-[#181529] hover:text-[#f5f3ff] transition-all">
+            <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z" />
+            </svg>
+            <span>Projetos</span>
+          </button>
+
+          <button data-nav="aplicacoes" onclick="navigate('aplicacoes')" class="nav-btn flex w-full items-center gap-2.5 rounded-xl border border-transparent px-3 py-2 text-[13px] font-medium text-[#9b95b8] hover:bg-[#181529] hover:text-[#f5f3ff] transition-all">
+            <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+              <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+              <line x1="12" y1="22.08" x2="12" y2="12" />
+            </svg>
+            <span>Aplicações</span>
+          </button>
+
+          <button data-nav="banco-de-dados" onclick="navigate('banco-de-dados')" class="nav-btn flex w-full items-center gap-2.5 rounded-xl border border-transparent px-3 py-2 text-[13px] font-medium text-[#9b95b8] hover:bg-[#181529] hover:text-[#f5f3ff] transition-all">
+            <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <ellipse cx="12" cy="5" rx="9" ry="3" />
+              <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
+              <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+            </svg>
+            <span>Banco de dados</span>
+          </button>
+
+          <button data-nav="dominios" onclick="navigate('dominios')" class="nav-btn flex w-full items-center gap-2.5 rounded-xl border border-transparent px-3 py-2 text-[13px] font-medium text-[#9b95b8] hover:bg-[#181529] hover:text-[#f5f3ff] transition-all">
+            <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <circle cx="12" cy="12" r="9" />
+              <line x1="3.6" y1="9" x2="20.4" y2="9" />
+              <line x1="3.6" y1="15" x2="20.4" y2="15" />
+              <path d="M12 3a14.5 14.5 0 0 1 0 18 14.5 14.5 0 0 1 0-18" />
+            </svg>
+            <span>Domínios</span>
+          </button>
+
+          <button data-nav="vps" onclick="navigate('vps')" class="nav-btn flex w-full items-center justify-between rounded-xl border border-transparent px-3 py-2 text-[13px] font-medium text-[#9b95b8] hover:bg-[#181529] hover:text-[#f5f3ff] transition-all">
+            <span class="flex items-center gap-2.5">
+              <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                <rect x="2" y="3" width="20" height="7" rx="2" />
+                <rect x="2" y="14" width="20" height="7" rx="2" />
+                <line x1="6" y1="6.5" x2="6.01" y2="6.5" />
+                <line x1="6" y1="17.5" x2="6.01" y2="17.5" />
+              </svg>
+              <span>VPS</span>
+            </span>
+            <span class="rounded-md bg-purple-500/20 border border-purple-400/35 px-1.5 py-0.5 text-[9px] font-bold tracking-wider text-purple-200">NOVO</span>
+          </button>
+
+          <button data-nav="cdn" onclick="navigate('cdn')" class="nav-btn flex w-full items-center justify-between rounded-xl border border-transparent px-3 py-2 text-[13px] font-medium text-[#9b95b8] hover:bg-[#181529] hover:text-[#f5f3ff] transition-all">
+            <span class="flex items-center gap-2.5">
+              <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16 16l-4-4-4 4m4-4v9" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3" />
+              </svg>
+              <span>CDN</span>
+            </span>
+            <span class="rounded-md bg-purple-500/20 border border-purple-400/35 px-1.5 py-0.5 text-[9px] font-bold tracking-wider text-purple-200">NOVO</span>
+          </button>
+
+          <div onclick="showToast('Nocturne Object Storage (S3) entra em beta privado em breve.', 'info')" class="flex w-full cursor-not-allowed items-center justify-between rounded-xl px-3 py-2 text-[13px] font-medium text-[#5e587a]">
+            <span class="flex items-center gap-2.5">
+              <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                <path d="M21 8v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8" />
+                <path d="M1 3h22v5H1z" />
+                <path d="M10 12h4" />
+              </svg>
+              <span>Object storage</span>
+            </span>
+            <span class="rounded-md bg-[#131122] border border-[#221d38] px-1.5 py-0.5 text-[9px] font-semibold tracking-wider text-[#6e678f]">EM BREVE</span>
+          </div>
+        </nav>
+
+        <!-- Expandable FERRAMENTAS Section -->
+        <div class="border-t border-[#262140]/80 pt-3">
+          <button id="toolsAccordionBtn" onclick="toggleToolsAccordion()" class="flex w-full items-center justify-between px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-[#9b95b8] hover:text-[#f5f3ff] transition-colors">
+            <span>FERRAMENTAS</span>
+            <svg id="toolsChevron" class="h-3.5 w-3.5 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </button>
+
+          <div id="toolsSubmenu" class="mt-1 space-y-1">
+            <button data-nav="builds" onclick="navigate('builds')" class="nav-btn flex w-full items-center gap-2.5 rounded-xl border border-transparent px-3 py-2 text-[13px] font-medium text-[#9b95b8] hover:bg-[#181529] hover:text-[#f5f3ff] transition-all">
+              <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+              </svg>
+              <span>Builds</span>
+            </button>
+
+            <button data-nav="snapshots" onclick="navigate('snapshots')" class="nav-btn flex w-full items-center gap-2.5 rounded-xl border border-transparent px-3 py-2 text-[13px] font-medium text-[#9b95b8] hover:bg-[#181529] hover:text-[#f5f3ff] transition-all">
+              <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                <circle cx="12" cy="13" r="4" />
+              </svg>
+              <span>Snapshots</span>
+            </button>
+
+            <button data-nav="atividade" onclick="navigate('atividade')" class="nav-btn flex w-full items-center gap-2.5 rounded-xl border border-transparent px-3 py-2 text-[13px] font-medium text-[#9b95b8] hover:bg-[#181529] hover:text-[#f5f3ff] transition-all">
+              <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                <circle cx="12" cy="12" r="9" />
+                <polyline points="12 7 12 12 15 15" />
+              </svg>
+              <span>Atividade</span>
+            </button>
+
+            <button data-nav="templates" onclick="navigate('templates')" class="nav-btn flex w-full items-center gap-2.5 rounded-xl border border-transparent px-3 py-2 text-[13px] font-medium text-[#9b95b8] hover:bg-[#181529] hover:text-[#f5f3ff] transition-all">
+              <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                <rect x="3" y="3" width="7" height="7" rx="1" />
+                <rect x="14" y="3" width="7" height="7" rx="1" />
+                <rect x="14" y="14" width="7" height="7" rx="1" />
+                <rect x="3" y="14" width="7" height="7" rx="1" />
+              </svg>
+              <span>Templates</span>
+            </button>
+
+            <button data-nav="chaves-api" onclick="navigate('chaves-api')" class="nav-btn flex w-full items-center gap-2.5 rounded-xl border border-transparent px-3 py-2 text-[13px] font-medium text-[#9b95b8] hover:bg-[#181529] hover:text-[#f5f3ff] transition-all">
+              <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4" />
+              </svg>
+              <span>Chaves de API</span>
+            </button>
+
+            <button data-nav="variaveis-globais" onclick="navigate('variaveis-globais')" class="nav-btn flex w-full items-center gap-2.5 rounded-xl border border-transparent px-3 py-2 text-[13px] font-medium text-[#9b95b8] hover:bg-[#181529] hover:text-[#f5f3ff] transition-all">
+              <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                <line x1="4" y1="21" x2="4" y2="14" />
+                <line x1="4" y1="10" x2="4" y2="3" />
+                <line x1="12" y1="21" x2="12" y2="12" />
+                <line x1="12" y1="8" x2="12" y2="3" />
+                <line x1="20" y1="21" x2="20" y2="16" />
+                <line x1="20" y1="12" x2="20" y2="3" />
+                <line x1="1" y1="14" x2="7" y2="14" />
+                <line x1="9" y1="8" x2="15" y2="8" />
+                <line x1="17" y1="16" x2="23" y2="16" />
+              </svg>
+              <span>Variáveis globais</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar Footer Links + Status + User Card -->
+      <div class="border-t border-[#262140]/80 p-3 space-y-1.5">
+        <button onclick="showToast('Documentação Nocturne API v2 & CLI carregada.', 'info')" class="flex w-full items-center justify-between rounded-xl px-2.5 py-1.5 text-[12.5px] font-medium text-[#9b95b8] hover:bg-[#181529] hover:text-[#f5f3ff] transition-colors">
+          <span class="flex items-center gap-2">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+            </svg>
+            <span>Documentação</span>
+          </span>
+          <span class="text-[11px]">↗</span>
+        </button>
+
+        <div onclick="showToast('Clusters Nocturne (NEBULA-01, VOID-EU, AETHER-BR) 100% operacionais.', 'success')" class="flex cursor-pointer items-center gap-2.5 rounded-xl px-2.5 py-1.5 text-[12.5px] font-medium text-[#9b95b8] hover:bg-[#181529] hover:text-[#f5f3ff] transition-colors">
+          <span class="h-2 w-2 rounded-full bg-[#a855f7] pulse-violet"></span>
+          <span>Tudo operacional</span>
+        </div>
+
+        <!-- User Footer Card -->
+        <button onclick="openPlansModal()" class="mt-1 flex w-full items-center justify-between rounded-xl border border-purple-500/25 bg-[#131122] px-3 py-2.5 text-left hover:border-purple-400/50 hover:bg-[#1a1630] transition-all">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-purple-600 to-indigo-600 text-xs font-extrabold text-white shadow">
+              M
+            </div>
+            <div class="min-w-0">
+              <div id="sidebarUserName" class="truncate text-[13px] font-bold text-[#f5f3ff]">Mestre</div>
+              <div id="sidebarUserPlan" class="text-[11px] font-mono text-purple-300/80">Nocturne Free</div>
+            </div>
+          </div>
+          <svg class="h-4 w-4 shrink-0 text-[#9b95b8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M7 15l5 5 5-5" />
+            <path d="M7 9l5-5 5 5" />
+          </svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT WRAPPER -->
+    <div class="flex min-w-0 flex-1 flex-col lg:pl-[248px]">
+      <!-- Top Breadcrumb Bar -->
+      <header class="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-[#262140]/80 bg-[#07060d]/85 px-4 backdrop-blur-xl lg:px-6">
+        <div class="flex items-center gap-2.5 text-[13px]">
+          <!-- Mobile Sidebar Toggle -->
+          <button onclick="toggleMobileSidebar(true)" aria-label="Abrir menu" class="rounded-xl border border-[#262140] bg-[#110f1d] p-2 text-[#9b95b8] hover:text-white lg:hidden">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+
+          <!-- Workspace Switcher Dropdown -->
+          <div class="relative">
+            <button id="workspaceBtn" onclick="toggleWorkspaceMenu()" class="flex items-center gap-2 rounded-xl border border-purple-500/20 bg-[#110f1d] px-2.5 py-1.5 font-semibold text-[#f5f3ff] hover:border-purple-400/45 transition-colors">
+              <span class="flex h-5 w-5 items-center justify-center rounded-md bg-purple-500/25 text-[11px] font-extrabold text-purple-300">✦</span>
+              <span id="headerWorkspaceName">Mestre</span>
+              <svg class="h-3.5 w-3.5 text-[#9b95b8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M7 15l5 5 5-5" />
+                <path d="M7 9l5-5 5 5" />
+              </svg>
+            </button>
+
+            <div id="workspaceDropdown" class="noc-glass absolute left-0 mt-2 hidden w-60 rounded-2xl p-1.5 shadow-2xl">
+              <div class="px-2.5 py-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#9b95b8]">Workspaces Nocturne</div>
+              <button onclick="selectWorkspace('Mestre', 'Nocturne Free')" class="flex w-full items-center justify-between rounded-xl bg-[#181529] px-2.5 py-2 text-left text-xs text-white">
+                <span class="flex items-center gap-2">
+                  <span class="flex h-5 w-5 items-center justify-center rounded bg-purple-500/25 font-bold text-purple-300">✦</span>
+                  <span class="font-semibold">Mestre</span>
+                </span>
+                <span class="rounded bg-purple-500/20 px-1.5 py-0.5 font-mono text-[10px] text-purple-300">Free</span>
+              </button>
+              <button onclick="openPlansModal(); toggleWorkspaceMenu();" class="mt-1 flex w-full items-center gap-2 rounded-xl px-2.5 py-2 text-left text-xs text-[#9b95b8] hover:bg-[#181529] hover:text-white">
+                <span class="flex h-5 w-5 items-center justify-center rounded border border-dashed border-purple-400/40 text-xs text-purple-300">+</span>
+                <span>Criar novo cluster (Singularity)</span>
+              </button>
+            </div>
+          </div>
+
+          <span class="text-[#3f3766]">/</span>
+
+          <!-- Dynamic Breadcrumb Trail -->
+          <div id="breadcrumbTrail" class="flex items-center gap-2 font-medium text-[#f5f3ff]">
+            <span>Visão geral</span>
+          </div>
+        </div>
+
+        <!-- Right Quick Action -->
+        <div class="flex items-center gap-2.5">
+          <button onclick="openPlansModal()" class="hidden md:inline-flex items-center gap-1.5 rounded-xl border border-purple-400/30 bg-purple-500/10 px-3 py-1.5 text-xs font-semibold text-purple-200 hover:bg-purple-500/20 transition-colors">
+            <span>✦ Premium</span>
+          </button>
+          <button onclick="navigate('criar-aplicacao')" class="noc-gradient-btn inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold text-white">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M12 5v14m-7-7h14" />
+            </svg>
+            <span>Nova Aplicação</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Dynamic Viewport -->
+      <main id="mainViewport" class="mx-auto w-full max-w-[1380px] flex-1 p-4 lg:p-6 pb-24">
+        <!-- Views injected via JS -->
+      </main>
+    </div>
   </div>
-  <div class="nav-section-title">DESENVOLVIMENTO</div><div class="nav-group">
-   <a class="nav-link" href="#builds"><span class="nav-icon">∿</span><span>Monitor de builds</span></a>
-   <a class="nav-link" href="#deployments"><span class="nav-icon">⇧</span><span>Implantações</span></a>
-   <a class="nav-link" href="#snapshots"><span class="nav-icon">◷</span><span>Snapshots</span></a>
-   <a class="nav-link" href="#logs"><span class="nav-icon">≋</span><span>Logs</span></a>
-   <a class="nav-link" href="#storage"><span class="nav-icon">▣</span><span>Arquivos</span></a>
-   <a class="nav-link" href="#variables"><span class="nav-icon">{ }</span><span>Variáveis globais</span></a>
-   <a class="nav-link" href="#projects"><span class="nav-icon">⌘</span><span>Projetos</span></a>
-   <a class="nav-link" href="#github"><span class="nav-icon">⑂</span><span>Integração Git</span></a>
-   <a class="nav-link" href="#webhooks"><span class="nav-icon">⌁</span><span>Webhooks</span></a>
+
+  <!-- Floating Violet Support Chat Button -->
+  <button onclick="toggleSupportWidget()" aria-label="Suporte Nocturne" class="noc-gradient-btn fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center justify-center rounded-full text-white transition-transform hover:scale-105">
+    <svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z" />
+    </svg>
+  </button>
+
+  <!-- Support Mini-Widget -->
+  <div id="supportWidget" class="noc-glass fixed bottom-20 right-5 z-50 hidden w-80 rounded-2xl shadow-2xl overflow-hidden">
+    <div class="flex items-center justify-between border-b border-[#262140] bg-[#181529] px-4 py-3">
+      <div class="flex items-center gap-2">
+        <span class="h-2.5 w-2.5 rounded-full bg-[#a855f7] pulse-violet"></span>
+        <span class="text-xs font-bold text-white">Nocturne Core Assistant</span>
+      </div>
+      <button onclick="toggleSupportWidget(false)" class="text-[#9b95b8] hover:text-white text-sm">✕</button>
+    </div>
+    <div class="p-4 space-y-3 text-xs">
+      <div class="rounded-xl border border-purple-500/20 bg-[#181529]/90 p-3 text-[#e9d5ff]">
+        Olá, <strong class="text-white">Mestre</strong>! Todos os nós Nocturne estão operacionais. Como posso ajudar com suas aplicações hoje?
+      </div>
+      <div class="flex gap-2">
+        <input id="supportInput" type="text" placeholder="Digite sua mensagem..." class="flex-1 rounded-xl border border-[#262140] bg-[#0a0912] px-3 py-2 text-xs text-white placeholder-[#9b95b8] focus:border-purple-400 focus:outline-none" onkeydown="if(event.key==='Enter') sendSupportMsg()" />
+        <button onclick="sendSupportMsg()" class="noc-gradient-btn rounded-xl px-3 py-2 font-semibold text-white">Enviar</button>
+      </div>
+    </div>
   </div>
-  <div class="nav-section-title">CONTA E ACESSO</div><div class="nav-group">
-   <a class="nav-link" href="#api"><span class="nav-icon">⌘</span><span>Chaves de API</span></a>
-   <a class="nav-link" href="#team"><span class="nav-icon">♧</span><span>Equipe e permissões</span></a>
-   <a class="nav-link" href="#billing"><span class="nav-icon">◇</span><span>Plano e uso</span></a>
-   <a class="nav-link" href="#activity"><span class="nav-icon">◴</span><span>Atividade</span></a>
-   <a class="nav-link" href="#settings"><span class="nav-icon">⚙</span><span>Configurações</span></a>
-   <a class="nav-link" href="#docs"><span class="nav-icon">▤</span><span>Documentação</span></a>
+
+  <!-- Live Console / Terminal Modal -->
+  <div id="consoleModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+    <div class="noc-glass flex w-full max-w-2xl flex-col rounded-2xl shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between border-b border-[#262140] bg-[#141124] px-4 py-3">
+        <div class="flex items-center gap-2.5">
+          <span id="consoleStatusDot" class="h-2.5 w-2.5 rounded-full bg-rose-500"></span>
+          <span id="consoleAppTitle" class="font-mono text-xs font-semibold text-white">nocturne-shell — nocturne-core</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="clearConsoleLogs()" class="rounded-lg border border-[#262140] bg-[#181529] px-2.5 py-1 text-[11px] text-[#9b95b8] hover:text-white">Limpar</button>
+          <button onclick="closeConsoleModal()" class="rounded-lg p-1 text-[#9b95b8] hover:text-white">✕</button>
+        </div>
+      </div>
+      <div id="consoleOutput" class="h-72 overflow-y-auto bg-[#07060d] p-4 font-mono text-xs leading-relaxed text-[#e9d5ff] space-y-1"></div>
+      <div class="flex items-center gap-2 border-t border-[#262140] bg-[#141124] p-3">
+        <span class="font-mono text-xs text-purple-400">✦</span>
+        <input id="consoleCmdInput" type="text" placeholder="Enviar comando para o container (ex: status, restart, node -v)..." class="flex-1 bg-transparent font-mono text-xs text-white placeholder-[#9b95b8] focus:outline-none" onkeydown="if(event.key==='Enter') runConsoleCommand()" />
+        <button onclick="runConsoleCommand()" class="noc-gradient-btn rounded-lg px-3 py-1.5 text-xs font-semibold text-white">Executar</button>
+      </div>
+    </div>
   </div>
- </nav>
- <div class="sidebar-bottom"><span class="health-wave">∿</span><span><b>Ambiente de testes</b><small>Central de controle · ambiente de testes</small></span><span class="user-dots">•••</span></div>
-</aside>
-<main id="mainContent">
- <header class="topbar">
-  <button class="menu-toggle" id="openMenu" aria-label="Abrir menu">☰</button>
-  <div class="top-crumb"><span class="crumb-icon">☾</span><span>NOCTURNE HOST</span><i>/</i><b>Visão geral</b></div>
-  <div class="header-right"><span class="status-pill"><i></i> Painel web online</span><div class="avatar">N</div></div>
- </header>
- <div id="overviewView" class="route-view nocturne-dashboard">
- <section class="dash-welcome" id="overview">
-  <div class="dash-welcome-copy"><div class="dash-kicker"><span class="dash-kicker-dot"></span> NOCTURNE CONTROL CENTER <span class="dash-version">BETA</span></div>
-   <h1>Seu ambiente.<br><em>Seu controle.</em></h1>
-   <p>Gerencie aplicações, acompanhe os serviços e organize seus projetos em um só lugar.</p>
-   <div class="dash-actions"><button id="addBtn" class="dash-primary">＋ Criar aplicação</button><a href="#applications" class="dash-secondary">Ver aplicações <span>↗</span></a></div>
+
+  <!-- Paste .env Modal -->
+  <div id="envPasteModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+    <div class="noc-glass w-full max-w-lg rounded-2xl p-5 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-bold text-white">Importar arquivo .env</h3>
+        <button onclick="closeEnvPasteModal()" class="text-[#9b95b8] hover:text-white">✕</button>
+      </div>
+      <p class="mt-1 text-xs text-[#9b95b8]">Cole o conteúdo do seu arquivo <code class="font-mono text-white">.env</code> no formato <code class="font-mono text-purple-300">CHAVE=VALOR</code> (uma por linha).</p>
+      <textarea id="envRawTextarea" rows="6" placeholder="DISCORD_TOKEN=seu_token_aqui&#10;MONGO_URI=mongodb+srv://...&#10;NODE_ENV=production" class="mt-3 w-full rounded-xl border border-[#262140] bg-[#0a0912] p-3 font-mono text-xs text-white placeholder-[#5e587a] focus:border-purple-400 focus:outline-none"></textarea>
+      <div class="mt-4 flex justify-end gap-2">
+        <button onclick="closeEnvPasteModal()" class="rounded-xl border border-[#262140] bg-[#181529] px-3.5 py-2 text-xs font-medium text-[#9b95b8] hover:text-white">Cancelar</button>
+        <button onclick="importEnvVariables()" class="noc-gradient-btn rounded-xl px-4 py-2 text-xs font-bold text-white">Importar variáveis</button>
+      </div>
+    </div>
   </div>
-  <div class="dash-visual" aria-hidden="true"><div class="dash-orbit orbit-one"></div><div class="dash-orbit orbit-two"></div><div class="dash-orbit orbit-three"></div><div class="dash-planet">N<span>☾</span></div><i class="dash-star star-one">✦</i><i class="dash-star star-two">✧</i><i class="dash-star star-three">·</i></div>
-  <div class="dash-welcome-foot"><span><i></i> PAINEL DE CONTROLE</span><span>AMBIENTE DE TESTES</span></div>
- </section>
- <section class="dash-stat-grid">
-  <article class="dash-stat"><div class="dash-stat-top"><span>APLICAÇÕES</span><span class="dash-stat-icon">▦</span></div><div class="dash-stat-value" id="applicationCount">0</div><div class="dash-stat-foot"><span id="applicationSummary">0 bots cadastrados</span><a href="#applications">Abrir <b>↗</b></a></div></article>
-  <article class="dash-stat"><div class="dash-stat-top"><span>INSTÂNCIAS ONLINE</span><span class="dash-stat-icon">⌁</span></div><div class="dash-stat-value" id="onlineCount">0</div><div class="dash-stat-foot"><span id="onlineSummary">Nenhuma instância em execução</span><a href="#applications">Status <b>↗</b></a></div></article>
-  <article class="dash-stat"><div class="dash-stat-top"><span>DEPLOYS</span><span class="dash-stat-icon">⇧</span></div><div class="dash-stat-value">—</div><div class="dash-stat-foot"><span>Motor de publicação pendente</span><a href="#deployments">Detalhes <b>↗</b></a></div></article>
-  <article class="dash-stat"><div class="dash-stat-top"><span>SAÚDE DO SISTEMA</span><span class="dash-stat-icon">◉</span></div><div class="dash-stat-value dash-health-value" id="apiStatus">Verificando</div><div class="dash-stat-foot"><span>API do painel</span><span class="dash-health-indicator"><i></i> Web</span></div></article>
- </section>
- <section class="dash-main-grid">
-  <article class="dash-panel dash-applications" id="applications">
-   <div class="dash-panel-heading"><div><div class="dash-section-label">WORKSPACE / 01</div><h2>Suas aplicações</h2><p>Todos os projetos vinculados à sua conta.</p></div><a href="#applications" class="dash-view-all">Ver todas <span>↗</span></a></div>
-   <div class="dash-table-head"><span>PROJETO</span><span>AMBIENTE</span><span>STATUS</span><span></span></div>
-   <div id="botList" class="bot-list dash-bot-list"></div>
-   <div class="empty dash-empty" id="overviewEmpty"><div class="dash-empty-icon">＋</div><h3>Nenhuma aplicação por aqui</h3><p>Crie seu primeiro projeto para começar a organizar sua hospedagem.</p><button id="dashEmptyCreate" class="dash-primary">Criar primeira aplicação</button><span class="tag">EXECUTOR AINDA NÃO CONECTADO</span></div>
-  </article>
-  <article class="dash-panel dash-platform" id="resources">
-   <div class="dash-panel-heading"><div><div class="dash-section-label">INFRAESTRUTURA / 02</div><h2>Serviços da plataforma</h2><p>Estado real dos componentes conectados.</p></div><span class="dash-live-label"><i></i> LIVE</span></div>
-   <div class="dash-service-list">
-    <div class="dash-service"><span class="dash-service-symbol">⌘</span><span class="dash-service-copy"><b>API do painel</b><small>Servidor web e endpoints</small></span><strong id="dashApiStatus">Verificando</strong></div>
-    <div class="dash-service"><span class="dash-service-symbol">▤</span><span class="dash-service-copy"><b>Banco de dados</b><small>Autenticação e aplicações</small></span><strong id="databaseStatus">Verificando</strong></div>
-    <div class="dash-service"><span class="dash-service-symbol">▶</span><span class="dash-service-copy"><b>Motor de execução</b><small>Processos dos bots</small></span><strong id="engineStatus">Pendente</strong></div>
-    <div class="dash-service"><span class="dash-service-symbol">▣</span><span class="dash-service-copy"><b>Armazenamento ZIP</b><small>Pacotes privados</small></span><strong class="dash-service-ready">Configurado</strong></div>
-   </div>
-   <div class="dash-platform-note"><span>i</span><p>CPU, RAM e uptime só serão exibidos quando o executor enviar métricas reais. Nenhum valor fictício é mostrado.</p></div>
-  </article>
- </section>
- <section class="dash-lower-grid">
-  <article class="dash-panel dash-quick">
-   <div class="dash-panel-heading"><div><div class="dash-section-label">ATALHOS / 03</div><h2>Acesso rápido</h2><p>Vá direto para uma área da plataforma.</p></div></div>
-   <div class="dash-shortcuts">
-    <a href="#applications"><span>▦</span><b>Aplicações</b><small>Projetos e configurações</small><i>↗</i></a>
-    <a href="#storage"><span>▣</span><b>Arquivos</b><small>Enviar pacote ZIP</small><i>↗</i></a>
-    <a href="#databases"><span>▤</span><b>Bancos de dados</b><small>Serviços de dados</small><i>↗</i></a>
-    <a href="#github"><span>⑂</span><b>Integração Git</b><small>Repositórios e deploy</small><i>↗</i></a>
-   </div>
-  </article>
-  <article class="dash-panel dash-activity" id="activity">
-   <div class="dash-panel-heading"><div><div class="dash-section-label">REGISTROS / 04</div><h2>Atividade recente</h2><p>Eventos desta área de trabalho.</p></div><a href="#activity" class="dash-view-all">Histórico ↗</a></div>
-   <div class="dash-activity-empty"><span>◷</span><div><b>Seu histórico começa aqui</b><small>As atividades serão registradas conforme as funções forem conectadas.</small></div></div>
-  </article>
- </section>
- <footer class="dash-footer">NOCTURNE HOST <span>CONTROL CENTER · AMBIENTE DE TESTES</span></footer>
-</div>
-<div id="routeView" class="route-view" hidden></div>\n
-</main><script type="module" src="/app.js"></script>
-<script>document.addEventListener("click",e=>{if(e.target.closest("#dashEmptyCreate"))document.querySelector("#addBtn")?.click()})</script></body></html>
+
+  <!-- Plans Pricing Modal -->
+  <div id="plansModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-4 backdrop-blur-sm overflow-y-auto">
+    <div class="noc-glass my-8 w-full max-w-4xl rounded-3xl p-5 lg:p-6 shadow-2xl">
+      <div class="flex items-start justify-between border-b border-[#262140] pb-4">
+        <div>
+          <span class="rounded-md bg-purple-500/20 border border-purple-400/35 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-purple-300">Nocturne Tiers</span>
+          <h2 class="mt-1.5 text-lg font-bold text-white">Escale suas aplicações na rede Nocturne</h2>
+          <p class="text-xs text-[#9b95b8]">Desbloqueie mais memória RAM dedicada, subdomínios <code class="text-purple-300">.nocturne.app</code>, projetos e bancos gerenciados.</p>
+        </div>
+        <button onclick="closePlansModal()" class="rounded-xl p-1.5 text-[#9b95b8] hover:bg-[#181529] hover:text-white">✕</button>
+      </div>
+
+      <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <!-- Nocturne Free -->
+        <div class="flex flex-col justify-between rounded-2xl border border-[#262140] bg-[#110f1d] p-4">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-bold text-white">Nocturne Free</span>
+              <span class="rounded bg-[#262140] px-2 py-0.5 font-mono text-[10px] text-[#9b95b8]">Atual</span>
+            </div>
+            <div class="mt-3 text-2xl font-extrabold text-white">R$ 0<span class="text-xs font-normal text-[#9b95b8]">/mês</span></div>
+            <ul class="mt-4 space-y-2 text-xs text-[#c4b5fd]/80">
+              <li>• 300 MB de RAM total</li>
+              <li>• 0.25 vCPU compartilhado</li>
+              <li>• Deploy via ZIP e GitHub</li>
+              <li>• Variáveis globais (50)</li>
+            </ul>
+          </div>
+          <button onclick="selectPlan('Nocturne Free', 300)" class="mt-5 w-full rounded-xl border border-[#262140] bg-[#181529] py-2 text-xs font-semibold text-[#9b95b8]">Plano atual</button>
+        </div>
+
+        <!-- Nocturne Eclipse -->
+        <div class="flex flex-col justify-between rounded-2xl border border-indigo-400/40 bg-[#151226] p-4">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-bold text-indigo-300">Eclipse</span>
+              <span class="rounded bg-indigo-500/20 px-2 py-0.5 font-mono text-[10px] font-semibold text-indigo-300">Popular</span>
+            </div>
+            <div class="mt-3 text-2xl font-extrabold text-white">R$ 4,99<span class="text-xs font-normal text-[#9b95b8]">/mês</span></div>
+            <ul class="mt-4 space-y-2 text-xs text-[#e9d5ff]">
+              <li>• 1 GB de RAM dedicada</li>
+              <li>• Até 2 vCPUs NVMe</li>
+              <li>• Reinício automático 24/7</li>
+              <li>• Prioridade na fila de build</li>
+            </ul>
+          </div>
+          <button onclick="selectPlan('Eclipse', 1024)" class="mt-5 w-full rounded-xl bg-indigo-500 py-2 text-xs font-bold text-white hover:bg-indigo-400 transition-colors">Selecionar Eclipse</button>
+        </div>
+
+        <!-- Nocturne Nebula -->
+        <div class="flex flex-col justify-between rounded-2xl border border-purple-400/45 bg-[#17132b] p-4">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-bold text-purple-300">Nebula</span>
+            </div>
+            <div class="mt-3 text-2xl font-extrabold text-white">R$ 19,90<span class="text-xs font-normal text-[#9b95b8]">/mês</span></div>
+            <ul class="mt-4 space-y-2 text-xs text-[#e9d5ff]">
+              <li>• 4 GB de RAM dedicada</li>
+              <li>• Subdomínios .nocturne.app</li>
+              <li>• Snapshots ilimitados</li>
+              <li>• Suporte prioritário</li>
+            </ul>
+          </div>
+          <button onclick="selectPlan('Nebula', 4096)" class="mt-5 w-full rounded-xl bg-purple-500 py-2 text-xs font-bold text-white hover:bg-purple-400 transition-colors">Selecionar Nebula</button>
+        </div>
+
+        <!-- Nocturne Singularity -->
+        <div class="flex flex-col justify-between rounded-2xl border border-fuchsia-400/50 bg-gradient-to-b from-[#1e1738] to-[#131024] p-4">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-bold text-fuchsia-300">Singularity</span>
+              <span class="rounded bg-fuchsia-500/20 px-2 py-0.5 font-mono text-[10px] font-semibold text-fuchsia-300">Full</span>
+            </div>
+            <div class="mt-3 text-2xl font-extrabold text-white">R$ 49,90<span class="text-xs font-normal text-[#9b95b8]">/mês</span></div>
+            <ul class="mt-4 space-y-2 text-xs text-[#f5f3ff]">
+              <li>• Até 16 GB RAM &amp; 16 cores</li>
+              <li>• Projetos &amp; Times liberados</li>
+              <li>• Bancos de dados gerenciados</li>
+              <li>• Domínios personalizados</li>
+            </ul>
+          </div>
+          <button onclick="selectPlan('Singularity', 16384)" class="noc-gradient-btn mt-5 w-full rounded-xl py-2 text-xs font-bold text-white">Selecionar Singularity</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // NOCTURNE CLOUD APPLICATION STATE
+    // =========================================================================
+    const state = {
+      currentRoute: 'visao-geral',
+      toolsExpanded: true,
+      user: 'Mestre',
+      plan: 'Nocturne Free',
+      ramLimitMB: 300,
+      apps: [
+        {
+          id: '1795292597889',
+          name: 'discord-verify-bot',
+          status: 'Offline',
+          ramAllocated: 100,
+          ramUsed: 20,
+          cpuLimit: '0.25 vCPU',
+          cpuUsed: '0.0%',
+          net: '0 B/s',
+          cluster: 'NEBULA-01',
+          lang: 'Node.js',
+          type: 'Bot',
+          avatarType: 'verify',
+          selected: false,
+          logs: [
+            '[2026-12-01 06:40:12] [NOCTURNE] Container inicializado no nó NEBULA-01.',
+            '[2026-12-01 06:41:05] [SYSTEM] Processo encerrado (exit code 0).'
+          ]
+        },
+        {
+          id: '1795295500836',
+          name: 'nocturne-core',
+          status: 'Offline',
+          ramAllocated: 250,
+          ramUsed: 20,
+          cpuLimit: '0.25 vCPU',
+          cpuUsed: '0.0%',
+          net: '0 B/s',
+          cluster: 'NEBULA-01',
+          lang: 'Node.js',
+          type: 'Bot',
+          avatarType: 'nocturne',
+          selected: false,
+          logs: [
+            '[2026-12-01 06:12:44] [GIT] Commit realizado com sucesso.',
+            '[2026-12-01 06:13:02] [RAM] Alocação ajustada para 250 MB.',
+            '[2026-12-01 06:14:19] [SYSTEM] Aplicação desligada pelo operador.'
+          ]
+        },
+        {
+          id: '1795561863942',
+          name: 'NocturneTickets',
+          status: 'Offline',
+          ramAllocated: 100,
+          ramUsed: 20,
+          cpuLimit: '0.25 vCPU',
+          cpuUsed: '0.0%',
+          net: '0 B/s',
+          cluster: 'NEBULA-01',
+          lang: 'Python',
+          type: 'Bot',
+          avatarType: 'tickets',
+          selected: false,
+          logs: [
+            '[2026-12-01 05:55:10] [NOCTURNE] Build concluído em 3.8s.',
+            '[2026-12-01 05:58:00] [SYSTEM] Status atual: Offline.'
+          ]
+        }
+      ],
+      recentActivity: [
+        { app: 'nocturne-core', action: 'Commit realizado', time: '16h', type: 'commit' },
+        { app: 'nocturne-core', action: 'RAM alterado', time: '16h', type: 'ram' },
+        { app: 'nocturne-core', action: 'Commit realizado', time: '16h', type: 'commit' },
+        { app: 'nocturne-core', action: 'RAM alterado', time: '16h', type: 'ram' },
+        { app: 'nocturne-core', action: 'Saiu', time: '16h', type: 'stop' },
+        { app: 'nocturne-core', action: 'Commit realizado', time: '16h', type: 'commit' },
+        { app: 'nocturne-core', action: 'RAM alterado', time: '16h', type: 'ram' },
+        { app: 'nocturne-core', action: 'Commit realizado', time: '16h', type: 'commit' },
+        { app: 'nocturne-core', action: 'RAM alterado', time: '16h', type: 'ram' },
+        { app: 'nocturne-core', action: 'Saiu', time: '16h', type: 'stop' },
+        { app: 'discord-verify-bot', action: 'Commit realizado', time: '18h', type: 'commit' },
+        { app: 'NocturneTickets', action: 'Build concluído', time: '19h', type: 'commit' },
+        { app: 'nocturne-core', action: 'Iniciado', time: '20h', type: 'start' },
+        { app: 'discord-verify-bot', action: 'RAM alterado', time: '21h', type: 'ram' },
+        { app: 'NocturneTickets', action: 'Saiu', time: '22h', type: 'stop' }
+      ],
+      renamedApps: [
+        { name: 'discord-ui-bot', date: '16/03' },
+        { name: 'nocturne-v1-bot', date: '16/03' },
+        { name: 'discord-verify-old', date: '16/03' },
+        { name: 'NocturneBotR', date: '16/03' }
+      ],
+      filters: {
+        search: '',
+        status: 'Todos',
+        type: 'Todos',
+        lang: 'Todas',
+        view: 'Tabela'
+      },
+      deployForm: {
+        mode: 'zip',
+        fileName: '',
+        githubRepo: '',
+        selectedTemplate: '',
+        image: 'Medium',
+        ram: 100
+      },
+      buildsFilter: 'Todos',
+      templatesSearch: '',
+      templatesCategory: 'Todas as categorias',
+      apiKey: 'noc_live_eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.nocturne_mestre_v2_token.9xK7mP2qL8vR4nW1zT6yB3cF5jH0dG',
+      apiKeyVisible: false,
+      globalVars: [
+        { key: '', value: '' }
+      ],
+      globalVarsVisible: false,
+      globalVarsSearch: '',
+      activeConsoleAppId: null
+    };
+
+    const TEMPLATES_DATA = [
+      { id: 'wordpress', name: 'WordPress', desc: 'Template para criar uma instância WordPress completa com PHP e servidor web.', downloads: '2.3k', category: 'Web', tags: ['PHP', 'CMS'], color: 'bg-sky-500/15 text-sky-300 border-sky-400/30' },
+      { id: 'n8n', name: 'n8n', desc: 'Template para criar uma instância do n8n para automação de fluxos e webhooks.', downloads: '2.1k', category: 'Automação', tags: ['Node.js', 'Workflow'], color: 'bg-rose-500/15 text-rose-300 border-rose-400/30' },
+      { id: 'evolution-api', name: 'Evolution API', desc: 'Template para executar uma API de WhatsApp multi-instância pronta para produção.', downloads: '1.9k', category: 'API', tags: ['WhatsApp', 'REST'], color: 'bg-purple-500/15 text-purple-300 border-purple-400/30' },
+      { id: 'adminer', name: 'Adminer Painel SQL', desc: 'Template para executar o painel web Adminer para gerenciar bancos SQL.', downloads: '450', category: 'Banco de dados', tags: ['SQL', 'Admin'], color: 'bg-amber-500/15 text-amber-300 border-amber-400/30' },
+      { id: 'sqlite3', name: 'SQLite3-editor', desc: 'Editor SQLite baseado na web para visualizar e editar tabelas rapidamente.', downloads: '128', category: 'Banco de dados', tags: ['SQLite', 'Web'], color: 'bg-indigo-500/15 text-indigo-300 border-indigo-400/30' },
+      { id: 'tunnel-tcp', name: 'Tunnel TCP', desc: 'Execute um servidor TCP para conectar a um banco de dados ou serviço privado.', downloads: '1.1k', category: 'Rede', tags: ['TCP', 'Proxy'], color: 'bg-violet-500/15 text-violet-300 border-violet-400/30' },
+      { id: 'modmail', name: 'ModMail Bot', desc: 'Bot para comunicação entre usuários e moderadores via DM no Discord.', downloads: '312', category: 'Bots', tags: ['Discord', 'Moderação'], color: 'bg-indigo-500/15 text-indigo-300 border-indigo-400/30' },
+      { id: 'home-assistant', name: 'Home Assistant', desc: 'Template para automação residencial inteligente e controle de dispositivos.', downloads: '640', category: 'Automação', tags: ['IoT', 'Smart Home'], color: 'bg-cyan-500/15 text-cyan-300 border-cyan-400/30' },
+      { id: 'tailscale', name: 'Tailscale + Painel', desc: 'Gerencie sua rede mesh privada Tailscale com painel de controle integrado.', downloads: '890', category: 'Rede', tags: ['VPN', 'Mesh'], color: 'bg-fuchsia-500/15 text-fuchsia-300 border-fuchsia-400/30' },
+      { id: 'uptime-kuma', name: 'Uptime Kuma', desc: 'Monitoramento self-hosted elegante para status pages e alertas em tempo real.', downloads: '1.4k', category: 'Monitoramento', tags: ['Status', 'Alertas'], color: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30' },
+      { id: 'openclaw', name: 'OpenClaw AI', desc: 'Plataforma para construção de agentes autônomos de IA, workflows e automações.', downloads: '520', category: 'IA & Agentes', tags: ['AI', 'Agents'], color: 'bg-purple-500/20 text-purple-200 border-purple-400/40' }
+    ];
+
+    // =========================================================================
+    // SVG AVATARS FOR APPS
+    // =========================================================================
+    function getAppAvatarSVG(type) {
+      if (type === 'verify') {
+        return `
+          <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#1b172e] border border-purple-400/25 overflow-hidden">
+            <svg viewBox="0 0 36 36" class="h-8 w-8">
+              <rect width="36" height="36" fill="#1b172e"/>
+              <circle cx="18" cy="18" r="11" fill="#8b5cf6" opacity="0.25"/>
+              <path d="M12 18.5l4 4 8-9" stroke="#c084fc" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>`;
+      }
+      if (type === 'nocturne') {
+        return `
+          <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#1e1636] border border-purple-400/40 overflow-hidden">
+            <svg viewBox="0 0 36 36" class="h-8 w-8">
+              <rect width="36" height="36" fill="#17112b"/>
+              <circle cx="18" cy="18" r="13" fill="#7c3aed" opacity="0.35"/>
+              <path d="M18 6l2.4 8.6L29 17l-8.6 2.4L18 28l-2.4-8.6L7 17l8.6-2.4L18 6z" fill="#e9d5ff"/>
+            </svg>
+          </div>`;
+      }
+      return `
+        <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#191630] border border-indigo-400/30 overflow-hidden">
+          <svg viewBox="0 0 36 36" class="h-8 w-8">
+            <rect width="36" height="36" fill="#161329"/>
+            <rect x="8" y="11" width="20" height="14" rx="3" fill="#6366f1" opacity="0.3" stroke="#a5b4fc" stroke-width="1.6"/>
+            <line x1="13" y1="16" x2="23" y2="16" stroke="#e0e7ff" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="13" y1="20" x2="19" y2="20" stroke="#c084fc" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>`;
+    }
+
+    // =========================================================================
+    // HELPERS & TOASTS
+    // =========================================================================
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const borderClass = type === 'error'
+        ? 'border-rose-500/45 bg-[#1e1018]/95 text-rose-200'
+        : type === 'info'
+          ? 'border-purple-400/30 bg-[#151226]/95 text-purple-100'
+          : 'border-purple-400/45 bg-[#191330]/95 text-purple-100';
+      const dotColor = type === 'error' ? 'bg-rose-500' : type === 'info' ? 'bg-indigo-400' : 'bg-[#a855f7]';
+
+      toast.className = `pointer-events-auto flex items-center gap-2.5 rounded-2xl border px-4 py-2.5 text-xs font-medium shadow-2xl backdrop-blur-xl transition-all duration-200 ${borderClass}`;
+      toast.innerHTML = `<span class="h-2 w-2 shrink-0 rounded-full ${dotColor}"></span><span>${escapeHtml(message)}</span>`;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-6px)';
+        setTimeout(() => toast.remove(), 220);
+      }, 2800);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function copyTextToClipboard(text, successMsg = 'Copiado para a área de transferência!') {
+      try {
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        temp.style.position = 'fixed';
+        temp.style.left = '-9999px';
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        showToast(successMsg, 'success');
+      } catch (err) {
+        showToast('Não foi possível copiar o texto.', 'error');
+      }
+    }
+
+    function getTotalRamAllocated() {
+      return state.apps.reduce((acc, a) => acc + Number(a.ramAllocated || 0), 0);
+    }
+
+    function getOnlineCount() {
+      return state.apps.filter(a => a.status === 'Online').length;
+    }
+
+    // =========================================================================
+    // NAVIGATION & SIDEBAR CONTROLS
+    // =========================================================================
+    function toggleMobileSidebar(open) {
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('sidebarBackdrop');
+      if (open) {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    function toggleToolsAccordion() {
+      state.toolsExpanded = !state.toolsExpanded;
+      const submenu = document.getElementById('toolsSubmenu');
+      const chevron = document.getElementById('toolsChevron');
+      submenu.classList.toggle('hidden', !state.toolsExpanded);
+      chevron.style.transform = state.toolsExpanded ? 'rotate(0deg)' : 'rotate(-90deg)';
+    }
+
+    function toggleWorkspaceMenu() {
+      document.getElementById('workspaceDropdown').classList.toggle('hidden');
+    }
+
+    function selectWorkspace(name, plan) {
+      state.user = name;
+      state.plan = plan;
+      document.getElementById('headerWorkspaceName').textContent = name;
+      document.getElementById('sidebarUserName').textContent = name;
+      document.getElementById('sidebarUserPlan').textContent = plan;
+      toggleWorkspaceMenu();
+      render();
+    }
+
+    function navigate(route) {
+      state.currentRoute = route;
+      toggleMobileSidebar(false);
+      updateNavHighlight();
+      updateBreadcrumb();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateNavHighlight() {
+      const activeKey = state.currentRoute === 'criar-aplicacao' ? 'aplicacoes' : state.currentRoute;
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isCurrent = btn.getAttribute('data-nav') === activeKey;
+        if (isCurrent) {
+          btn.classList.add('nav-item-active');
+          btn.classList.remove('text-[#9b95b8]', 'border-transparent');
+        } else {
+          btn.classList.remove('nav-item-active');
+          btn.classList.add('text-[#9b95b8]', 'border-transparent');
+        }
+      });
+    }
+
+    function updateBreadcrumb() {
+      const trail = document.getElementById('breadcrumbTrail');
+      const labels = {
+        'visao-geral': 'Visão geral',
+        'projetos': 'Projetos',
+        'aplicacoes': 'Aplicações',
+        'criar-aplicacao': 'Aplicações / Criar aplicação',
+        'banco-de-dados': 'Banco de dados',
+        'dominios': 'Domínios',
+        'vps': 'VPS',
+        'cdn': 'CDN',
+        'builds': 'Builds',
+        'snapshots': 'Snapshots',
+        'atividade': 'Atividade',
+        'templates': 'Templates',
+        'chaves-api': 'Chaves de API',
+        'variaveis-globais': 'Variáveis globais'
+      };
+
+      if (state.currentRoute === 'criar-aplicacao') {
+        trail.innerHTML = `
+          <button onclick="navigate('aplicacoes')" class="text-[#9b95b8] hover:text-white transition-colors">Aplicações</button>
+          <span class="text-[#3f3766]">/</span>
+          <span class="text-[#f5f3ff] font-semibold">Criar aplicação</span>
+        `;
+      } else {
+        trail.innerHTML = `<span class="font-semibold text-[#f5f3ff]">${labels[state.currentRoute] || 'Visão geral'}</span>`;
+      }
+    }
+
+    // =========================================================================
+    // VIEW 1: VISÃO GERAL
+    // =========================================================================
+    function renderVisaoGeral() {
+      const totalRam = getTotalRamAllocated();
+      const onlineCount = getOnlineCount();
+      const pct = Math.min(100, Math.round((totalRam / state.ramLimitMB) * 100));
+      const overLimit = totalRam >= state.ramLimitMB;
+      const onlinePct = state.apps.length ? Math.round((onlineCount / state.apps.length) * 100) : 0;
+
+      const sortedByRam = [...state.apps].sort((a, b) => b.ramAllocated - a.ramAllocated);
+
+      return `
+        <div class="space-y-5">
+          <!-- Nocturne Greeting Header -->
+          <div class="noc-glass flex flex-col justify-between gap-4 rounded-2xl p-5 sm:flex-row sm:items-center">
+            <div class="flex items-center gap-3.5">
+              <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-purple-400/35 bg-purple-500/15 text-purple-200">
+                <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z" />
+                </svg>
+              </div>
+              <div>
+                <h1 class="text-xl font-bold tracking-tight text-[#f5f3ff] sm:text-2xl">Olá, ${escapeHtml(state.user)}.</h1>
+                <p class="mt-0.5 text-[13px] text-[#9b95b8]">Aqui está o resumo da sua infraestrutura na <span class="font-semibold text-purple-300">Nocturne Cloud</span>.</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <button onclick="navigate('criar-aplicacao')" class="noc-gradient-btn inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2.5 text-xs font-bold text-white">
+                <span>+ Nova aplicação</span>
+              </button>
+              <button onclick="navigate('projetos')" class="inline-flex items-center gap-1.5 rounded-xl border border-purple-400/25 bg-[#181529] px-3.5 py-2.5 text-xs font-semibold text-[#f5f3ff] hover:border-purple-400/50 transition-colors">
+                <span>Ver projetos</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Plan Consumption Card -->
+          <div class="noc-glass rounded-2xl p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="flex h-6 w-6 items-center justify-center rounded-lg bg-purple-500/20 text-purple-300 text-xs">✦</span>
+                <span class="text-xs font-bold text-[#f5f3ff]">Uso do plano ${escapeHtml(state.plan)}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="rounded-lg border border-rose-500/35 bg-rose-500/15 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-rose-300">
+                  Limite: ${state.ramLimitMB} MB
+                </span>
+                <button onclick="openPlansModal()" class="rounded-lg border border-purple-400/35 bg-purple-500/15 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-purple-200 hover:bg-purple-500/25 transition-colors">
+                  0.25 vCPU (0.25/app)
+                </button>
+              </div>
+            </div>
+
+            <div class="mt-4 flex items-baseline justify-between">
+              <div class="font-mono text-2xl font-extrabold text-[#f5f3ff] sm:text-[26px]">
+                ${totalRam} MB <span class="text-sm font-normal text-[#9b95b8]">/ ${state.ramLimitMB} MB</span>
+              </div>
+              <span class="font-mono text-sm font-extrabold ${overLimit ? 'text-rose-400' : 'text-purple-300'}">${pct}%</span>
+            </div>
+
+            <!-- Violet Gradient Progress Bar -->
+            <div class="mt-2.5 h-2.5 w-full overflow-hidden rounded-full bg-[#1a162e]">
+              <div class="h-full rounded-full transition-all duration-300 ${overLimit ? 'bg-gradient-to-r from-purple-500 via-fuchsia-500 to-rose-500' : 'bg-gradient-to-r from-indigo-500 to-purple-500'}" style="width: ${pct}%"></div>
+            </div>
+
+            <div class="mt-3 flex flex-wrap items-center gap-4 text-xs text-[#9b95b8]">
+              <span class="flex items-center gap-1.5">
+                <span class="h-2 w-2 rounded-full bg-[#a855f7]"></span>
+                Apps: <strong class="font-mono text-[#f5f3ff]">${totalRam} MB</strong>
+              </span>
+              <span class="flex items-center gap-1.5">
+                <span class="h-2 w-2 rounded-full bg-indigo-400"></span>
+                Banco de dados: <strong class="font-mono text-[#f5f3ff]">0 Bytes</strong>
+              </span>
+            </div>
+
+            ${overLimit ? `
+            <div class="mt-3.5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-purple-400/30 bg-purple-500/10 px-3.5 py-2.5 text-xs text-purple-200">
+              <span>Você está usando 100% da cota de RAM. Faça upgrade para escalar seus bots e APIs sem limites.</span>
+              <button onclick="openPlansModal()" class="font-bold text-purple-300 hover:text-white underline">Upgrade para Eclipse ›</button>
+            </div>` : ''}
+          </div>
+
+          <!-- 5 KPI Cards Row -->
+          <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+            <div onclick="navigate('aplicacoes')" class="noc-glass noc-glass-hover cursor-pointer rounded-2xl p-4 transition-all">
+              <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-[#9b95b8]">
+                <span>APLICAÇÕES</span>
+                <svg class="h-3.5 w-3.5 text-purple-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+              </div>
+              <div class="mt-2 font-mono text-2xl font-extrabold text-[#f5f3ff]">${state.apps.length}</div>
+              <div class="mt-1 text-[11px] text-[#9b95b8]">${state.apps.length} total</div>
+            </div>
+
+            <div onclick="navigate('aplicacoes')" class="noc-glass noc-glass-hover cursor-pointer rounded-2xl p-4 transition-all">
+              <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-[#9b95b8]">
+                <span>ONLINE</span>
+                <svg class="h-3.5 w-3.5 text-[#a855f7]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              </div>
+              <div class="mt-2 font-mono text-2xl font-extrabold text-[#f5f3ff]">${onlineCount}</div>
+              <div class="mt-1 text-[11px] text-[#9b95b8]">${onlinePct}% do total</div>
+            </div>
+
+            <div onclick="navigate('vps')" class="noc-glass noc-glass-hover cursor-pointer rounded-2xl p-4 transition-all">
+              <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-[#9b95b8]">
+                <span>VPS</span>
+                <svg class="h-3.5 w-3.5 text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/></svg>
+              </div>
+              <div class="mt-2 font-mono text-2xl font-extrabold text-[#f5f3ff]">0</div>
+              <div class="mt-1 text-[11px] text-[#9b95b8]">0 online</div>
+            </div>
+
+            <div onclick="navigate('projetos')" class="noc-glass noc-glass-hover cursor-pointer rounded-2xl p-4 transition-all">
+              <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-[#9b95b8]">
+                <span>PROJETOS</span>
+                <svg class="h-3.5 w-3.5 text-purple-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg>
+              </div>
+              <div class="mt-2 font-mono text-2xl font-extrabold text-[#f5f3ff]">0</div>
+              <div class="mt-1 text-[11px] text-[#9b95b8]">0 arquivos</div>
+            </div>
+
+            <div onclick="navigate('banco-de-dados')" class="noc-glass noc-glass-hover col-span-2 sm:col-span-1 cursor-pointer rounded-2xl p-4 transition-all">
+              <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-[#9b95b8]">
+                <span>BANCOS DE DADOS</span>
+                <svg class="h-3.5 w-3.5 text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+              </div>
+              <div class="mt-2 font-mono text-2xl font-extrabold text-[#f5f3ff]">0</div>
+              <div class="mt-1 text-[11px] text-[#9b95b8]">0 online</div>
+            </div>
+          </div>
+
+          <!-- Aplicações com maior consumo de RAM -->
+          <div class="noc-glass rounded-2xl p-5">
+            <div class="flex items-center justify-between">
+              <h2 class="text-sm font-bold text-[#f5f3ff]">Aplicações com maior consumo de RAM</h2>
+              <button onclick="navigate('aplicacoes')" class="text-xs font-semibold text-purple-300 hover:text-white transition-colors">Ver todos ›</button>
+            </div>
+            <div class="mt-3 divide-y divide-[#262140]/70">
+              ${sortedByRam.map(app => {
+                const barPct = Math.min(100, Math.round((app.ramAllocated / state.ramLimitMB) * 100));
+                const isOnline = app.status === 'Online';
+                return `
+                  <div onclick="navigate('aplicacoes')" class="flex cursor-pointer items-center justify-between gap-3 py-3 first:pt-1 last:pb-1 hover:bg-[#181529]/60 rounded-xl px-2.5 -mx-2.5 transition-colors">
+                    <div class="flex items-center gap-3 min-w-0">
+                      ${getAppAvatarSVG(app.avatarType)}
+                      <div class="min-w-0">
+                        <div class="flex items-center gap-2">
+                          <span class="truncate text-[13px] font-bold text-[#f5f3ff]">${escapeHtml(app.name)}</span>
+                          <span class="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold ${isOnline ? 'bg-purple-500/20 text-purple-200 border border-purple-400/30' : 'bg-rose-500/10 text-rose-300 border border-rose-500/20'}">
+                            <span class="h-1.5 w-1.5 rounded-full ${isOnline ? 'bg-[#a855f7]' : 'bg-rose-500'}"></span>
+                            ${app.status}
+                          </span>
+                        </div>
+                        <div class="font-mono text-[11px] text-[#9b95b8]">${escapeHtml(app.id)}</div>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-3 shrink-0">
+                      <div class="hidden sm:block h-1.5 w-28 overflow-hidden rounded-full bg-[#1a162e]">
+                        <div class="h-full rounded-full bg-gradient-to-r from-indigo-500 to-purple-500" style="width: ${barPct}%"></div>
+                      </div>
+                      <span class="font-mono text-xs font-semibold text-[#e9d5ff] w-14 text-right">${app.ramAllocated} MB</span>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Atividade recente & Apps renomeados -->
+          <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+            <!-- Atividade recente -->
+            <div class="noc-glass rounded-2xl p-5">
+              <div class="flex items-center justify-between">
+                <h2 class="text-sm font-bold text-[#f5f3ff]">Atividade recente</h2>
+                <button onclick="navigate('atividade')" class="text-xs font-semibold text-purple-300 hover:text-white">${state.recentActivity.length} eventos</button>
+              </div>
+              <div class="mt-3 max-h-72 overflow-y-auto divide-y divide-[#262140]/60 pr-1">
+                ${state.recentActivity.map(ev => {
+                  const badgeColor = ev.type === 'commit'
+                    ? 'bg-indigo-500/20 text-indigo-300'
+                    : ev.type === 'ram'
+                      ? 'bg-amber-500/15 text-amber-300'
+                      : ev.type === 'start'
+                        ? 'bg-purple-500/20 text-purple-300'
+                        : 'bg-rose-500/15 text-rose-300';
+                  return `
+                    <div class="flex items-center justify-between py-2.5 text-xs">
+                      <div class="flex items-center gap-2.5 min-w-0">
+                        <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg ${badgeColor} font-mono text-[11px]">✦</span>
+                        <div class="truncate">
+                          <span class="font-semibold text-[#f5f3ff]">${escapeHtml(ev.app)}</span>
+                          <span class="ml-1.5 text-[#9b95b8]">${escapeHtml(ev.action)}</span>
+                        </div>
+                      </div>
+                      <span class="font-mono text-[11px] text-[#9b95b8] shrink-0">${escapeHtml(ev.time)}</span>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <!-- Apps renomeados (30d) + Promo Card -->
+            <div class="flex flex-col justify-between gap-4">
+              <div class="noc-glass rounded-2xl p-5">
+                <div class="flex items-center justify-between">
+                  <h2 class="text-sm font-bold text-[#f5f3ff]">Apps renomeados (30d)</h2>
+                  <span class="font-mono text-xs text-[#9b95b8]">${state.renamedApps.length}</span>
+                </div>
+                <div class="mt-3 divide-y divide-[#262140]/60">
+                  ${state.renamedApps.map(item => `
+                    <div class="flex items-center justify-between py-2.5 text-xs">
+                      <span class="font-mono font-medium text-[#e9d5ff]">${escapeHtml(item.name)}</span>
+                      <span class="font-mono text-[11px] text-[#9b95b8]">${escapeHtml(item.date)}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Bottom Promo Banner -->
+              <div class="noc-glass rounded-2xl border-purple-400/35 bg-gradient-to-r from-[#17122b] via-[#1f163b] to-[#131024] p-5">
+                <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <span class="rounded-md bg-purple-500/25 border border-purple-400/35 px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-purple-200">Nocturne Pro</span>
+                      <h3 class="text-sm font-bold text-white">Pronto para escalar?</h3>
+                    </div>
+                    <p class="mt-1 text-xs text-[#c4b5fd]/80">Planos a partir de R$4,99/mês com até 16 GB de RAM e até 16 cores dedicados.</p>
+                  </div>
+                  <button onclick="openPlansModal()" class="noc-gradient-btn shrink-0 rounded-xl px-4 py-2 text-xs font-bold text-white">
+                    Conhecer planos
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // VIEW 2: APLICAÇÕES
+    // =========================================================================
+    function renderAplicacoes() {
+      const filteredApps = state.apps.filter(app => {
+        const q = state.filters.search.trim().toLowerCase();
+        const matchesQuery = !q || app.name.toLowerCase().includes(q) || app.id.includes(q);
+        const matchesStatus = state.filters.status === 'Todos' || app.status === state.filters.status;
+        const matchesLang = state.filters.lang === 'Todas' || app.lang === state.filters.lang;
+        return matchesQuery && matchesStatus && matchesLang;
+      });
+
+      return `
+        <div class="space-y-4">
+          <!-- Search & Filter Toolbar -->
+          <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+            <div class="flex flex-1 flex-wrap items-center gap-2">
+              <div class="relative min-w-[220px] flex-1 sm:max-w-xs">
+                <svg class="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#9b95b8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+                <input
+                  type="text"
+                  value="${escapeHtml(state.filters.search)}"
+                  oninput="updateAppSearch(this.value)"
+                  placeholder="Buscar por nome ou ID..."
+                  class="w-full rounded-xl border border-[#262140] bg-[#110f1d] py-2 pl-8 pr-3 text-xs text-white placeholder-[#9b95b8] focus:border-purple-400 focus:outline-none"
+                />
+              </div>
+
+              <button onclick="cycleAppView()" class="inline-flex items-center gap-1.5 rounded-xl border border-[#262140] bg-[#110f1d] px-3 py-2 text-xs font-medium text-[#e9d5ff] hover:border-purple-400/40">
+                <span>☰ View</span>
+              </button>
+
+              <button onclick="cycleStatusFilter()" class="inline-flex items-center gap-1.5 rounded-xl border border-[#262140] bg-[#110f1d] px-3 py-2 text-xs font-medium text-[#e9d5ff] hover:border-purple-400/40">
+                <span class="text-purple-400">⊕</span>
+                <span>Status${state.filters.status !== 'Todos' ? `: ${state.filters.status}` : ''}</span>
+              </button>
+
+              <button onclick="showToast('Filtro Tipo: Todos os tipos ativos (Bot, Web, API).', 'info')" class="inline-flex items-center gap-1.5 rounded-xl border border-[#262140] bg-[#110f1d] px-3 py-2 text-xs font-medium text-[#e9d5ff] hover:border-purple-400/40">
+                <span class="text-purple-400">⊕</span>
+                <span>Tipo</span>
+              </button>
+
+              <button onclick="cycleLangFilter()" class="inline-flex items-center gap-1.5 rounded-xl border border-[#262140] bg-[#110f1d] px-3 py-2 text-xs font-medium text-[#e9d5ff] hover:border-purple-400/40">
+                <span class="text-purple-400">⊕</span>
+                <span>Linguagem${state.filters.lang !== 'Todas' ? `: ${state.filters.lang}` : ''}</span>
+              </button>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button onclick="navigate('projetos')" class="inline-flex items-center gap-1.5 rounded-xl border border-[#262140] bg-[#110f1d] px-3 py-2 text-xs font-medium text-[#e9d5ff] hover:border-purple-400/40">
+                <span>⊕ Projeto</span>
+              </button>
+              <button onclick="refreshAppsList()" title="Atualizar lista" class="rounded-xl border border-[#262140] bg-[#110f1d] p-2 text-[#9b95b8] hover:border-purple-400/40 hover:text-white">
+                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="23 4 23 10 17 10" />
+                  <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+                </svg>
+              </button>
+              <button onclick="navigate('criar-aplicacao')" class="noc-gradient-btn inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold text-white">
+                <span>+ Upload</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Applications Table -->
+          <div class="noc-glass overflow-hidden rounded-2xl">
+            <div class="overflow-x-auto">
+              <table class="w-full border-collapse text-left">
+                <thead>
+                  <tr class="border-b border-[#262140] bg-[#151226]/90 text-[11px] font-bold text-[#9b95b8]">
+                    <th class="w-10 px-4 py-3">
+                      <input type="checkbox" onclick="toggleSelectAllApps(this.checked)" class="h-3.5 w-3.5 rounded border-[#3f3766] bg-[#181529] accent-[#a855f7]" />
+                    </th>
+                    <th class="px-3 py-3 text-[#f5f3ff]">Nome ⌄</th>
+                    <th class="px-3 py-3">Status</th>
+                    <th class="px-3 py-3">Recursos</th>
+                    <th class="px-3 py-3">CPU</th>
+                    <th class="px-3 py-3">RAM</th>
+                    <th class="px-3 py-3">Rede</th>
+                    <th class="px-3 py-3">Cluster</th>
+                    <th class="px-4 py-3 text-right">Ações</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[#262140]/70 text-xs">
+                  ${filteredApps.length === 0 ? `
+                    <tr>
+                      <td colspan="9" class="px-4 py-10 text-center text-[#9b95b8]">
+                        Nenhuma aplicação encontrada para os filtros selecionados.
+                      </td>
+                    </tr>
+                  ` : filteredApps.map(app => {
+                    const isOnline = app.status === 'Online';
+                    return `
+                      <tr class="hover:bg-[#181529]/70 transition-colors">
+                        <td class="px-4 py-3">
+                          <input type="checkbox" ${app.selected ? 'checked' : ''} onchange="toggleSelectApp('${app.id}', this.checked)" class="h-3.5 w-3.5 rounded border-[#3f3766] bg-[#181529] accent-[#a855f7]" />
+                        </td>
+                        <td class="px-3 py-3">
+                          <div class="flex items-center gap-3">
+                            ${getAppAvatarSVG(app.avatarType)}
+                            <div>
+                              <div class="font-bold text-[#f5f3ff]">${escapeHtml(app.name)}</div>
+                              <div class="font-mono text-[11px] text-[#9b95b8]">${escapeHtml(app.id)}</div>
+                            </div>
+                          </div>
+                        </td>
+                        <td class="px-3 py-3 whitespace-nowrap">
+                          <span class="inline-flex items-center gap-1.5 font-semibold ${isOnline ? 'text-purple-300' : 'text-[#9b95b8]'}">
+                            <span class="h-2 w-2 rounded-full ${isOnline ? 'bg-[#a855f7] pulse-violet' : 'bg-rose-500'}"></span>
+                            ${app.status}
+                          </span>
+                        </td>
+                        <td class="px-3 py-3 whitespace-nowrap font-mono text-[11px]">
+                          <span class="rounded-md bg-[#181529] border border-purple-400/20 px-2 py-0.5 text-[#e9d5ff]">${app.ramAllocated} MB</span>
+                          <span class="ml-1 text-[#9b95b8]">${app.cpuLimit}</span>
+                        </td>
+                        <td class="px-3 py-3 whitespace-nowrap font-mono text-[11px] text-[#e9d5ff]">${app.cpuUsed}</td>
+                        <td class="px-3 py-3 whitespace-nowrap font-mono text-[11px] text-[#e9d5ff]">${app.ramUsed} MB</td>
+                        <td class="px-3 py-3 whitespace-nowrap font-mono text-[11px] text-[#9b95b8]">${app.net}</td>
+                        <td class="px-3 py-3 whitespace-nowrap font-mono text-[11px] font-semibold text-purple-300/80">${app.cluster}</td>
+                        <td class="px-4 py-3 whitespace-nowrap text-right">
+                          <div class="inline-flex items-center gap-1.5">
+                            <button onclick="toggleAppPower('${app.id}')" title="${isOnline ? 'Desligar' : 'Iniciar'}" class="rounded-lg border border-[#262140] bg-[#181529] p-1.5 ${isOnline ? 'text-rose-400 hover:bg-rose-500/15' : 'text-purple-300 hover:bg-purple-500/20'} transition-colors">
+                              ${isOnline
+                                ? '<svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>'
+                                : '<svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>'
+                              }
+                            </button>
+                            <button onclick="restartApp('${app.id}')" title="Reiniciar" class="rounded-lg border border-[#262140] bg-[#181529] p-1.5 text-[#9b95b8] hover:text-white transition-colors">
+                              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                            </button>
+                            <button onclick="openConsoleModal('${app.id}')" title="Terminal / Logs" class="rounded-lg border border-[#262140] bg-[#181529] p-1.5 text-[#9b95b8] hover:text-white transition-colors">
+                              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Pagination Footer -->
+          <div class="flex flex-wrap items-center justify-between gap-3 text-xs text-[#9b95b8]">
+            <div class="flex items-center gap-2">
+              <span>Itens por página:</span>
+              <span class="inline-flex items-center gap-1 rounded-lg border border-[#262140] bg-[#110f1d] px-2.5 py-1 font-mono text-[#f5f3ff]">20 ⌄</span>
+            </div>
+            <div class="flex items-center gap-1.5 font-mono">
+              <button class="rounded-lg border border-[#262140] bg-[#110f1d] px-2.5 py-1 hover:text-white">&lt;</button>
+              <button class="rounded-lg border border-purple-400/45 bg-purple-500/20 px-2.5 py-1 font-bold text-white">1</button>
+              <button class="rounded-lg border border-[#262140] bg-[#110f1d] px-2.5 py-1 hover:text-white">&gt;</button>
+            </div>
+            <div class="font-mono">${filteredApps.length} apps</div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // VIEW 3: CRIAR APLICAÇÃO
+    // =========================================================================
+    function renderCriarAplicacao() {
+      const mode = state.deployForm.mode;
+      return `
+        <div class="space-y-5">
+          <div class="flex items-center justify-between">
+            <div>
+              <h1 class="text-lg font-bold text-[#f5f3ff]">Nova aplicação Nocturne</h1>
+              <p class="text-xs text-[#9b95b8]">Configure a origem do deploy e os parâmetros do seu container.</p>
+            </div>
+            <button onclick="navigate('aplicacoes')" class="rounded-xl border border-[#262140] bg-[#110f1d] px-3 py-1.5 text-xs font-medium text-[#9b95b8] hover:text-white">
+              ← Voltar
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 gap-5 lg:grid-cols-12">
+            <!-- Left Column -->
+            <div class="noc-glass rounded-2xl p-5 lg:col-span-8 space-y-5">
+              <div>
+                <h2 class="text-sm font-bold text-[#f5f3ff]">Detalhes da aplicação</h2>
+                <p class="mt-0.5 text-xs text-[#9b95b8]">Escolha entre pacote ZIP, repositório GitHub ou template pronto.</p>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-[#e9d5ff]">Tipo de deploy</label>
+                <div class="mt-2.5 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                  <button type="button" onclick="setDeployMode('zip')" class="flex flex-col items-center justify-center gap-2 rounded-2xl border p-4 text-center transition-all ${mode === 'zip' ? 'border-purple-400 bg-purple-500/15 text-white' : 'border-[#262140] bg-[#110f1d] text-[#9b95b8] hover:border-purple-400/40'}">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    <span class="text-xs font-bold">Upload ZIP</span>
+                  </button>
+
+                  <button type="button" onclick="setDeployMode('github')" class="flex flex-col items-center justify-center gap-2 rounded-2xl border p-4 text-center transition-all ${mode === 'github' ? 'border-purple-400 bg-purple-500/15 text-white' : 'border-[#262140] bg-[#110f1d] text-[#9b95b8] hover:border-purple-400/40'}">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+                    <span class="text-xs font-bold">GitHub</span>
+                  </button>
+
+                  <button type="button" onclick="setDeployMode('templates')" class="flex flex-col items-center justify-center gap-2 rounded-2xl border p-4 text-center transition-all ${mode === 'templates' ? 'border-purple-400 bg-purple-500/15 text-white' : 'border-[#262140] bg-[#110f1d] text-[#9b95b8] hover:border-purple-400/40'}">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+                    <span class="text-xs font-bold">Templates</span>
+                  </button>
+                </div>
+              </div>
+
+              ${mode === 'zip' ? `
+                <div>
+                  <input id="zipFileInput" type="file" accept=".zip" class="hidden" onchange="handleZipFileSelected(this)" />
+                  <div onclick="document.getElementById('zipFileInput').click()" class="flex cursor-pointer flex-col items-center justify-center rounded-2xl border border-dashed border-purple-400/35 bg-[#0a0912] px-6 py-12 text-center hover:border-purple-400 hover:bg-[#131024] transition-colors">
+                    <div class="flex h-11 w-11 items-center justify-center rounded-xl border border-purple-400/30 bg-purple-500/15 text-purple-200">
+                      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    </div>
+                    <p class="mt-3 text-sm font-bold text-[#f5f3ff]">
+                      ${state.deployForm.fileName ? `Arquivo selecionado: ${escapeHtml(state.deployForm.fileName)}` : 'Arraste o arquivo .zip aqui'}
+                    </p>
+                    <p class="mt-1 text-xs text-purple-300 underline">ou clique para selecionar</p>
+                    <p class="mt-2 text-[11px] text-[#9b95b8]">Apenas arquivos .zip aceitos (inclua o arquivo nocturne.config ou discloud.config na raiz)</p>
+                  </div>
+                </div>
+              ` : mode === 'github' ? `
+                <div class="space-y-3 rounded-2xl border border-[#262140] bg-[#0a0912] p-4">
+                  <label class="block text-xs font-bold text-[#f5f3ff]">URL do Repositório GitHub</label>
+                  <input type="text" value="${escapeHtml(state.deployForm.githubRepo)}" oninput="state.deployForm.githubRepo = this.value" placeholder="https://github.com/mestre/nocturne-bot" class="w-full rounded-xl border border-[#262140] bg-[#110f1d] px-3 py-2.5 font-mono text-xs text-white placeholder-[#9b95b8] focus:border-purple-400 focus:outline-none" />
+                  <p class="text-[11px] text-[#9b95b8]">Auto-deploy ativado automaticamente a cada <code class="text-purple-300">git push</code> na branch principal.</p>
+                </div>
+              ` : `
+                <div class="space-y-3 rounded-2xl border border-[#262140] bg-[#0a0912] p-4">
+                  <label class="block text-xs font-bold text-[#f5f3ff]">Escolha um Template Nocturne</label>
+                  <select onchange="state.deployForm.selectedTemplate = this.value" class="w-full rounded-xl border border-[#262140] bg-[#110f1d] px-3 py-2.5 text-xs text-white focus:outline-none">
+                    <option value="">Selecione um template...</option>
+                    ${TEMPLATES_DATA.map(t => `<option value="${escapeHtml(t.name)}" ${state.deployForm.selectedTemplate === t.name ? 'selected' : ''}>${escapeHtml(t.name)} (${t.downloads} deploys)</option>`).join('')}
+                  </select>
+                </div>
+              `}
+            </div>
+
+            <!-- Right Column: Recursos -->
+            <div class="noc-glass flex flex-col justify-between rounded-2xl p-5 lg:col-span-4 space-y-5">
+              <div class="space-y-4">
+                <h2 class="text-sm font-bold text-[#f5f3ff]">Recursos</h2>
+
+                <div>
+                  <div class="flex items-center justify-between">
+                    <label class="text-xs font-medium text-[#e9d5ff]">Imagem Runtime</label>
+                    <span class="rounded bg-purple-500/20 border border-purple-400/30 px-1.5 py-0.5 font-mono text-[10px] text-purple-200">Nocturne OS</span>
+                  </div>
+                  <select onchange="state.deployForm.image = this.value" class="mt-2 w-full rounded-xl border border-[#262140] bg-[#181529] px-3 py-2 text-xs font-medium text-white focus:outline-none">
+                    <option value="Small" ${state.deployForm.image === 'Small' ? 'selected' : ''}>Small</option>
+                    <option value="Medium" ${state.deployForm.image === 'Medium' ? 'selected' : ''}>Medium</option>
+                    <option value="Large" ${state.deployForm.image === 'Large' ? 'selected' : ''}>Large</option>
+                  </select>
+                </div>
+
+                <div>
+                  <div class="flex items-center justify-between text-xs">
+                    <span class="text-[#e9d5ff]">Memória RAM</span>
+                    <span class="font-mono font-bold text-purple-300">${state.deployForm.ram} MB</span>
+                  </div>
+                  <input type="range" min="100" max="512" step="50" value="${state.deployForm.ram}" oninput="state.deployForm.ram = Number(this.value); render();" class="mt-2 w-full accent-[#a855f7]" />
+                </div>
+
+                <div class="rounded-xl border border-[#262140] bg-[#0a0912] p-3 text-[11px] text-[#9b95b8] space-y-1">
+                  <div class="flex justify-between"><span>Nó destino:</span><span class="font-mono text-purple-300">NEBULA-01</span></div>
+                  <div class="flex justify-between"><span>vCPU alocada:</span><span class="font-mono text-white">0.25 vCPU</span></div>
+                </div>
+              </div>
+
+              <button onclick="executeSimulatedDeploy()" class="noc-gradient-btn w-full rounded-xl py-2.5 text-xs font-bold text-white">
+                Fazer Deploy da Aplicação
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // VIEW 4: PROJETOS
+    // =========================================================================
+    function renderProjetos() {
+      return `
+        <div class="space-y-4">
+          <div class="noc-glass flex flex-col justify-between gap-3 rounded-2xl p-4 sm:flex-row sm:items-center">
+            <div class="flex items-start gap-3">
+              <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-purple-400/30 bg-purple-500/15 text-purple-200">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </div>
+              <div>
+                <h2 class="text-xs font-bold text-[#f5f3ff]">Recurso exclusivo do plano Singularity</h2>
+                <p class="mt-0.5 text-xs text-[#9b95b8]">Faça upgrade para o plano Singularity para desbloquear projetos colaborativos e times.</p>
+              </div>
+            </div>
+            <button onclick="openPlansModal()" class="noc-gradient-btn shrink-0 rounded-xl px-3.5 py-2 text-xs font-bold text-white">
+              Ver planos
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <div class="relative flex-1 max-w-md">
+              <svg class="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#9b95b8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" placeholder="Buscar por nome, descrição ou ID..." class="w-full rounded-xl border border-[#262140] bg-[#110f1d] py-2 pl-8 pr-3 text-xs text-white placeholder-[#9b95b8] focus:outline-none" />
+            </div>
+            <button onclick="showToast('Lista de projetos sincronizada.', 'info')" class="rounded-xl border border-[#262140] bg-[#110f1d] p-2 text-[#9b95b8] hover:text-white">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            </button>
+          </div>
+
+          <div class="noc-glass flex flex-col items-center justify-center rounded-2xl px-6 py-16 text-center">
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl border border-purple-400/25 bg-purple-500/15 text-purple-300">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg>
+            </div>
+            <h3 class="mt-4 text-sm font-bold text-[#f5f3ff]">Nenhum projeto ainda</h3>
+            <p class="mt-1 max-w-md text-xs text-[#9b95b8]">Projetos agrupam aplicações Nocturne por finalidade e cluster e podem ser compartilhados com sua equipe.</p>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // VIEW 5: BANCO DE DADOS
+    // =========================================================================
+    function renderBancoDeDados() {
+      const badges = ['SSL / TLS', 'Privado', 'Backups automáticos', 'Rede privada entre apps', 'Studio integrado', 'RAM sob demanda'];
+      return `
+        <div class="space-y-4">
+          <div class="noc-glass flex flex-col justify-between gap-3 rounded-2xl p-4 sm:flex-row sm:items-center">
+            <div class="flex items-start gap-3">
+              <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-purple-400/30 bg-purple-500/15 text-purple-200">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </div>
+              <div>
+                <h2 class="text-xs font-bold text-[#f5f3ff]">Recurso exclusivo do plano Singularity</h2>
+                <p class="mt-0.5 text-xs text-[#9b95b8]">Faça upgrade para o plano Singularity para provisionar bancos gerenciados.</p>
+              </div>
+            </div>
+            <button onclick="openPlansModal()" class="noc-gradient-btn shrink-0 rounded-xl px-3.5 py-2 text-xs font-bold text-white">
+              Ver planos
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <div class="relative flex-1 max-w-md">
+              <svg class="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#9b95b8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" placeholder="Nome do serviço ou ID..." class="w-full rounded-xl border border-[#262140] bg-[#110f1d] py-2 pl-8 pr-3 text-xs text-white placeholder-[#9b95b8] focus:outline-none" />
+            </div>
+            <button onclick="showToast('Engines suportadas: PostgreSQL, MySQL, MongoDB, Redis.', 'info')" class="rounded-xl border border-[#262140] bg-[#110f1d] px-3 py-2 text-xs font-medium text-[#e9d5ff] hover:border-purple-400/40">
+              ⊕ Tipo
+            </button>
+          </div>
+
+          <div class="noc-glass flex flex-col items-center justify-center rounded-2xl px-6 py-14 text-center">
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl border border-purple-400/25 bg-purple-500/15 text-purple-300">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+            </div>
+            <h3 class="mt-4 text-base font-bold text-[#f5f3ff]">Crie seu primeiro banco gerenciado</h3>
+            <p class="mt-1.5 max-w-lg text-xs leading-relaxed text-[#9b95b8]">
+              SQL, NoSQL e cache em um clique. Conexão interna privada com seus apps, backups diários e painel visual integrado ao Nocturne.
+            </p>
+            <div class="mt-5 flex flex-wrap justify-center gap-2 max-w-xl">
+              ${badges.map(b => `<span class="rounded-xl border border-purple-400/20 bg-[#181529] px-2.5 py-1 text-[11px] font-medium text-[#e9d5ff]">${escapeHtml(b)}</span>`).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // VIEW 6: VPS
+    // =========================================================================
+    function renderVPS() {
+      const badges = ['IPv4 e IPv6 inclusos', 'Tráfego ilimitado', 'Linux com root', 'Servidor pronto em 30 segundos', 'Processadores Ryzen 9 NVMe'];
+      return `
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="relative flex-1 min-w-[220px] max-w-md">
+              <svg class="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#9b95b8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" placeholder="Buscar VPS por hostname ou IP..." class="w-full rounded-xl border border-[#262140] bg-[#110f1d] py-2 pl-8 pr-3 text-xs text-white placeholder-[#9b95b8] focus:outline-none" />
+            </div>
+            <button onclick="openPlansModal()" class="noc-gradient-btn inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold text-white">
+              <span>+ Provisionar VPS</span>
+            </button>
+          </div>
+
+          <div class="noc-glass flex flex-col items-center justify-center rounded-2xl px-6 py-16 text-center">
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl border border-purple-400/25 bg-purple-500/15 text-purple-300">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><line x1="6" y1="6.5" x2="6.01" y2="6.5"/><line x1="6" y1="17.5" x2="6.01" y2="17.5"/></svg>
+            </div>
+            <h3 class="mt-4 text-base font-bold text-[#f5f3ff]">Crie sua primeira máquina virtual Nocturne</h3>
+            <p class="mt-1.5 max-w-xl text-xs leading-relaxed text-[#9b95b8]">
+              Servidor Linux ou Windows dedicado com acesso root total. Instale e execute qualquer stack com baixa latência e proteção DDoS integrada.
+            </p>
+            <div class="mt-5 flex flex-wrap justify-center gap-2 max-w-xl">
+              ${badges.map(b => `<span class="rounded-xl border border-purple-400/20 bg-[#181529] px-2.5 py-1 text-[11px] font-medium text-[#e9d5ff]">${escapeHtml(b)}</span>`).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // VIEW 7: DOMÍNIOS
+    // =========================================================================
+    function renderDominios() {
+      return `
+        <div class="space-y-6">
+          <div class="space-y-3">
+            <div>
+              <h2 class="text-base font-bold text-[#f5f3ff]">Subdomínios Nocturne (.nocturne.app)</h2>
+              <p class="text-xs text-[#9b95b8]">Subdomínios gratuitos com certificado SSL automático para publicar APIs e dashboards.</p>
+            </div>
+
+            <div class="relative max-w-md">
+              <svg class="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#9b95b8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" placeholder="Buscar subdomínio..." class="w-full rounded-xl border border-[#262140] bg-[#110f1d] py-2 pl-8 pr-3 text-xs text-white placeholder-[#9b95b8] focus:outline-none" />
+            </div>
+
+            <div class="noc-glass flex flex-col items-center justify-center rounded-2xl px-6 py-10 text-center">
+              <div class="flex h-10 w-10 items-center justify-center rounded-xl border border-purple-400/25 bg-purple-500/15 text-purple-300">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              </div>
+              <h3 class="mt-3 text-sm font-bold text-[#f5f3ff]">Recurso indisponível no plano atual</h3>
+              <p class="mt-1 text-xs text-[#9b95b8]">Subdomínios <code class="text-purple-300">.nocturne.app</code> estão disponíveis a partir do plano Nebula.</p>
+              <button onclick="openPlansModal()" class="noc-gradient-btn mt-4 rounded-xl px-4 py-2 text-xs font-bold text-white">
+                Ver planos
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-3 border-t border-[#262140] pt-6">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-base font-bold text-[#f5f3ff]">Domínios personalizados</h2>
+                <p class="text-xs text-[#9b95b8]">Conecte seu próprio domínio (.com, .com.br, .io) apontando para a rede Nocturne.</p>
+              </div>
+              <button onclick="showToast('Registros DNS verificados.', 'info')" class="inline-flex items-center gap-1.5 rounded-xl border border-[#262140] bg-[#110f1d] px-3 py-1.5 text-xs font-medium text-[#e9d5ff] hover:border-purple-400/40">
+                <span>↻ Atualizar</span>
+              </button>
+            </div>
+
+            <div class="noc-glass flex flex-col items-center justify-center rounded-2xl px-6 py-10 text-center">
+              <h3 class="text-sm font-bold text-[#f5f3ff]">Recurso exclusivo do plano Singularity</h3>
+              <p class="mt-1 text-xs text-[#9b95b8]">Domínios personalizados com SSL zero-config estão disponíveis a partir do plano Singularity.</p>
+              <button onclick="openPlansModal()" class="noc-gradient-btn mt-4 rounded-xl px-4 py-2 text-xs font-bold text-white">
+                Ver planos
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // VIEW 8: CDN
+    // =========================================================================
+    function renderCDN() {
+      const badges = ['Cache global Edge', 'Tráfego ilimitado', 'Armazenamento escalável', 'URL pública HTTPS', 'API de purga instantânea'];
+      return `
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h1 class="text-base font-bold text-[#f5f3ff]">Nocturne Edge CDN</h1>
+              <p class="text-xs text-[#9b95b8]">Ative a CDN global para distribuir assets estáticos com latência ultrabaixa.</p>
+            </div>
+            <button onclick="openPlansModal()" class="noc-gradient-btn rounded-xl px-3.5 py-2 text-xs font-bold text-white">
+              Ativar CDN
+            </button>
+          </div>
+
+          <div class="noc-glass flex flex-col items-center justify-center rounded-2xl px-6 py-16 text-center">
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl border border-purple-400/25 bg-purple-500/15 text-purple-300">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 16l-4-4-4 4m4-4v9"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg>
+            </div>
+            <h3 class="mt-4 text-base font-bold text-[#f5f3ff]">CDN Global Nocturne</h3>
+            <p class="mt-1.5 max-w-lg text-xs leading-relaxed text-[#9b95b8]">
+              Distribua imagens, vídeos, bundles e arquivos estáticos globalmente com cache inteligente na borda.
+            </p>
+            <div class="mt-5 flex flex-wrap justify-center gap-2 max-w-xl">
+              ${badges.map(b => `<span class="rounded-xl border border-purple-400/20 bg-[#181529] px-2.5 py-1 text-[11px] font-medium text-[#e9d5ff]">${escapeHtml(b)}</span>`).join('')}
+            </div>
+
+            <div class="cdn-dots-pattern mt-8 h-24 w-full max-w-2xl rounded-2xl border border-purple-400/20 opacity-75"></div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // VIEW 9: BUILDS
+    // =========================================================================
+    function renderBuilds() {
+      const tabs = ['Todos', 'Em andamento', 'Concluídos', 'Erros'];
+      return `
+        <div class="space-y-4">
+          <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${tabs.map(t => {
+                const active = state.buildsFilter === t;
+                return `
+                  <button onclick="state.buildsFilter='${t}'; render();" class="inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors ${active ? 'border-purple-400/50 bg-purple-500/20 text-white' : 'border-[#262140] bg-[#110f1d] text-[#9b95b8] hover:text-white'}">
+                    <span>${t}</span>
+                    <span class="rounded bg-[#181529] px-1.5 py-0.2 font-mono text-[10px] text-[#e9d5ff]">0</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="relative w-full sm:w-64">
+              <svg class="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#9b95b8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" placeholder="Buscar por app, ID ou tipo..." class="w-full rounded-xl border border-[#262140] bg-[#110f1d] py-2 pl-8 pr-3 text-xs text-white placeholder-[#9b95b8] focus:outline-none" />
+            </div>
+          </div>
+
+          <div class="noc-glass flex flex-col items-center justify-center rounded-2xl px-6 py-20 text-center">
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl border border-purple-400/25 bg-purple-500/15 text-purple-300">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            </div>
+            <h3 class="mt-4 text-sm font-bold text-[#f5f3ff]">Sem builds para exibir</h3>
+            <p class="mt-1 text-xs text-[#9b95b8]">Faça um upload, commit ou rebuild para acompanhar os logs de compilação em tempo real.</p>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // VIEW 10: SNAPSHOTS
+    // =========================================================================
+    function renderSnapshots() {
+      return `
+        <div class="space-y-4">
+          <div class="flex items-center justify-between gap-3">
+            <div class="relative flex-1 max-w-md">
+              <svg class="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#9b95b8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" placeholder="Buscar por ID do app..." class="w-full rounded-xl border border-[#262140] bg-[#110f1d] py-2 pl-8 pr-3 text-xs text-white placeholder-[#9b95b8] focus:outline-none" />
+            </div>
+            <button onclick="showToast('Lista de snapshots sincronizada.', 'info')" class="rounded-xl border border-[#262140] bg-[#110f1d] p-2 text-[#9b95b8] hover:text-white">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            </button>
+          </div>
+
+          <div class="noc-glass rounded-2xl p-5 space-y-4">
+            <div class="space-y-2.5 opacity-45">
+              <div class="h-10 w-full rounded-xl bg-[#181529]"></div>
+              <div class="h-10 w-full rounded-xl bg-[#181529]"></div>
+              <div class="h-10 w-full rounded-xl bg-[#181529]"></div>
+            </div>
+            <div class="border-t border-[#262140] pt-4 text-center">
+              <p class="text-xs text-[#9b95b8]">Snapshots são gerados via Nocturne API e criados automaticamente sempre que um aplicativo é removido.</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // VIEW 11: ATIVIDADE
+    // =========================================================================
+    function renderAtividade() {
+      return `
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h1 class="text-base font-bold text-[#f5f3ff]">Registro de Atividades</h1>
+              <p class="text-xs text-[#9b95b8]">Histórico completo de deploys, alterações de RAM e eventos dos seus containers.</p>
+            </div>
+            <span class="rounded-xl border border-[#262140] bg-[#110f1d] px-3 py-1.5 font-mono text-xs text-purple-300">${state.recentActivity.length} eventos</span>
+          </div>
+
+          <div class="noc-glass rounded-2xl divide-y divide-[#262140]/70">
+            ${state.recentActivity.map(ev => {
+              const badgeColor = ev.type === 'commit'
+                ? 'bg-indigo-500/20 text-indigo-300 border-indigo-400/30'
+                : ev.type === 'ram'
+                  ? 'bg-amber-500/15 text-amber-300 border-amber-400/30'
+                  : ev.type === 'start'
+                    ? 'bg-purple-500/20 text-purple-300 border-purple-400/30'
+                    : 'bg-rose-500/15 text-rose-300 border-rose-400/30';
+              return `
+                <div class="flex items-center justify-between px-4 py-3 text-xs hover:bg-[#181529]/60">
+                  <div class="flex items-center gap-3">
+                    <span class="rounded-lg border px-2 py-0.5 font-mono text-[10px] font-bold uppercase ${badgeColor}">${escapeHtml(ev.type)}</span>
+                    <span class="font-bold text-[#f5f3ff]">${escapeHtml(ev.app)}</span>
+                    <span class="text-[#9b95b8]">— ${escapeHtml(ev.action)}</span>
+                  </div>
+                  <span class="font-mono text-[11px] text-[#9b95b8]">há ${escapeHtml(ev.time)}</span>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // VIEW 12: TEMPLATES
+    // =========================================================================
+    function renderTemplates() {
+      const categories = ['Todas as categorias', 'Web', 'Automação', 'API', 'Banco de dados', 'Rede', 'Bots', 'Monitoramento', 'IA & Agentes'];
+      const filtered = TEMPLATES_DATA.filter(t => {
+        const q = state.templatesSearch.trim().toLowerCase();
+        const matchQ = !q || t.name.toLowerCase().includes(q) || t.desc.toLowerCase().includes(q);
+        const matchCat = state.templatesCategory === 'Todas as categorias' || t.category === state.templatesCategory;
+        return matchQ && matchCat;
+      });
+
+      return `
+        <div class="space-y-4">
+          <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div class="relative flex-1 max-w-md">
+              <svg class="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#9b95b8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" value="${escapeHtml(state.templatesSearch)}" oninput="state.templatesSearch=this.value; render();" placeholder="Buscar templates..." class="w-full rounded-xl border border-[#262140] bg-[#110f1d] py-2 pl-8 pr-3 text-xs text-white placeholder-[#9b95b8] focus:outline-none" />
+            </div>
+
+            <select onchange="state.templatesCategory=this.value; render();" class="rounded-xl border border-[#262140] bg-[#110f1d] px-3 py-2 text-xs font-medium text-white focus:outline-none">
+              ${categories.map(c => `<option value="${escapeHtml(c)}" ${state.templatesCategory === c ? 'selected' : ''}>${escapeHtml(c)}</option>`).join('')}
+            </select>
+          </div>
+
+          <div class="text-[11px] font-mono text-purple-300/80">${filtered.length} templates disponíveis</div>
+
+          <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+            ${filtered.map(t => `
+              <div onclick="useTemplate('${escapeHtml(t.name)}')" class="noc-glass noc-glass-hover group flex cursor-pointer flex-col justify-between rounded-2xl p-4 transition-all">
+                <div>
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="flex items-center gap-2.5">
+                      <div class="flex h-9 w-9 items-center justify-center rounded-xl border ${t.color} font-mono text-xs font-extrabold">
+                        ${escapeHtml(t.name.slice(0, 2).toUpperCase())}
+                      </div>
+                      <h3 class="text-sm font-bold text-[#f5f3ff] group-hover:text-white">${escapeHtml(t.name)}</h3>
+                    </div>
+                  </div>
+                  <p class="mt-3 text-xs leading-relaxed text-[#9b95b8]">${escapeHtml(t.desc)}</p>
+                </div>
+
+                <div class="mt-4 flex items-center justify-between border-t border-[#262140]/70 pt-3 text-[11px]">
+                  <span class="font-mono text-purple-300">↓ ${escapeHtml(t.downloads)}</span>
+                  <div class="flex items-center gap-1.5">
+                    ${t.tags.map(tag => `<span class="rounded-md bg-[#181529] border border-[#262140] px-1.5 py-0.5 text-[10px] text-[#e9d5ff]">${escapeHtml(tag)}</span>`).join('')}
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // VIEW 13: CHAVES DE API
+    // =========================================================================
+    function renderChavesAPI() {
+      const masked = '••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••';
+      return `
+        <div class="max-w-3xl space-y-5">
+          <div>
+            <h1 class="text-lg font-bold text-[#f5f3ff]">Nocturne API Key</h1>
+            <p class="mt-1 text-xs leading-relaxed text-[#9b95b8]">
+              Use sua API Key para autenticar requisições à API REST v2 da Nocturne Cloud. Mantenha-a em segredo — qualquer pessoa com acesso a ela pode gerenciar seus containers.
+            </p>
+          </div>
+
+          <div class="noc-glass rounded-2xl p-5 space-y-4">
+            <div>
+              <h2 class="text-sm font-bold text-[#f5f3ff]">Sua API Key</h2>
+              <p class="text-xs text-[#9b95b8]">Envie no header <code class="rounded bg-[#181529] px-1.5 py-0.5 font-mono text-purple-300">api-token</code> das suas requisições.</p>
+            </div>
+
+            <div class="rounded-xl border border-[#262140] bg-[#0a0912] px-3.5 py-2.5 font-mono text-xs text-[#e9d5ff] overflow-x-auto">
+              ${state.apiKeyVisible ? escapeHtml(state.apiKey) : masked}
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="state.apiKeyVisible = !state.apiKeyVisible; render();" class="inline-flex items-center gap-1.5 rounded-xl border border-[#262140] bg-[#181529] px-3.5 py-1.5 text-xs font-semibold text-white hover:border-purple-400/40">
+                <span>${state.apiKeyVisible ? 'Ocultar' : 'Mostrar'}</span>
+              </button>
+              <button onclick="copyTextToClipboard(state.apiKey, 'Nocturne API Key copiada!')" class="inline-flex items-center gap-1.5 rounded-xl border border-[#262140] bg-[#181529] px-3.5 py-1.5 text-xs font-semibold text-white hover:border-purple-400/40">
+                <span>Copiar</span>
+              </button>
+              <button onclick="regenerateApiKey()" class="inline-flex items-center gap-1.5 rounded-xl border border-rose-500/35 bg-rose-500/10 px-3.5 py-1.5 text-xs font-semibold text-rose-300 hover:bg-rose-500/20">
+                <span>Redefinir</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="noc-glass rounded-2xl p-5 space-y-4">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-xs text-purple-400">&lt;/&gt;</span>
+              <h2 class="text-sm font-bold text-[#f5f3ff]">Como usar</h2>
+            </div>
+
+            <p class="text-xs text-[#9b95b8]">Inclua o header <code class="font-mono text-white">api-token</code> em cada requisição feita à API Nocturne:</p>
+
+            <div class="flex items-center justify-between gap-2 rounded-xl border border-[#262140] bg-[#0a0912] p-3 font-mono text-xs text-purple-300 overflow-x-auto">
+              <code>curl -H "api-token: SUA_API_KEY" https://api.nocturne.cloud/v2/user</code>
+              <button onclick="copyTextToClipboard('curl -H &quot;api-token: ' + state.apiKey + '&quot; https://api.nocturne.cloud/v2/user', 'Comando curl copiado!')" class="shrink-0 rounded-lg border border-[#262140] bg-[#181529] px-2.5 py-1 text-[10px] font-semibold text-white hover:border-purple-400/40">
+                Copiar
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // VIEW 14: VARIÁVEIS GLOBAIS
+    // =========================================================================
+    function renderVariaveisGlobais() {
+      const validCount = state.globalVars.filter(v => v.key.trim() !== '').length;
+      const filteredVars = state.globalVars.map((v, idx) => ({ ...v, idx })).filter(v => {
+        const q = state.globalVarsSearch.trim().toLowerCase();
+        return !q || v.key.toLowerCase().includes(q);
+      });
+
+      return `
+        <div class="max-w-4xl space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <h1 class="text-base font-bold text-[#f5f3ff]">Variáveis globais da conta</h1>
+                <span class="rounded-lg bg-[#181529] border border-purple-400/25 px-2 py-0.5 font-mono text-[11px] text-purple-300">${validCount}/50</span>
+              </div>
+              <p class="mt-0.5 text-xs text-[#9b95b8]">Disponíveis para todos os seus aplicativos Nocturne. Variáveis de projeto e de aplicação têm precedência.</p>
+            </div>
+          </div>
+
+          <!-- Toolbar -->
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="relative flex-1 min-w-[200px] max-w-xs">
+              <svg class="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#9b95b8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" value="${escapeHtml(state.globalVarsSearch)}" oninput="state.globalVarsSearch=this.value; render();" placeholder="Buscar variável..." class="w-full rounded-xl border border-[#262140] bg-[#110f1d] py-2 pl-8 pr-3 text-xs text-white placeholder-[#9b95b8] focus:outline-none" />
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="state.globalVarsVisible = !state.globalVarsVisible; render();" class="rounded-xl border border-[#262140] bg-[#110f1d] px-3 py-2 text-xs font-medium text-[#e9d5ff] hover:border-purple-400/40">
+                ${state.globalVarsVisible ? 'Ocultar' : 'Mostrar'}
+              </button>
+              <button onclick="copyAllGlobalVars()" class="rounded-xl border border-[#262140] bg-[#110f1d] px-3 py-2 text-xs font-medium text-[#e9d5ff] hover:border-purple-400/40">
+                Copiar tudo
+              </button>
+              <button onclick="openEnvPasteModal()" class="rounded-xl border border-[#262140] bg-[#110f1d] px-3 py-2 text-xs font-medium text-[#e9d5ff] hover:border-purple-400/40">
+                Colar .env
+              </button>
+              <button onclick="addGlobalVarRow()" class="noc-gradient-btn rounded-xl px-3.5 py-2 text-xs font-bold text-white">
+                + Adicionar
+              </button>
+            </div>
+          </div>
+
+          <div class="noc-glass flex items-center gap-2 rounded-xl px-3.5 py-2.5 text-xs text-[#9b95b8]">
+            <span class="font-mono text-purple-300">✦</span>
+            <span>Quando a mesma chave existe em mais de um nível, vale a mais específica: <code class="font-mono text-[#e9d5ff]">app &gt; projeto &gt; conta(global)</code>.</span>
+          </div>
+
+          <!-- Key-Value Table -->
+          <div class="noc-glass rounded-2xl overflow-hidden">
+            <div class="grid grid-cols-12 border-b border-[#262140] bg-[#151226] px-4 py-2.5 text-[11px] font-bold uppercase tracking-wider text-[#9b95b8]">
+              <div class="col-span-5">CHAVE</div>
+              <div class="col-span-6">VALOR</div>
+              <div class="col-span-1 text-right"></div>
+            </div>
+
+            <div class="divide-y divide-[#262140]/70">
+              ${filteredVars.map(item => `
+                <div class="grid grid-cols-12 items-center gap-2 px-4 py-2.5">
+                  <div class="col-span-5">
+                    <input type="text" value="${escapeHtml(item.key)}" oninput="updateGlobalVar(${item.idx}, 'key', this.value)" placeholder="NOME" class="w-full rounded-xl border border-[#262140] bg-[#0a0912] px-3 py-1.5 font-mono text-xs text-white placeholder-[#5e587a] focus:border-purple-400 focus:outline-none" />
+                  </div>
+                  <div class="col-span-6">
+                    <input type="${state.globalVarsVisible ? 'text' : 'password'}" value="${escapeHtml(item.value)}" oninput="updateGlobalVar(${item.idx}, 'value', this.value)" placeholder="VALOR" class="w-full rounded-xl border border-[#262140] bg-[#0a0912] px-3 py-1.5 font-mono text-xs text-white placeholder-[#5e587a] focus:border-purple-400 focus:outline-none" />
+                  </div>
+                  <div class="col-span-1 text-right">
+                    <button onclick="removeGlobalVarRow(${item.idx})" title="Remover" class="rounded-lg p-1.5 text-[#9b95b8] hover:bg-rose-500/15 hover:text-rose-400">
+                      <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+                    </button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="flex items-center justify-between border-t border-[#262140] bg-[#151226]/70 px-4 py-2.5 text-xs">
+              <button onclick="addGlobalVarRow()" class="font-semibold text-purple-300 hover:text-white">+ Adicionar linha</button>
+              <button onclick="clearAllGlobalVars()" class="text-[#9b95b8] hover:text-rose-400">Remover todos</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // INTERACTIVE ACTIONS
+    // =========================================================================
+    function updateAppSearch(val) {
+      state.filters.search = val;
+      render();
+    }
+
+    function cycleStatusFilter() {
+      const order = ['Todos', 'Offline', 'Online'];
+      state.filters.status = order[(order.indexOf(state.filters.status) + 1) % order.length];
+      render();
+    }
+
+    function cycleLangFilter() {
+      const order = ['Todas', 'Node.js', 'Python'];
+      state.filters.lang = order[(order.indexOf(state.filters.lang) + 1) % order.length];
+      render();
+    }
+
+    function cycleAppView() {
+      showToast('Modo de visualização: Tabela Nocturne.', 'info');
+    }
+
+    function refreshAppsList() {
+      showToast('Status sincronizado com o cluster NEBULA-01.', 'success');
+      render();
+    }
+
+    function toggleSelectAllApps(checked) {
+      state.apps.forEach(a => a.selected = checked);
+      render();
+    }
+
+    function toggleSelectApp(id, checked) {
+      const app = state.apps.find(a => a.id === id);
+      if (app) app.selected = checked;
+    }
+
+    function toggleAppPower(id) {
+      const app = state.apps.find(a => a.id === id);
+      if (!app) return;
+      if (app.status === 'Offline') {
+        app.status = 'Online';
+        app.cpuUsed = '2.4%';
+        app.ramUsed = Math.round(app.ramAllocated * 0.42);
+        app.net = '1.8 KB/s';
+        app.logs.push(`[${new Date().toLocaleTimeString('pt-BR')}] [NOCTURNE] Container iniciado no nó ${app.cluster}.`);
+        state.recentActivity.unshift({ app: app.name, action: 'Iniciado', time: 'agora', type: 'start' });
+        showToast(`${app.name} está Online!`, 'success');
+      } else {
+        app.status = 'Offline';
+        app.cpuUsed = '0.0%';
+        app.ramUsed = 20;
+        app.net = '0 B/s';
+        app.logs.push(`[${new Date().toLocaleTimeString('pt-BR')}] [SYSTEM] Container desligado pelo operador.`);
+        state.recentActivity.unshift({ app: app.name, action: 'Saiu', time: 'agora', type: 'stop' });
+        showToast(`${app.name} foi desligado.`, 'info');
+      }
+      render();
+    }
+
+    function restartApp(id) {
+      const app = state.apps.find(a => a.id === id);
+      if (!app) return;
+      app.status = 'Online';
+      app.cpuUsed = '3.1%';
+      app.ramUsed = Math.round(app.ramAllocated * 0.46);
+      app.net = '2.4 KB/s';
+      app.logs.push(`[${new Date().toLocaleTimeString('pt-BR')}] [NOCTURNE] Aplicação reiniciada com sucesso.`);
+      state.recentActivity.unshift({ app: app.name, action: 'Reiniciado', time: 'agora', type: 'start' });
+      showToast(`Aplicação ${app.name} reiniciada!`, 'success');
+      render();
+    }
+
+    function setDeployMode(mode) {
+      state.deployForm.mode = mode;
+      render();
+    }
+
+    function handleZipFileSelected(input) {
+      if (input.files && input.files[0]) {
+        state.deployForm.fileName = input.files[0].name;
+        render();
+        showToast(`Arquivo "${input.files[0].name}" pronto para deploy.`, 'success');
+      }
+    }
+
+    function executeSimulatedDeploy() {
+      let appName = 'nocturne-app';
+      if (state.deployForm.mode === 'zip' && state.deployForm.fileName) {
+        appName = state.deployForm.fileName.replace(/\.zip$/i, '');
+      } else if (state.deployForm.mode === 'github' && state.deployForm.githubRepo) {
+        const parts = state.deployForm.githubRepo.split('/').filter(Boolean);
+        appName = parts[parts.length - 1] || 'github-app';
+      } else if (state.deployForm.mode === 'templates' && state.deployForm.selectedTemplate) {
+        appName = state.deployForm.selectedTemplate.toLowerCase().replace(/\s+/g, '-');
+      } else {
+        appName = `nocturne-${Math.floor(100 + Math.random() * 900)}`;
+      }
+
+      const newId = String(Math.floor(1795600000000 + Math.random() * 90000000));
+      state.apps.push({
+        id: newId,
+        name: appName,
+        status: 'Online',
+        ramAllocated: state.deployForm.ram,
+        ramUsed: Math.round(state.deployForm.ram * 0.35),
+        cpuLimit: '0.25 vCPU',
+        cpuUsed: '1.8%',
+        net: '1.2 KB/s',
+        cluster: 'NEBULA-01',
+        lang: 'Node.js',
+        type: 'App',
+        avatarType: 'nocturne',
+        selected: false,
+        logs: [
+          `[${new Date().toLocaleTimeString('pt-BR')}] [BUILD] Imagem ${state.deployForm.image} compilada com sucesso.`,
+          `[${new Date().toLocaleTimeString('pt-BR')}] [NOCTURNE] ${appName} online no cluster NEBULA-01.`
+        ]
+      });
+
+      state.recentActivity.unshift({ app: appName, action: 'Commit realizado', time: 'agora', type: 'commit' });
+      state.deployForm.fileName = '';
+      showToast(`Deploy de "${appName}" concluído na rede Nocturne!`, 'success');
+      navigate('aplicacoes');
+    }
+
+    function useTemplate(templateName) {
+      state.deployForm.mode = 'templates';
+      state.deployForm.selectedTemplate = templateName;
+      navigate('criar-aplicacao');
+      showToast(`Template "${templateName}" carregado.`, 'info');
+    }
+
+    function regenerateApiKey() {
+      const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+      let suffix = '';
+      for (let i = 0; i < 36; i++) suffix += chars[Math.floor(Math.random() * chars.length)];
+      state.apiKey = `noc_live_eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.${suffix}`;
+      state.apiKeyVisible = true;
+      render();
+      showToast('Nova Nocturne API Key gerada.', 'success');
+    }
+
+    function addGlobalVarRow() {
+      if (state.globalVars.length >= 50) {
+        showToast('Limite máximo de 50 variáveis globais atingido.', 'error');
+        return;
+      }
+      state.globalVars.push({ key: '', value: '' });
+      render();
+    }
+
+    function updateGlobalVar(index, field, val) {
+      if (state.globalVars[index]) {
+        state.globalVars[index][field] = val;
+      }
+    }
+
+    function removeGlobalVarRow(index) {
+      state.globalVars.splice(index, 1);
+      if (state.globalVars.length === 0) {
+        state.globalVars.push({ key: '', value: '' });
+      }
+      render();
+    }
+
+    function clearAllGlobalVars() {
+      state.globalVars = [{ key: '', value: '' }];
+      render();
+      showToast('Variáveis globais removidas.', 'info');
+    }
+
+    function copyAllGlobalVars() {
+      const lines = state.globalVars
+        .filter(v => v.key.trim() !== '')
+        .map(v => `${v.key.trim()}=${v.value}`);
+      if (!lines.length) {
+        showToast('Nenhuma variável preenchida para copiar.', 'info');
+        return;
+      }
+      copyTextToClipboard(lines.join('\n'), 'Variáveis .env copiadas!');
+    }
+
+    function openEnvPasteModal() {
+      const m = document.getElementById('envPasteModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeEnvPasteModal() {
+      const m = document.getElementById('envPasteModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function importEnvVariables() {
+      const raw = document.getElementById('envRawTextarea').value;
+      const parsed = raw
+        .split('\n')
+        .map(line => line.trim())
+        .filter(line => line && !line.startsWith('#') && line.includes('='))
+        .map(line => {
+          const eqIdx = line.indexOf('=');
+          return {
+            key: line.slice(0, eqIdx).trim(),
+            value: line.slice(eqIdx + 1).trim()
+          };
+        });
+
+      if (!parsed.length) {
+        showToast('Nenhuma linha válida CHAVE=VALOR encontrada.', 'error');
+        return;
+      }
+
+      const existing = state.globalVars.filter(v => v.key.trim() !== '');
+      state.globalVars = [...existing, ...parsed].slice(0, 50);
+      document.getElementById('envRawTextarea').value = '';
+      closeEnvPasteModal();
+      render();
+      showToast(`${parsed.length} variável(is) importada(s)!`, 'success');
+    }
+
+    function openConsoleModal(appId) {
+      const app = state.apps.find(a => a.id === appId);
+      if (!app) return;
+      state.activeConsoleAppId = appId;
+      document.getElementById('consoleAppTitle').textContent = `nocturne-shell — ${app.name} (${app.id})`;
+      const dot = document.getElementById('consoleStatusDot');
+      dot.className = `h-2.5 w-2.5 rounded-full ${app.status === 'Online' ? 'bg-[#a855f7]' : 'bg-rose-500'}`;
+      renderConsoleLogs();
+      const modal = document.getElementById('consoleModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeConsoleModal() {
+      const modal = document.getElementById('consoleModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      state.activeConsoleAppId = null;
+    }
+
+    function renderConsoleLogs() {
+      const app = state.apps.find(a => a.id === state.activeConsoleAppId);
+      if (!app) return;
+      const out = document.getElementById('consoleOutput');
+      out.innerHTML = app.logs.map(line => `<div>${escapeHtml(line)}</div>`).join('');
+      out.scrollTop = out.scrollHeight;
+    }
+
+    function clearConsoleLogs() {
+      const app = state.apps.find(a => a.id === state.activeConsoleAppId);
+      if (!app) return;
+      app.logs = [`[${new Date().toLocaleTimeString('pt-BR')}] [NOCTURNE] Console limpo.`];
+      renderConsoleLogs();
+    }
+
+    function runConsoleCommand() {
+      const input = document.getElementById('consoleCmdInput');
+      const cmd = input.value.trim();
+      if (!cmd) return;
+      const app = state.apps.find(a => a.id === state.activeConsoleAppId);
+      if (!app) return;
+
+      app.logs.push(`✦ ${cmd}`);
+      if (cmd.toLowerCase() === 'restart') {
+        restartApp(app.id);
+      } else if (cmd.toLowerCase() === 'status') {
+        app.logs.push(`[STATUS] ${app.name} | Estado: ${app.status} | RAM: ${app.ramUsed}/${app.ramAllocated} MB | Nó: ${app.cluster}`);
+      } else {
+        app.logs.push(`[EXEC] Comando "${cmd}" executado no container ${app.lang} (${app.cluster}).`);
+      }
+      input.value = '';
+      renderConsoleLogs();
+    }
+
+    function openPlansModal() {
+      const m = document.getElementById('plansModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closePlansModal() {
+      const m = document.getElementById('plansModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function selectPlan(planName, ramLimit) {
+      state.plan = planName;
+      state.ramLimitMB = ramLimit;
+      document.getElementById('sidebarUserPlan').textContent = planName;
+      closePlansModal();
+      render();
+      showToast(`Plano ${planName} (${ramLimit} MB RAM) ativado!`, 'success');
+    }
+
+    function toggleSupportWidget(forceState) {
+      const widget = document.getElementById('supportWidget');
+      if (typeof forceState === 'boolean') {
+        widget.classList.toggle('hidden', !forceState);
+      } else {
+        widget.classList.toggle('hidden');
+      }
+    }
+
+    function sendSupportMsg() {
+      const input = document.getElementById('supportInput');
+      if (!input.value.trim()) return;
+      input.value = '';
+      showToast('Mensagem enviada ao Nocturne Core Assistant!', 'success');
+      toggleSupportWidget(false);
+    }
+
+    // =========================================================================
+    // MAIN ROUTER RENDERER
+    // =========================================================================
+    function render() {
+      const viewport = document.getElementById('mainViewport');
+      switch (state.currentRoute) {
+        case 'visao-geral':
+          viewport.innerHTML = renderVisaoGeral();
+          break;
+        case 'aplicacoes':
+          viewport.innerHTML = renderAplicacoes();
+          break;
+        case 'criar-aplicacao':
+          viewport.innerHTML = renderCriarAplicacao();
+          break;
+        case 'projetos':
+          viewport.innerHTML = renderProjetos();
+          break;
+        case 'banco-de-dados':
+          viewport.innerHTML = renderBancoDeDados();
+          break;
+        case 'dominios':
+          viewport.innerHTML = renderDominios();
+          break;
+        case 'vps':
+          viewport.innerHTML = renderVPS();
+          break;
+        case 'cdn':
+          viewport.innerHTML = renderCDN();
+          break;
+        case 'builds':
+          viewport.innerHTML = renderBuilds();
+          break;
+        case 'snapshots':
+          viewport.innerHTML = renderSnapshots();
+          break;
+        case 'atividade':
+          viewport.innerHTML = renderAtividade();
+          break;
+        case 'templates':
+          viewport.innerHTML = renderTemplates();
+          break;
+        case 'chaves-api':
+          viewport.innerHTML = renderChavesAPI();
+          break;
+        case 'variaveis-globais':
+          viewport.innerHTML = renderVariaveisGlobais();
+          break;
+        default:
+          viewport.innerHTML = renderVisaoGeral();
+      }
+    }
+
+    document.addEventListener('click', (e) => {
+      const dd = document.getElementById('workspaceDropdown');
+      const btn = document.getElementById('workspaceBtn');
+      if (dd && btn && !dd.contains(e.target) && !btn.contains(e.target)) {
+        dd.classList.add('hidden');
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      updateNavHighlight();
+      updateBreadcrumb();
+      render();
+    });
+  </script>
+</body>
+</html>
