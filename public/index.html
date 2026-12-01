@@ -51,34 +51,57 @@
   <div class="top-crumb"><span class="crumb-icon">☾</span><span>NOCTURNE HOST</span><i>/</i><b>Visão geral</b></div>
   <div class="header-right"><span class="status-pill"><i></i> Painel web online</span><div class="avatar">N</div></div>
  </header>
- <div id="overviewView" class="route-view">\n <section class="welcome-card" id="overview">
-  <div class="welcome-copy"><div class="welcome-eyebrow">SEU PAINEL DE CONTROLE</div><h1>Bem-vindo ao <em>NOCTURNE</em> <span class="welcome-moon">☾</span></h1><p>Acompanhe suas aplicações e o estado do seu ambiente em um só lugar.</p>
-   <div class="welcome-actions"><a href="#applications" class="primary">＋ Nova aplicação</a><a href="#applications" class="secondary">▦ Ver aplicações</a></div>
-  </div><div class="welcome-art"><div class="welcome-ring ring-a"></div><div class="welcome-ring ring-b"></div><div class="welcome-core">N</div><span class="spark spark-a">✦</span><span class="spark spark-b">✧</span></div>
+ <div id="overviewView" class="route-view nocturne-dashboard">
+ <section class="dash-welcome" id="overview">
+  <div class="dash-welcome-copy"><div class="dash-kicker"><span class="dash-kicker-dot"></span> NOCTURNE CONTROL CENTER <span class="dash-version">BETA</span></div>
+   <h1>Seu ambiente.<br><em>Seu controle.</em></h1>
+   <p>Gerencie aplicações, acompanhe os serviços e organize seus projetos em um só lugar.</p>
+   <div class="dash-actions"><button id="addBtn" class="dash-primary">＋ Criar aplicação</button><a href="#applications" class="dash-secondary">Ver aplicações <span>↗</span></a></div>
+  </div>
+  <div class="dash-visual" aria-hidden="true"><div class="dash-orbit orbit-one"></div><div class="dash-orbit orbit-two"></div><div class="dash-orbit orbit-three"></div><div class="dash-planet">N<span>☾</span></div><i class="dash-star star-one">✦</i><i class="dash-star star-two">✧</i><i class="dash-star star-three">·</i></div>
+  <div class="dash-welcome-foot"><span><i></i> PAINEL DE CONTROLE</span><span>AMBIENTE DE TESTES</span></div>
  </section>
- <section class="usage-card">
-  <div class="usage-heading"><div class="usage-title"><span class="usage-icon">◈</span><div><h2>Uso do ambiente</h2><p>Limites e consumo do seu plano de testes</p></div></div><span class="plan-chip">PLANO DE TESTES</span></div>
-  <div class="usage-summary"><div><strong>—</strong><span> / limite ainda não definido</span></div><b class="usage-state">Aguardando motor</b></div>
-  <div class="usage-track"><span></span></div>
-  <div class="usage-legend"><span><i class="legend-blue"></i> Memória <b>Sem leitura</b></span><span><i class="legend-purple"></i> CPU <b>Sem leitura</b></span><span><i class="legend-muted"></i> Armazenamento <b>Não conectado</b></span></div>
-  <p class="usage-note">Os dados de consumo aparecerão aqui quando o executor de bots estiver conectado. Nenhum limite ou uso está sendo estimado.</p>
+ <section class="dash-stat-grid">
+  <article class="dash-stat"><div class="dash-stat-top"><span>APLICAÇÕES</span><span class="dash-stat-icon">▦</span></div><div class="dash-stat-value" id="applicationCount">0</div><div class="dash-stat-foot"><span id="applicationSummary">0 bots cadastrados</span><a href="#applications">Abrir <b>↗</b></a></div></article>
+  <article class="dash-stat"><div class="dash-stat-top"><span>INSTÂNCIAS ONLINE</span><span class="dash-stat-icon">⌁</span></div><div class="dash-stat-value" id="onlineCount">0</div><div class="dash-stat-foot"><span id="onlineSummary">Nenhuma instância em execução</span><a href="#applications">Status <b>↗</b></a></div></article>
+  <article class="dash-stat"><div class="dash-stat-top"><span>DEPLOYS</span><span class="dash-stat-icon">⇧</span></div><div class="dash-stat-value">—</div><div class="dash-stat-foot"><span>Motor de publicação pendente</span><a href="#deployments">Detalhes <b>↗</b></a></div></article>
+  <article class="dash-stat"><div class="dash-stat-top"><span>SAÚDE DO SISTEMA</span><span class="dash-stat-icon">◉</span></div><div class="dash-stat-value dash-health-value" id="apiStatus">Verificando</div><div class="dash-stat-foot"><span>API do painel</span><span class="dash-health-indicator"><i></i> Web</span></div></article>
  </section>
- <section class="overview-stats">
-  <article class="stat-card"><div class="stat-head"><span>APLICAÇÕES</span><b class="stat-icon blue">▦</b></div><strong id="applicationCount">0</strong><small id="applicationSummary">0 bots cadastrados</small><a href="#applications">Gerenciar aplicações <span>→</span></a></article>
-  <article class="stat-card"><div class="stat-head"><span>ONLINE AGORA</span><b class="stat-icon green">⌁</b></div><strong id="onlineCount">0</strong><small id="onlineSummary">Nenhuma instância em execução</small><a href="#applications">Ver status <span>→</span></a></article>
-  <article class="stat-card"><div class="stat-head"><span>IMPLANTAÇÕES</span><b class="stat-icon violet">⇧</b></div><strong>0</strong><small>Nenhuma implantação registrada</small><a href="#deployments">Ver implantações <span>→</span></a></article>
- </section>
- <section class="overview-bottom">
-  <article class="panel applications-panel" id="applications"><div class="panel-heading"><div><div class="section-eyebrow">WORKSPACE</div><h2>Suas aplicações</h2><p>Seus bots e serviços aparecerão nesta área.</p></div><button id="addBtn">＋ Nova aplicação</button></div><div id="botList" class="bot-list"></div>
- <div class="empty" id="overviewEmpty"><div class="empty-symbol">☾</div><h3>Seu próximo projeto começa aqui</h3><p>Adicione uma aplicação quando o motor de execução estiver configurado e pronto para receber bots com segurança.</p><span class="tag">EXECUTOR NÃO CONECTADO</span></div></article>
-  <article class="panel platform-panel" id="resources"><div class="panel-heading"><div><div class="section-eyebrow">SISTEMA</div><h2>Status da plataforma</h2><p>Condição dos serviços principais.</p></div><span class="live-dot"></span></div>
-   <div class="service-row"><span><i class="service-ok"></i><span><b>Painel web</b><small>Interface hospedada</small></span></span><strong id="apiStatus">Verificando…</strong></div>
-   <div class="service-row"><span><i class="service-ok"></i><span><b>Banco de dados</b><small>Supabase · contas e aplicações</small></span></span><strong id="databaseStatus">Verificando…</strong></div>\n   <div class="service-row"><span><i class="service-wait"></i><span><b>Motor de bots</b><small>Execução de processos</small></span></span><strong id="engineStatus">Pendente</strong></div>
-   <div class="service-row"><span><i class="service-wait"></i><span><b>Armazenamento</b><small>Arquivos das aplicações</small></span></span><strong>Não conectado</strong></div>
+ <section class="dash-main-grid">
+  <article class="dash-panel dash-applications" id="applications">
+   <div class="dash-panel-heading"><div><div class="dash-section-label">WORKSPACE / 01</div><h2>Suas aplicações</h2><p>Todos os projetos vinculados à sua conta.</p></div><a href="#applications" class="dash-view-all">Ver todas <span>↗</span></a></div>
+   <div class="dash-table-head"><span>PROJETO</span><span>AMBIENTE</span><span>STATUS</span><span></span></div>
+   <div id="botList" class="bot-list dash-bot-list"></div>
+   <div class="empty dash-empty" id="overviewEmpty"><div class="dash-empty-icon">＋</div><h3>Nenhuma aplicação por aqui</h3><p>Crie seu primeiro projeto para começar a organizar sua hospedagem.</p><button id="dashEmptyCreate" class="dash-primary">Criar primeira aplicação</button><span class="tag">EXECUTOR AINDA NÃO CONECTADO</span></div>
+  </article>
+  <article class="dash-panel dash-platform" id="resources">
+   <div class="dash-panel-heading"><div><div class="dash-section-label">INFRAESTRUTURA / 02</div><h2>Serviços da plataforma</h2><p>Estado real dos componentes conectados.</p></div><span class="dash-live-label"><i></i> LIVE</span></div>
+   <div class="dash-service-list">
+    <div class="dash-service"><span class="dash-service-symbol">⌘</span><span class="dash-service-copy"><b>API do painel</b><small>Servidor web e endpoints</small></span><strong id="dashApiStatus">Verificando</strong></div>
+    <div class="dash-service"><span class="dash-service-symbol">▤</span><span class="dash-service-copy"><b>Banco de dados</b><small>Autenticação e aplicações</small></span><strong id="databaseStatus">Verificando</strong></div>
+    <div class="dash-service"><span class="dash-service-symbol">▶</span><span class="dash-service-copy"><b>Motor de execução</b><small>Processos dos bots</small></span><strong id="engineStatus">Pendente</strong></div>
+    <div class="dash-service"><span class="dash-service-symbol">▣</span><span class="dash-service-copy"><b>Armazenamento ZIP</b><small>Pacotes privados</small></span><strong class="dash-service-ready">Configurado</strong></div>
+   </div>
+   <div class="dash-platform-note"><span>i</span><p>CPU, RAM e uptime só serão exibidos quando o executor enviar métricas reais. Nenhum valor fictício é mostrado.</p></div>
   </article>
  </section>
- <section class="panel activity-panel" id="activity"><div class="panel-heading"><div><div class="section-eyebrow">HISTÓRICO</div><h2>Atividade recente</h2><p>Últimos eventos do seu ambiente.</p></div><a href="#logs" class="subtle-link">Ver tudo →</a></div><div class="activity-row"><span class="activity-icon">✦</span><div><b>NOCTURNE HOST foi inicializado</b><small>Seu painel está disponível para configuração.</small></div><time>Ambiente de testes</time></div></section>
- <div class="hidden-anchors"><span id="deployments"></span><span id="databases"></span><span id="domains"></span><span id="builds"></span><span id="snapshots"></span><span id="logs"></span><span id="storage"></span><span id="api"></span><span id="variables"></span><span id="settings"></span><span id="docs"></span></div>
- <footer>NOCTURNE HOST <span>DARK CONTROL CENTER · VERSÃO 0.3.0</span></footer>\n </div>\n <div id="routeView" class="route-view" hidden></div>\n
+ <section class="dash-lower-grid">
+  <article class="dash-panel dash-quick">
+   <div class="dash-panel-heading"><div><div class="dash-section-label">ATALHOS / 03</div><h2>Acesso rápido</h2><p>Vá direto para uma área da plataforma.</p></div></div>
+   <div class="dash-shortcuts">
+    <a href="#applications"><span>▦</span><b>Aplicações</b><small>Projetos e configurações</small><i>↗</i></a>
+    <a href="#storage"><span>▣</span><b>Arquivos</b><small>Enviar pacote ZIP</small><i>↗</i></a>
+    <a href="#databases"><span>▤</span><b>Bancos de dados</b><small>Serviços de dados</small><i>↗</i></a>
+    <a href="#github"><span>⑂</span><b>Integração Git</b><small>Repositórios e deploy</small><i>↗</i></a>
+   </div>
+  </article>
+  <article class="dash-panel dash-activity" id="activity">
+   <div class="dash-panel-heading"><div><div class="dash-section-label">REGISTROS / 04</div><h2>Atividade recente</h2><p>Eventos desta área de trabalho.</p></div><a href="#activity" class="dash-view-all">Histórico ↗</a></div>
+   <div class="dash-activity-empty"><span>◷</span><div><b>Seu histórico começa aqui</b><small>As atividades serão registradas conforme as funções forem conectadas.</small></div></div>
+  </article>
+ </section>
+ <footer class="dash-footer">NOCTURNE HOST <span>CONTROL CENTER · AMBIENTE DE TESTES</span></footer>
+</div>
+<div id="routeView" class="route-view" hidden></div>\n
 </main><script type="module" src="/app.js"></script>
-</body></html>
+<script>document.addEventListener("click",e=>{if(e.target.closest("#dashEmptyCreate"))document.querySelector("#addBtn")?.click()})</script></body></html>
