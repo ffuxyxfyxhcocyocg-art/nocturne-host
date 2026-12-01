@@ -38,6 +38,11 @@ test("allows only the supported runtimes", () => {
   assert.throws(() => validateBotRuntime("bash"), /unsupported/i);
 });
 
+test("refuses adapters without a provider identity", () => {
+  const adapter = Object.assign(completeAdapter(), { isolationVerified: true, networkPolicyVerified: true });
+  assert.throws(() => validateSandboxAdapter(adapter), /providerName/i);
+});
+
 test("redacts credentials from logs", () => {
   const output = redactSecrets("token=abc authorization: BearerXYZ nct_live_ABC123");
   assert.doesNotMatch(output, /abc|BearerXYZ|nct_live_ABC123/);
