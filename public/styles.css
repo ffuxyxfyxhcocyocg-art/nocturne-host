@@ -139,3 +139,15 @@ footer{font-size:8px;color:#8095ac}
 .nocturne-tabs{display:flex;gap:5px;overflow:auto;margin:16px 0 0;border-bottom:1px solid #302d43}.nocturne-tab{flex:none;border:0;border-bottom:2px solid transparent;background:transparent;color:#9993aa;padding:12px 13px;font-size:11px;cursor:pointer}.nocturne-tab.active{color:#d4c9ff;border-bottom-color:#a18cff}.nocturne-tab-content{padding-top:4px}
 @media(max-width:850px){.nocturne-route-layout{grid-template-columns:1fr}.nocturne-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.route-heading{align-items:flex-start;margin:17px 0 15px}.route-heading h1{font-size:24px}.route-account{display:none}.nocturne-feature-grid{grid-template-columns:1fr}.nocturne-app-toolbar{align-items:flex-start;flex-direction:column}.nocturne-app-controls{width:100%;flex-wrap:wrap}.nocturne-app-controls button{flex:1}.nocturne-tab{padding:11px 10px;font-size:10px}}
+
+/* Application settings and safe management actions */
+.app-settings-form{display:grid;grid-template-columns:minmax(0,1fr) 180px auto;gap:12px;align-items:end;margin-top:18px}
+.app-settings-form label{display:grid;gap:7px;color:#b8b2ca;font-size:11px}
+.app-settings-form input,.app-settings-form select{height:42px;padding:0 12px;border:1px solid #403a56;border-radius:9px;background:#0e0d16;color:#f4f0ff;font-size:12px}
+.nocturne-save{height:42px;padding:0 16px;border:1px solid #6654a4;border-radius:9px;background:#44366f;color:#fff;font-size:11px;font-weight:750;cursor:pointer}
+.nocturne-save:disabled{opacity:.55;cursor:wait}
+.app-danger-zone{margin-top:15px;border-color:#59313d;background:linear-gradient(145deg,#21151d,#171219)}
+.app-danger-zone h2{color:#ffd9df}
+.app-danger-zone .danger-action{margin-top:12px;cursor:pointer}
+.app-danger-zone .danger-action:disabled{opacity:.6}
+@media(max-width:650px){.app-settings-form{grid-template-columns:1fr}.app-settings-form button{width:100%}}
