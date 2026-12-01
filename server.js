@@ -226,6 +226,21 @@ app.delete("/api/bots/:id/env/:name", async (req, res) => {
 });
 
 
+app.get("/api/bots/:id/runtime/state", async (req, res) => {
+  if (!configured(res)) return;
+  try {
+    const session = await currentUser(req, res); if (!session) return;
+    const id = await ownedBot(req, res, session); if (!id) return;
+    const result = await supabase("/rest/v1/bot_runtime_instances?select=provider,status,desired_state,gateway_ready_at,last_heartbeat_at,started_at,stopped_at,cpu_percent,memory_bytes,error_message&bot_id=eq." + encodeURIComponent(id) + "&owner_id=eq." + encodeURIComponent(session.user.id) + "&limit=1", { token: session.token });
+    if (!result.ok) return res.status(result.status).json({ error: "Não foi possível consultar o estado do executor." });
+    const instance = result.data?.[0] || null;
+    const heartbeatAge = instance?.last_heartbeat_at ? Date.now() - Date.parse(instance.last_heartbeat_at) : Infinity;
+    const verifiedOnline = Boolean(instance && instance.status === "online" && instance.gateway_ready_at && heartbeatAge >= 0 && heartbeatAge <= 90000);
+    const effectiveStatus = !instance ? "pending" : verifiedOnline ? "online" : instance.status === "online" ? "stale" : instance.status;
+    return res.json({ instance, effectiveStatus, verifiedOnline });
+  } catch { return res.status(502).json({ error: "Falha ao consultar o estado do executor." }); }
+});
+
 app.get("/api/bots/:id/runtime/jobs", async (req, res) => {
   if (!configured(res)) return;
   try {
