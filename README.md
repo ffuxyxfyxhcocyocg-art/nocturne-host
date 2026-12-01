@@ -7,7 +7,7 @@ Painel de controle web para uma plataforma de hospedagem de bots Discord em dese
 - Autenticação e cadastro/gerenciamento de aplicações: implementados.
 - Upload de ZIP: armazenado em bucket privado; o conteúdo **ainda não é executado**.
 - Variáveis de ambiente: criptografadas no banco; ainda não são injetadas em processos.
-- Fila start/stop/restart e consulta de histórico de comandos/logs: implementadas.
+- Fila start/stop/restart com trava única no banco para impedir comandos pendentes duplicados por bot, e consulta de histórico: implementadas.
 - Bootstrap do worker: criado em `worker/`; envia heartbeat e fica em `degraded` sem provedor.
 - Executor isolado: **não implementado/conectado**.
 - Logs de processos reais, status online confirmado e métricas reais de CPU/RAM: pendentes.
