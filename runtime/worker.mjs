@@ -113,11 +113,14 @@ class SupabaseRepository {
       worker_id: `eq.${workerId}`,
       lease_expires_at: `gt.${new Date().toISOString()}`,
     });
-    await this.request(`bot_runtime_jobs?${q}`, {
+    const rows = await this.request(`bot_runtime_jobs?${q}`, {
       method: "PATCH",
-      headers: { Prefer: "return=minimal" },
+      headers: { Prefer: "return=representation" },
       body: JSON.stringify({ status: "succeeded", finished_at: new Date().toISOString(), error_message: null }),
     });
+    if (!Array.isArray(rows) || rows.length !== 1) {
+      throw new Error("Job lease expired or ownership changed before completion.");
+    }
   }
 
   async failJob(job, workerId, error) {
@@ -127,9 +130,9 @@ class SupabaseRepository {
       status: "eq.claimed",
       worker_id: `eq.${workerId}`,
     });
-    await this.request(`bot_runtime_jobs?${q}`, {
+    const rows = await this.request(`bot_runtime_jobs?${q}`, {
       method: "PATCH",
-      headers: { Prefer: "return=minimal" },
+      headers: { Prefer: "return=representation" },
       body: JSON.stringify({
         status: retry ? "queued" : "failed",
         finished_at: retry ? null : new Date().toISOString(),
@@ -139,6 +142,9 @@ class SupabaseRepository {
         lease_expires_at: null,
       }),
     });
+    if (!Array.isArray(rows) || rows.length !== 1) {
+      throw new Error("Could not safely update failed job; worker no longer owns it.");
+    }
   }
 }
 
@@ -147,12 +153,20 @@ export async function processOneJob({ repository, adapter, workerId }) {
   if (!job) return false;
 
   let leaseLost = false;
+  let renewalInFlight = false;
   const renewTimer = setInterval(async () => {
+    if (renewalInFlight) return;
+    renewalInFlight = true;
     try {
-      const renewed = await repository.renewLease(job.id, workerId);
+      const [renewed] = await Promise.all([
+        repository.renewLease(job.id, workerId),
+        repository.heartbeat ? repository.heartbeat(workerId) : Promise.resolve(),
+      ]);
       if (renewed !== true) leaseLost = true;
     } catch {
       leaseLost = true;
+    } finally {
+      renewalInFlight = false;
     }
   }, 20_000);
 
