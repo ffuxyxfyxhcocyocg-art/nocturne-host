@@ -2,31 +2,143 @@ import express from "express";
 import helmet from "helmet";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import crypto from "node:crypto";
 
 const app = express();
 const root = path.dirname(fileURLToPath(import.meta.url));
-const PORT = Number(process.env.PORT || 3000);
-const API_KEY = process.env.ADMIN_API_KEY;
+const PORT = Number(process.env.PORT || 8080);
+const SUPABASE_URL = (process.env.SUPABASE_URL || "").replace(/\/$/, "");
+const SUPABASE_KEY = process.env.SUPABASE_PUBLISHABLE_KEY || "";
 
 app.use(helmet({ contentSecurityPolicy: false }));
 app.use(express.json({ limit: "1mb" }));
 app.use(express.static(path.join(root, "public")));
 
-function auth(req, res, next) {
-  const token = req.get("authorization")?.replace(/^Bearer\s+/i, "") || "";
-  if (!API_KEY || !token) return res.status(401).json({ error: "API key ausente ou não configurada." });
-  const a = Buffer.from(token), b = Buffer.from(API_KEY);
-  if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return res.status(403).json({ error: "Acesso negado." });
-  next();
+function configured(res) {
+  if (!SUPABASE_URL || !SUPABASE_KEY) {
+    res.status(503).json({ error: "Supabase ainda não foi configurado no servidor." });
+    return false;
+  }
+  return true;
 }
 
-app.get("/api/health", (_req, res) => res.json({ ok: true, app: "NOCTURNE HOST", service: "dashboard-api", executor: "not-configured" }));
-app.get("/api/bots", auth, (_req, res) => res.json({ bots: [], notice: "Executor isolado ainda não conectado." }));
-app.post("/api/bots/:id/:action", auth, (req, res) => {
-  if (!["start", "stop", "restart"].includes(req.params.action)) return res.status(400).json({ error: "Ação inválida." });
-  return res.status(503).json({ error: "Executor não conectado. Nenhum processo foi iniciado." });
+async function supabase(pathname, { method = "GET", token, body, prefer } = {}) {
+  const headers = {
+    apikey: SUPABASE_KEY,
+    "Content-Type": "application/json"
+  };
+  if (token) headers.Authorization = `Bearer ${token}`;
+  else headers.Authorization = `Bearer ${SUPABASE_KEY}`;
+  if (prefer) headers.Prefer = prefer;
+  const response = await fetch(`${SUPABASE_URL}${pathname}`, {
+    method, headers, body: body === undefined ? undefined : JSON.stringify(body)
+  });
+  const text = await response.text();
+  let data = null;
+  try { data = text ? JSON.parse(text) : null; } catch { data = { message: "Resposta inválida do Supabase." }; }
+  return { ok: response.ok, status: response.status, data };
+}
+
+function bearer(req) {
+  const value = req.get("authorization") || "";
+  return value.match(/^Bearer\s+(.+)$/i)?.[1] || "";
+}
+
+async function currentUser(req, res) {
+  const token = bearer(req);
+  if (!token) {
+    res.status(401).json({ error: "Entre na sua conta para continuar." });
+    return null;
+  }
+  const result = await supabase("/auth/v1/user", { token });
+  if (!result.ok || !result.data?.id) {
+    res.status(401).json({ error: "Sessão inválida ou expirada. Entre novamente." });
+    return null;
+  }
+  return { user: result.data, token };
+}
+
+app.get("/api/health", (_req, res) => res.json({
+  ok: true,
+  app: "NOCTURNE HOST",
+  service: "dashboard-api",
+  database: SUPABASE_URL && SUPABASE_KEY ? "configured" : "not-configured",
+  executor: "not-configured"
+}));
+
+app.post("/api/auth/signup", async (req, res) => {
+  if (!configured(res)) return;
+  const { email, password } = req.body || {};
+  if (typeof email !== "string" || typeof password !== "string" || password.length < 8) {
+    return res.status(400).json({ error: "Informe um e-mail válido e uma senha com pelo menos 8 caracteres." });
+  }
+  try {
+    const result = await supabase("/auth/v1/signup", { method: "POST", body: { email: email.trim(), password } });
+    return res.status(result.status).json(result.data || {});
+  } catch {
+    return res.status(502).json({ error: "Não foi possível conectar ao serviço de autenticação." });
+  }
 });
+
+app.post("/api/auth/login", async (req, res) => {
+  if (!configured(res)) return;
+  const { email, password } = req.body || {};
+  if (typeof email !== "string" || typeof password !== "string") {
+    return res.status(400).json({ error: "Informe e-mail e senha." });
+  }
+  try {
+    const result = await supabase("/auth/v1/token?grant_type=password", {
+      method: "POST", body: { email: email.trim(), password }
+    });
+    return res.status(result.status).json(result.data || {});
+  } catch {
+    return res.status(502).json({ error: "Não foi possível conectar ao serviço de autenticação." });
+  }
+});
+
+app.get("/api/me", async (req, res) => {
+  if (!configured(res)) return;
+  try {
+    const session = await currentUser(req, res);
+    if (session) res.json({ user: { id: session.user.id, email: session.user.email } });
+  } catch {
+    res.status(502).json({ error: "Falha ao verificar a sessão." });
+  }
+});
+
+app.get("/api/bots", async (req, res) => {
+  if (!configured(res)) return;
+  try {
+    const session = await currentUser(req, res);
+    if (!session) return;
+    const result = await supabase("/rest/v1/bot_apps?select=id,name,runtime,status,created_at&order=created_at.desc", { token: session.token });
+    return res.status(result.status).json(result.ok ? { bots: result.data || [] } : { error: "Não foi possível carregar suas aplicações." });
+  } catch {
+    return res.status(502).json({ error: "Falha ao consultar suas aplicações." });
+  }
+});
+
+app.post("/api/bots", async (req, res) => {
+  if (!configured(res)) return;
+  try {
+    const session = await currentUser(req, res);
+    if (!session) return;
+    const name = typeof req.body?.name === "string" ? req.body.name.trim().slice(0, 80) : "";
+    const runtime = ["node", "python"].includes(req.body?.runtime) ? req.body.runtime : "node";
+    if (!name) return res.status(400).json({ error: "Dê um nome para a aplicação." });
+    const result = await supabase("/rest/v1/bot_apps", {
+      method: "POST", token: session.token,
+      body: { owner_id: session.user.id, name, runtime, status: "stopped" },
+      prefer: "return=representation"
+    });
+    return res.status(result.status).json(result.ok ? { bot: result.data?.[0] } : { error: "Não foi possível salvar a aplicação." });
+  } catch {
+    return res.status(502).json({ error: "Falha ao salvar a aplicação." });
+  }
+});
+
 app.get("*", (_req, res) => res.sendFile(path.join(root, "public", "index.html")));
-app.use((err, _req, res, _next) => { console.error(err); res.status(500).json({ error: "Erro interno." }); });
+app.use((err, _req, res, _next) => {
+  console.error("NOCTURNE API error:", err?.message || "unknown");
+  res.status(500).json({ error: "Erro interno." });
+});
 app.listen(PORT, "0.0.0.0", () => console.log("NOCTURNE HOST listening on " + PORT));
