@@ -43,8 +43,8 @@ export function validateBotRuntime(runtime) {
 
 export function redactSecrets(value) {
   return String(value ?? "")
-    .replace(/(authorization\\s*[:=]\\s*)(?:bearer\\s+)?[^\\s,;]+/gi, "$1[REDACTED]")
-    .replace(/(token|password|secret|api[_-]?key)\\s*[:=]\\s*[^\\s,;]+/gi, "$1=[REDACTED]")
+    .replace(/(authorization\s*[:=]\s*)(?:bearer\s+)?[^\s,;]+/gi, "$1[REDACTED]")
+    .replace(/(token|password|secret|api[_-]?key)\s*[:=]\s*[^\s,;]+/gi, "$1=[REDACTED]")
     .replace(/nct_live_[A-Za-z0-9_-]+/g, "[NOCTURNE_KEY_REDACTED]")
     .slice(0, 16_000);
 }
