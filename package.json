@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
-    "worker": "node worker/index.js"
+    "worker": "node worker/index.js",
+    "test:worker": "node --test worker/*.test.js"
   },
   "engines": {
     "node": ">=20"
