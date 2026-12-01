@@ -247,7 +247,7 @@ app.delete("/api/bots/:id", async (req, res) => {
 function hashApiKey(value) {
   return createHash("sha256").update(value, "utf8").digest("hex");
 }
-const API_KEY_SCOPES = ["bots:read", "bots:write", "runtime:control"];
+const API_KEY_SCOPES = ["bots:read", "bots:write", "runtime:control", "files:read", "files:write"];
 app.get("/api/keys", async (req, res) => {
   if (!configured(res)) return;
   try {
