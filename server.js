@@ -27,7 +27,6 @@ async function supabase(pathname, { method = "GET", token, body, prefer } = {}) 
     "Content-Type": "application/json"
   };
   if (token) headers.Authorization = `Bearer ${token}`;
-  else headers.Authorization = `Bearer ${SUPABASE_KEY}`;
   if (prefer) headers.Prefer = prefer;
   const response = await fetch(`${SUPABASE_URL}${pathname}`, {
     method, headers, body: body === undefined ? undefined : JSON.stringify(body)
