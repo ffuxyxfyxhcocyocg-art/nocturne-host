@@ -80,6 +80,17 @@ async function createBot(event) {
 async function loadBots() {
   try {
     const { bots = [] } = await api("/api/bots");
+    const total = document.querySelector("#applicationCount");
+    const totalLabel = document.querySelector("#applicationSummary");
+    const online = document.querySelector("#onlineCount");
+    const onlineLabel = document.querySelector("#onlineSummary");
+    const emptyState = document.querySelector("#overviewEmpty");
+    const runningCount = bots.filter(bot => bot.status === "running").length;
+    if (total) total.textContent = String(bots.length);
+    if (totalLabel) totalLabel.textContent = bots.length === 1 ? "1 aplicação cadastrada" : bots.length + " aplicações cadastradas";
+    if (online) online.textContent = String(runningCount);
+    if (onlineLabel) onlineLabel.textContent = runningCount === 1 ? "1 instância em execução" : runningCount + " instâncias em execução";
+    if (emptyState) emptyState.hidden = bots.length > 0;
     for (const target of [document.querySelector("#botList"), document.querySelector("#routeBotList")].filter(Boolean)) {
       target.innerHTML = "";
       if (!bots.length) { const p = document.createElement("p"); p.className = "muted-empty"; p.textContent = "Nenhuma aplicação cadastrada ainda."; target.append(p); }
@@ -108,7 +119,7 @@ function showApp(user) {
   if (headerAvatar) headerAvatar.textContent = display.slice(0, 1).toUpperCase();
   const bold = sidebarBottom?.querySelector("b"), small = sidebarBottom?.querySelector("small");
   if (bold) bold.textContent = display; if (small) small.textContent = "Conta Discord conectada";
-  refreshHealth(); render(location.hash.slice(1) || "overview");
+  refreshHealth(); loadBots(); render(location.hash.slice(1) || "overview");
 }
 async function signOut() {
   await supabase.auth.signOut(); session = null;
