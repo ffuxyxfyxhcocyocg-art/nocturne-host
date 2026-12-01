@@ -20,6 +20,10 @@ create table if not exists public.bot_runtime_jobs (
 
 create index if not exists bot_runtime_jobs_queue_idx
   on public.bot_runtime_jobs (status, requested_at);
+create unique index if not exists bot_runtime_jobs_one_pending_per_bot_idx
+  on public.bot_runtime_jobs (bot_id)
+  where status in ('queued', 'claimed');
+
 create index if not exists bot_runtime_jobs_owner_idx
   on public.bot_runtime_jobs (owner_id, bot_id, requested_at desc);
 
