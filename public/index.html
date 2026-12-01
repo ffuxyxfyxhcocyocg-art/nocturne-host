@@ -618,7 +618,7 @@
       templatesCategory: 'Todas as categorias',
       apiKey: '',
       apiKeyVisible: false,
-      apiAccessToken: sessionStorage.getItem('nocturne_access_token') || '',
+      apiAccessToken: localStorage.getItem('nocturne_access_token') || '',
       apiKeys: [],
       apiKeysLoaded: false,
       apiPublishableKey: '',
@@ -1692,30 +1692,53 @@
     async function completeDiscordLogin() {
       const hash = new URLSearchParams(window.location.hash.replace(/^#/, ''));
       const accessToken = hash.get('access_token');
+      const refreshToken = hash.get('refresh_token');
       const oauthError = hash.get('error_description') || hash.get('error');
       if (oauthError) {
         history.replaceState(null, '', window.location.pathname + window.location.search);
-        sessionStorage.removeItem('nocturne_access_token');
+        localStorage.removeItem('nocturne_access_token');
+        localStorage.removeItem('nocturne_refresh_token');
         state.apiAccessToken = '';
         showDiscordLogin('O Discord não concluiu o acesso. Verifique se o provedor Discord está ativado no Supabase e tente novamente.');
         return;
       }
       if (accessToken) {
         state.apiAccessToken = accessToken;
-        sessionStorage.setItem('nocturne_access_token', accessToken);
+        localStorage.setItem('nocturne_access_token', accessToken);
+        if (refreshToken) localStorage.setItem('nocturne_refresh_token', refreshToken);
         history.replaceState(null, '', window.location.pathname + window.location.search);
       }
       if (!state.apiAccessToken) return showDiscordLogin();
       try {
-        const response = await fetch('/api/me', { headers: { Authorization: 'Bearer ' + state.apiAccessToken } });
-        const data = await response.json().catch(() => ({}));
-        if (!response.ok || !data.user) throw new Error('Sessão inválida ou expirada.');
+        let response = await fetch('/api/me', { headers: { Authorization: 'Bearer ' + state.apiAccessToken } });
+        let data = await response.json().catch(() => ({}));
+        if (!response.ok || !data.user) {
+          const savedRefreshToken = localStorage.getItem('nocturne_refresh_token');
+          if (!savedRefreshToken) throw new Error('Sessão expirada. Entre novamente com Discord.');
+          const configResponse = await fetch('/api/config');
+          const config = await configResponse.json().catch(() => ({}));
+          if (!config.url || !config.publishableKey) throw new Error('Não foi possível renovar a sessão.');
+          const refreshResponse = await fetch(config.url.replace(/\/$/, '') + '/auth/v1/token?grant_type=refresh_token', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', apikey: config.publishableKey },
+            body: JSON.stringify({ refresh_token: savedRefreshToken })
+          });
+          const refreshed = await refreshResponse.json().catch(() => ({}));
+          if (!refreshResponse.ok || !refreshed.access_token) throw new Error('Sessão expirada. Entre novamente com Discord.');
+          state.apiAccessToken = refreshed.access_token;
+          localStorage.setItem('nocturne_access_token', refreshed.access_token);
+          if (refreshed.refresh_token) localStorage.setItem('nocturne_refresh_token', refreshed.refresh_token);
+          response = await fetch('/api/me', { headers: { Authorization: 'Bearer ' + state.apiAccessToken } });
+          data = await response.json().catch(() => ({}));
+          if (!response.ok || !data.user) throw new Error('Não foi possível validar a sessão renovada.');
+        }
         state.apiKeysLoaded = false;
         showAuthenticatedApp();
-      } catch {
+      } catch (error) {
         state.apiAccessToken = '';
-        sessionStorage.removeItem('nocturne_access_token');
-        showDiscordLogin('Sua sessão expirou. Entre novamente com Discord.');
+        localStorage.removeItem('nocturne_access_token');
+        localStorage.removeItem('nocturne_refresh_token');
+        showDiscordLogin(error.message || 'Sua sessão expirou. Entre novamente com Discord.');
       }
     }
     function signOutNocturne() {
@@ -1723,7 +1746,8 @@
       state.apiKeys = [];
       state.apiKeysLoaded = false;
       state.apiKey = '';
-      sessionStorage.removeItem('nocturne_access_token');
+      localStorage.removeItem('nocturne_access_token');
+      localStorage.removeItem('nocturne_refresh_token');
       showDiscordLogin('Você saiu da sua conta.');
     }
     function logoutApiKeyPanel(show = true) {
