@@ -415,7 +415,7 @@ async function nocturneSendRuntimeAction(id,action) {
  routeView.querySelectorAll("[data-app-tab]").forEach(btn=>btn.addEventListener("click",()=>render("app:"+id+":"+btn.dataset.appTab)));
  routeView.querySelectorAll("[data-runtime-action]").forEach(btn=>btn.addEventListener("click",()=>nocturneSendRuntimeAction(id,btn.dataset.runtimeAction)));
  if(tab==="logs")nocturneLoadRuntimeLogs(id);
- if(tab==="overview")nocturneLoadRuntimeState(id);
+ nocturneLoadRuntimeState(id);
 
  routeView.querySelector("#goStorage")?.addEventListener("click",()=>render("storage"));
  if(tab==="variables"){routeView.querySelector("#botEnvForm")?.addEventListener("submit",event=>nocturneSaveEnv(event,id));nocturneLoadEnv(id);}
