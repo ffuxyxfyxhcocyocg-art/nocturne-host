@@ -56,6 +56,8 @@ async function currentUser(req, res) {
   return { user: result.data, token };
 }
 
+app.get("/api/config", (_req, res) => res.json({ url: SUPABASE_URL, publishableKey: SUPABASE_KEY }));
+
 app.get("/api/health", (_req, res) => res.json({
   ok: true,
   app: "NOCTURNE HOST",
