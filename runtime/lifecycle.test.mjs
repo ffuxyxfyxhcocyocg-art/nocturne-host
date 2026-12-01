@@ -5,6 +5,7 @@ import { executeBotAction, readBotLogs } from "./lifecycle.mjs";
 function fixture() {
   const calls = [];
   const adapter = {
+    providerName: "fake-test",
     isolationVerified: true,
     networkPolicyVerified: true,
     async create(input) { calls.push(["create", input]); return { sandboxId: "sandbox-demo-1" }; },
@@ -44,7 +45,7 @@ test("starts an existing stopped sandbox", async () => {
     ...f,
     job: { ...f.job, action: "start" },
     files: {},
-    instance: { bot_id: f.bot.id, owner_id: f.bot.owner_id, provider_sandbox_id: "existing-1", state: "stopped" },
+    instance: { bot_id: f.bot.id, owner_id: f.bot.owner_id, provider_instance_id: "existing-1", state: "stopped" },
   });
   assert.ok(f.calls.some(([name, id]) => name === "start" && id === "existing-1"));
   assert.equal(f.calls.some(([name]) => name === "create"), false);
