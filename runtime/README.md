@@ -15,7 +15,7 @@ The Supabase API can register bot metadata, store text files, and enqueue start/
 - `lifecycle.test.mjs` and `worker.test.mjs`: fake-provider tests for upload handoff, start, logs, stop, restart, ownership checks, and queue completion.
 - `Dockerfile`: non-root worker image.
 - `migrations/001_job_leases.review.sql`: queue lease/retry migration draft.
-- `migrations/002_runtime_instances.review.sql`: per-bot provider sandbox registry draft.
+- The existing `bot_runtime_instances` table is reused; its live schema was inspected and the worker maps to `provider_instance_id`, `provider`, `desired_state`, and `status`.
 
 The latest GitHub Actions run on this branch passed all 14 runtime tests. These are unit tests with a fake adapter, not end-to-end infrastructure tests.
 
@@ -48,7 +48,7 @@ The adapter must implement `create`, `start`, `stop`, `restart`, `getLogs`, and 
 
 ## Database changes still required
 
-The worker depends on both SQL drafts in `runtime/migrations`. They have NOT been applied to Supabase. Review and test them against the current database before applying. In particular, verify the allowed job status values, RPC ACLs, lease recovery, and service-role access. Do not connect a production worker before this review is complete.
+The worker depends on the lease/retry SQL draft in `runtime/migrations/001_job_leases.review.sql`, which has NOT been applied. The existing `bot_runtime_instances` table was inspected and already contains the provider instance/status fields; the worker now maps to that schema. Review the lease migration against the current database before applying, including RPC ACLs, lease recovery, allowed job status values, and service-role access. Do not connect a production worker before this review is complete.
 
 ## Infrastructure research
 
