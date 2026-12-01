@@ -80,7 +80,7 @@ class SupabaseRepository {
 
   async getInstance(bot) {
     const q = new URLSearchParams({
-      select: "bot_id,owner_id,provider_sandbox_id,runtime,state",
+      select: "bot_id,owner_id,provider,provider_instance_id,provider_process_id,desired_state,status",
       bot_id: `eq.${bot.id}`,
       owner_id: `eq.${bot.owner_id}`,
       limit: "1",
