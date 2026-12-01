@@ -55,9 +55,11 @@ async function provision({ bot, files, adapter, repository }) {
   await repository.saveInstance({
     bot_id: bot.id,
     owner_id: bot.owner_id,
-    provider_sandbox_id: created.sandboxId,
-    runtime,
-    state: "created",
+    provider: adapter.providerName,
+    provider_instance_id: created.sandboxId,
+    provider_process_id: created.processId || null,
+    desired_state: "running",
+    status: "provisioning",
   });
   return created.sandboxId;
 }
@@ -71,12 +73,12 @@ export async function executeBotAction({ job, bot, files, instance, adapter, rep
     throw new Error("Unsupported runtime action.");
   }
 
-  let sandboxId = instance?.provider_sandbox_id || null;
+  let sandboxId = instance?.provider_instance_id || instance?.provider_sandbox_id || null;
 
   if (job.action === "stop") {
     if (sandboxId) {
       await adapter.stop(sandboxId);
-      await repository.saveInstance({ ...instance, state: "stopped" });
+      await repository.saveInstance({ ...instance, desired_state: "stopped", status: "stopped", stopped_at: new Date().toISOString() });
     }
     await repository.setBotStatus(bot.id, bot.owner_id, "stopped");
     return { status: "stopped" };
@@ -94,9 +96,12 @@ export async function executeBotAction({ job, bot, files, instance, adapter, rep
   await repository.saveInstance({
     bot_id: bot.id,
     owner_id: bot.owner_id,
-    provider_sandbox_id: sandboxId,
-    runtime: validateBotRuntime(bot.runtime),
-    state: "running",
+    provider: adapter.providerName,
+    provider_instance_id: sandboxId,
+    provider_process_id: instance?.provider_process_id || null,
+    desired_state: "running",
+    status: "online",
+    started_at: new Date().toISOString(),
   });
   await repository.setBotStatus(bot.id, bot.owner_id, "running");
   return { status: "running", sandboxId };
@@ -104,8 +109,9 @@ export async function executeBotAction({ job, bot, files, instance, adapter, rep
 
 export async function readBotLogs({ bot, instance, adapter, tail = 200 }) {
   validateSandboxAdapter(adapter);
-  if (!bot || !instance?.provider_sandbox_id) return "";
+  const sandboxId = instance?.provider_instance_id || instance?.provider_sandbox_id;
+  if (!bot || !sandboxId) return "";
   const boundedTail = Math.max(1, Math.min(Number.isInteger(tail) ? tail : 200, 500));
-  const output = await adapter.getLogs(instance.provider_sandbox_id, { tail: boundedTail });
+  const output = await adapter.getLogs(sandboxId, { tail: boundedTail });
   return redactSecrets(output);
 }
