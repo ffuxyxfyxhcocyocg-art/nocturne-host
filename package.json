@@ -1,1 +1,22 @@
-{"name":"nocturne-host","version":"0.1.0","private":true,"type":"module","scripts":{"start":"node server.js","dev":"node --watch server.js"},"engines":{"node":">=20"},"dependencies":{"express":"^4.21.2","helmet":"^8.0.0"}}
+{
+  "name": "nocturne-host",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "worker": "node worker/index.js",
+    "mcp": "node mcp/server.js",
+    "test:worker": "node --test worker/*.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "express": "^4.21.2",
+    "helmet": "^8.0.0",
+    "zod": "^3.25.0"
+  }
+}

@@ -361,8 +361,8 @@ async function nocturneAppDetail(id,tab="overview"){
  const tabs=[["overview","Visão geral"],["logs","Logs"],["commit","Commit"],["metrics","Métricas"],["backups","Backups"],["activity","Atividade"],["variables","Variáveis"],["files","Arquivos"],["settings","Configurações"]];
  const tabLinks=tabs.map(([key,label])=>'<button class="nocturne-tab '+(tab===key?"active":"")+'" data-app-tab="'+key+'">'+label+'</button>').join("");
  let content="";
- if(tab==="overview") content='<div class="nocturne-feature-grid">'+nocturneInfoCard("Status da aplicação","Estado atual: "+(bot.status||"stopped").toUpperCase(),bot.status==="running"?"ONLINE":"OFFLINE")+nocturneInfoCard("Runtime",(bot.runtime||"node").toUpperCase(),"CONFIGURADO")+nocturneInfoCard("Controles","Iniciar, parar e reiniciar ficarão disponíveis após a conexão do worker.","MOTOR PENDENTE")+'</div><div class="nocturne-inline-note">O cadastro do bot está salvo. A execução de código ainda não foi ativada.</div>';
- else if(tab==="logs") content='<div class="nocturne-console"><div class="console-head"><span>LOGS · '+nocturneEsc(bot.name)+'</span><span>AGUARDANDO WORKER</span></div><pre>Não há processo em execução para gerar logs.</pre></div>';
+ if(tab==="overview") content='<div class="nocturne-feature-grid">'+nocturneInfoCard("Status do executor","Aguardando confirmação do worker.","NÃO CONFIRMADO")+nocturneInfoCard("Runtime",(bot.runtime||"node").toUpperCase(),"CONFIGURADO")+nocturneInfoCard("Gateway Discord","O status online só será confirmado após o evento READY e heartbeat recente.","VERIFICAÇÃO")+'</div><div id="runtimeStateNotice" class="nocturne-inline-note">Consultando estado real do executor…</div>';
+ else if(tab==="logs") content='<div class="nocturne-console"><div class="console-head"><span>LOGS · '+nocturneEsc(bot.name)+'</span><span>LOGS DO WORKER</span></div><pre id="runtimeLogOutput">Carregando logs…</pre></div>';
  else if(tab==="metrics") content='<div class="nocturne-feature-grid">'+nocturneInfoCard("CPU","Sem leitura de uso real.","SEM DADOS")+nocturneInfoCard("Memória RAM","Sem leitura de memória do processo.","SEM DADOS")+nocturneInfoCard("Rede e uptime","Métricas disponíveis após inicialização do worker.","SEM DADOS")+'</div>';
  else if(tab==="variables") content="<section class=\"route-card\"><span class=\"section-eyebrow\">CONFIGURAÇÃO DO BOT</span><h2>Variáveis de ambiente</h2><p>Guarde o token do bot e outras configurações. Os valores são criptografados e nunca serão exibidos novamente.</p><form id=\"botEnvForm\" class=\"app-settings-form\"><label>Nome da variável<input id=\"botEnvName\" maxlength=\"64\" placeholder=\"DISCORD_TOKEN\" autocomplete=\"off\" required></label><label>Valor secreto<input id=\"botEnvValue\" type=\"password\" maxlength=\"16384\" placeholder=\"Cole o valor aqui\" autocomplete=\"new-password\" required></label><button type=\"submit\" class=\"nocturne-save\">Salvar variável</button><p id=\"botEnvStatus\" class=\"upload-status\" role=\"status\">O valor será guardado criptografado.</p></form><div class=\"nocturne-env-list\"><h3>Variáveis salvas</h3><div id=\"botEnvList\">Carregando…</div></div></section><div class=\"nocturne-inline-note\">Exemplo para bot Discord: DISCORD_TOKEN, CLIENT_ID e GUILD_ID. O token não aparece na tela após salvar. A injeção no processo depende da ativação do worker.</div>"
  else if(tab==="files") content='<div class="nocturne-inline-note">Envie pacotes ZIP pela área Arquivos. A navegação e edição de arquivos dentro do container será habilitada com o worker isolado.</div><button class="nocturne-action" id="goStorage">Abrir arquivos enviados</button>';
@@ -371,8 +371,52 @@ async function nocturneAppDetail(id,tab="overview"){
  else if(tab==="activity") content='<div class="nocturne-inline-note">O histórico individual da aplicação será exibido quando a auditoria estiver conectada.</div>';
  else if(tab==="settings") content='<section class="route-card"><span class="section-eyebrow">CONFIGURAÇÃO DA APLICAÇÃO</span><h2>Editar aplicação</h2><p>Altere o nome e o ambiente de execução deste projeto.</p><form id="appSettingsForm" class="app-settings-form"><label>Nome<input id="appEditName" maxlength="80" required value="'+nocturneEsc(bot.name)+'"></label><label>Runtime<select id="appEditRuntime"><option value="node" '+((bot.runtime||"node")==="node"?"selected":"")+'>Node.js</option><option value="python" '+(bot.runtime==="python"?"selected":"")+'>Python</option></select></label><button type="submit" class="nocturne-save">Salvar alterações</button><p id="appSettingsStatus" class="upload-status" role="status">As alterações serão salvas na sua conta.</p></form></section><section class="route-card app-danger-zone"><span class="section-eyebrow">ZONA DE PERIGO</span><h2>Excluir aplicação</h2><p>Remove o cadastro desta aplicação da sua conta. Esta ação não pode ser desfeita. Arquivos enviados podem exigir limpeza separada.</p><button id="deleteAppButton" class="danger-action" type="button">Excluir aplicação</button></section>';
  else content='<div class="nocturne-feature-grid">'+nocturneInfoCard("Identificação", "Nome: "+nocturneEsc(bot.name),"SALVO")+nocturneInfoCard("Runtime",nocturneEsc(bot.runtime||"node"),"SALVO")+'</div>';
- routeView.innerHTML=nocturnePageShell(nocturneEsc(bot.name),"APPLICATION WORKSPACE","Gerencie os detalhes e recursos desta aplicação.",'<div class="nocturne-app-toolbar"><span class="nocturne-state">'+nocturneEsc(bot.status||"stopped").toUpperCase()+'</span><div class="nocturne-app-controls"><button disabled title="Worker ainda não conectado">▶ Iniciar</button><button disabled title="Worker ainda não conectado">↻ Reiniciar</button><button disabled title="Worker ainda não conectado">■ Parar</button></div></div><div class="nocturne-tabs">'+tabLinks+'</div><section class="nocturne-tab-content">'+content+'</section>');
+ routeView.innerHTML=nocturnePageShell(nocturneEsc(bot.name),"APPLICATION WORKSPACE","Gerencie os detalhes e recursos desta aplicação.",'<div class="nocturne-app-toolbar"><span id="runtimeToolbarStatus" class="nocturne-state">STATUS NÃO CONFIRMADO</span><div class="nocturne-app-controls"><button data-runtime-action="start">▶ Iniciar</button><button data-runtime-action="restart">↻ Reiniciar</button><button data-runtime-action="stop">■ Parar</button></div></div><div id="runtimeActionNotice" class="nocturne-inline-note">Os comandos são registrados na fila. O worker isolado ainda precisa ser conectado para executá-los.</div><div class="nocturne-tabs">'+tabLinks+'</div><section class="nocturne-tab-content">'+content+'</section>');
+
+async function nocturneLoadRuntimeLogs(id) {
+ const output=routeView.querySelector("#runtimeLogOutput"); if(!output)return;
+ try {
+  const {logs=[]}=await api("/api/bots/"+encodeURIComponent(id)+"/runtime/logs");
+  output.textContent=logs.length?logs.slice().reverse().map(x=>"["+new Date(x.created_at).toLocaleString("pt-BR")+"] ["+String(x.level).toUpperCase()+"] "+x.message).join("\n"):"Nenhum log recebido do worker até agora.";
+ } catch(error){output.textContent="Falha ao carregar logs: "+error.message;}
+}
+async function nocturneLoadRuntimeState(id) {
+ const notice=routeView.querySelector("#runtimeStateNotice");
+ const toolbar=routeView.querySelector("#runtimeToolbarStatus");
+ if(!notice&&!toolbar)return;
+ try {
+  const data=await api("/api/bots/"+encodeURIComponent(id)+"/runtime/state");
+  const labels={pending:"EXECUTOR PENDENTE",online:"ONLINE · DISCORD READY",stale:"SEM HEARTBEAT RECENTE",provisioning:"PREPARANDO",starting:"INICIANDO",stopping:"PARANDO",stopped:"PARADO",failed:"FALHA",unknown:"DESCONHECIDO"};
+  const status=labels[data.effectiveStatus]||"STATUS NÃO CONFIRMADO";
+  if(toolbar)toolbar.textContent=status;
+  if(notice){
+   const instance=data.instance;
+   notice.textContent=data.verifiedOnline
+    ?"Bot confirmado online pelo evento READY do Discord e heartbeat recente."
+    :instance?.error_message
+      ?"Executor: "+status+". "+instance.error_message
+      :"Executor: "+status+". O painel não exibirá ONLINE sem confirmação real do worker e do Gateway Discord.";
+  }
+ } catch(error) {
+  if(toolbar)toolbar.textContent="STATUS INDISPONÍVEL";
+  if(notice)notice.textContent="Não foi possível verificar o estado real: "+error.message;
+ }
+}
+async function nocturneSendRuntimeAction(id,action) {
+ const buttons=[...routeView.querySelectorAll("[data-runtime-action]")], notice=routeView.querySelector("#runtimeActionNotice");
+ buttons.forEach(b=>b.disabled=true);
+ if(notice)notice.textContent="Registrando comando…";
+ try {
+  const result=await api("/api/bots/"+encodeURIComponent(id)+"/runtime/actions",{method:"POST",body:JSON.stringify({action})});
+  if(notice)notice.textContent=result.message+" ID: "+(result.job?.id||"registrado");
+ } catch(error){if(notice)notice.textContent="Não foi possível registrar: "+error.message;}
+ finally{buttons.forEach(b=>b.disabled=false);}
+}
  routeView.querySelectorAll("[data-app-tab]").forEach(btn=>btn.addEventListener("click",()=>render("app:"+id+":"+btn.dataset.appTab)));
+ routeView.querySelectorAll("[data-runtime-action]").forEach(btn=>btn.addEventListener("click",()=>nocturneSendRuntimeAction(id,btn.dataset.runtimeAction)));
+ if(tab==="logs")nocturneLoadRuntimeLogs(id);
+ nocturneLoadRuntimeState(id);
+
  routeView.querySelector("#goStorage")?.addEventListener("click",()=>render("storage"));
  if(tab==="variables"){routeView.querySelector("#botEnvForm")?.addEventListener("submit",event=>nocturneSaveEnv(event,id));nocturneLoadEnv(id);}
  routeView.querySelector("#appSettingsForm")?.addEventListener("submit",async event=>{
