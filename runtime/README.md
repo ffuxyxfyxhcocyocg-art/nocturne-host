@@ -4,7 +4,7 @@ This branch is reserved for the isolated bot runtime. It is intentionally not co
 
 ## Current state
 
-The web panel and Supabase API can register bot metadata and enqueue start/stop/restart jobs. They do not execute bot code. The existing worker heartbeat was stale and has been marked offline.
+No runtime worker or sandbox provider is deployed. The changes in this branch are development-only; the lease SQL is a review draft and has not been applied to Supabase. The web panel and Supabase API can register bot metadata and enqueue start/stop/restart jobs. They do not execute bot code. The existing worker heartbeat was stale and has been marked offline.
 
 ## Non-negotiable isolation boundary
 
@@ -30,7 +30,7 @@ The worker must authenticate using a dedicated secret stored only in its server-
 
 ## Release gates
 
-1. Select and approve a sandbox provider and its pricing with the account owner/responsible adult.
+1. Select a provider with a genuinely free tier; do not enable billing, trials that auto-convert, or paid resources.
 2. Add lease-based queue migrations and tests.
 3. Implement provider adapter and worker heartbeat.
 4. Test start, logs, stop, restart, crash recovery, resource limits, and cross-tenant isolation using harmless demo bots.
@@ -38,4 +38,4 @@ The worker must authenticate using a dedicated secret stored only in its server-
 
 ## Deployment
 
-Do not deploy this branch to the live panel. Do not create billable runtime resources until pricing and approval are explicit.
+Do not deploy this branch to the live panel. Do not create or enable billable runtime resources. Free-tier limits may prevent continuous 24/7 uptime; never advertise 24/7 until measured end-to-end tests prove it.
