@@ -503,3 +503,142 @@ footer.dash-footer{color:#71869f;border-top:1px solid #1d2c3d;margin-top:20px;pa
  .dash-shortcuts a small{font-size:9px}
  .nocturne-app-controls button{font-size:9px}
 }
+
+
+/* NOCTURNE CLOUD — visual adaptation of the supplied reference UI.
+   Existing IDs and application states remain intact. */
+:root{
+ color-scheme:dark;
+ --bg:#06060a;--side:#0a0912;--panel:#110f1d;--line:#262140;
+ --blue:#8b5cf6;--green:#a78bfa;--text:#f5f3ff;--muted:#9b95b8;
+ --noc-purple:#a855f7;--noc-indigo:#6366f1;
+}
+html,body{background:#06060a;color:#f5f3ff}
+body{
+ background:
+ radial-gradient(ellipse 75% 38% at 52% -8%,rgba(139,92,246,.19),transparent 65%),
+ radial-gradient(circle at 92% 65%,rgba(99,102,241,.09),transparent 42%),
+ linear-gradient(180deg,#08070f 0%,#050508 100%);
+ font-family:Inter,system-ui,-apple-system,sans-serif;
+}
+.sidebar{
+ width:248px;background:rgba(10,9,18,.97);border-right:1px solid #262140;
+ box-shadow:12px 0 45px rgba(0,0,0,.18);padding:18px 13px 14px;
+}
+.side-head{margin-bottom:20px}
+.brand-icon{
+ border:1px solid rgba(168,85,247,.38);border-radius:12px;
+ background:linear-gradient(135deg,rgba(139,92,246,.28),rgba(99,102,241,.12));
+ color:#d8b4fe;box-shadow:inset 0 1px rgba(255,255,255,.07)
+}
+.brand b{letter-spacing:.12em;font-weight:850}
+.brand-cloud{
+ display:inline-block;vertical-align:2px;margin-left:3px;padding:2px 5px;
+ border:1px solid rgba(168,85,247,.38);border-radius:5px;
+ background:rgba(139,92,246,.17);color:#d8b4fe;font-size:9px;letter-spacing:.1em
+}
+.brand small{color:#9b95b8;letter-spacing:.16em}
+.workspace,.sidebar-bottom{
+ background:rgba(24,21,41,.68);border:1px solid #262140;border-radius:14px
+}
+.menu-search{background:#110f1d;border:1px solid #262140;border-radius:11px}
+.nav-section-title,.section-eyebrow,.dash-section-label{color:#9b85c9;letter-spacing:.17em}
+.nav-link{
+ border:1px solid transparent;border-radius:11px;color:#aaa3c3;
+ transition:background .18s,border-color .18s,color .18s
+}
+.nav-link:hover{background:#181529;color:#f5f3ff}
+.nav-link.active{
+ background:linear-gradient(90deg,rgba(139,92,246,.22),rgba(99,102,241,.08));
+ color:#fff;border-color:rgba(168,85,247,.34);
+ box-shadow:inset 2px 0 #a855f7
+}
+#mainContent{margin-left:248px}
+.topbar{
+ background:rgba(8,7,15,.82);border-bottom:1px solid rgba(38,33,64,.85);
+ backdrop-filter:blur(18px)
+}
+.top-crumb .crumb-icon{color:#c4b5fd}
+.status-pill{
+ background:rgba(139,92,246,.12);border:1px solid rgba(168,85,247,.27);
+ color:#d8b4fe;border-radius:999px
+}
+.avatar,.workspace-avatar{
+ background:linear-gradient(135deg,#7c3aed,#4f46e5);color:#fff;
+ border:1px solid rgba(216,180,254,.3)
+}
+.route-view,.nocturne-dashboard{color:#f5f3ff}
+.dash-welcome,.dash-panel,.dash-stat,.route-card,.nocturne-route-card{
+ background:rgba(17,15,29,.78)!important;
+ border:1px solid rgba(139,92,246,.2)!important;
+ border-radius:20px!important;
+ box-shadow:0 14px 36px -14px rgba(0,0,0,.72),inset 0 1px rgba(255,255,255,.035)
+}
+.dash-welcome{
+ position:relative;overflow:hidden;
+ background:
+ radial-gradient(ellipse at 82% 20%,rgba(139,92,246,.22),transparent 42%),
+ linear-gradient(125deg,rgba(24,21,41,.96),rgba(10,9,18,.96))!important
+}
+.dash-welcome h1 em,.route-heading h1 em{color:#c4b5fd}
+.dash-kicker,.dash-version,.dash-section-label{color:#c4b5fd}
+.dash-primary,.new-bot-form button,.zip-upload-form button,.route-card button:not(.small-action):not(.danger-action){
+ background:linear-gradient(135deg,#8b5cf6,#a855f7 52%,#6366f1);
+ border:1px solid rgba(216,180,254,.22);color:#fff;
+ box-shadow:0 5px 20px -7px rgba(139,92,246,.75);border-radius:12px
+}
+.dash-primary:hover,.new-bot-form button:hover,.zip-upload-form button:hover{
+ filter:brightness(1.1);transform:translateY(-1px)
+}
+.dash-secondary,.dash-view-all,.dash-stat a{color:#c4b5fd}
+.dash-stat-value{color:#fff}
+.dash-stat-icon,.dash-service-symbol,.route-symbol{
+ color:#c4b5fd;background:rgba(139,92,246,.14);
+ border:1px solid rgba(168,85,247,.2);border-radius:12px
+}
+.dash-service,.dash-shortcuts a,.bot-item{
+ background:rgba(24,21,41,.56);border:1px solid rgba(38,33,64,.9);
+ border-radius:13px
+}
+.dash-shortcuts a:hover,.bot-item:hover{border-color:rgba(168,85,247,.45);background:#181529}
+.dash-table-head{color:#9b95b8}
+.route-heading{border-bottom:1px solid rgba(38,33,64,.8)}
+.route-heading h1{color:#fff}
+.route-heading p,.route-card p,.dash-panel p{color:#aaa3c3}
+.route-card h2,.dash-panel h2{color:#f5f3ff}
+.route-card input,.route-card select,.new-bot-form input,.new-bot-form select{
+ background:#0b0913;border:1px solid #342b52;color:#f5f3ff;border-radius:10px
+}
+.route-card input:focus,.route-card select:focus{
+ outline:2px solid rgba(168,85,247,.35);border-color:#a855f7
+}
+.route-state.ready{background:rgba(139,92,246,.13);color:#d8b4fe;border-color:rgba(168,85,247,.3)}
+.route-state.pending{background:rgba(99,102,241,.1);color:#c4b5fd;border-color:rgba(99,102,241,.25)}
+.small-action{background:#181529;border:1px solid #342b52;color:#d8b4fe;border-radius:9px}
+.danger-action{background:rgba(244,63,94,.1);border:1px solid rgba(244,63,94,.3);color:#fda4af;border-radius:10px}
+.dash-empty,.empty-route{background:rgba(11,9,19,.5);border:1px dashed #3a2d5d;border-radius:16px}
+.dash-empty-icon{background:rgba(139,92,246,.15);color:#d8b4fe;border-radius:14px}
+.dash-footer{color:#9b95b8;border-top:1px solid #262140}
+::-webkit-scrollbar-track{background:#08070f}
+::-webkit-scrollbar-thumb{background:#342b52;border-radius:999px}
+::-webkit-scrollbar-thumb:hover{background:#59428c}
+@media(max-width:900px){
+ #mainContent{margin-left:0}
+ .sidebar{width:min(82vw,300px);background:rgba(10,9,18,.99)}
+ .topbar{padding-left:14px;padding-right:14px}
+ .dash-welcome,.dash-panel,.dash-stat,.route-card{border-radius:16px!important}
+}
+@media(max-width:560px){
+ .top-crumb{font-size:11px;gap:7px}
+ .header-right .status-pill{font-size:0;padding:7px 9px}
+ .header-right .status-pill i{margin:0}
+ .dash-welcome{padding:22px 18px!important}
+ .dash-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .dash-stat{padding:14px!important}
+ .dash-stat-value{font-size:26px}
+ .dash-main-grid,.dash-lower-grid,.route-grid{grid-template-columns:minmax(0,1fr)}
+ .route-heading{align-items:flex-start;gap:12px}
+ .route-heading h1{font-size:27px}
+ .dash-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .bot-item{gap:8px;flex-wrap:wrap}
+}
