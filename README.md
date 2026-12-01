@@ -56,3 +56,11 @@ The runtime control-plane schema is tracked in `supabase/migrations/202612010000
 - This is not a bot executor. Do not add direct user-code execution to the worker; integrate a separately isolated sandbox provider first.
 
 Daytona SDK research and integration gates are documented in `docs/architecture/daytona-integration.md`. SDK 2.x requires Node.js 22.15+, so it is not yet added as a dependency while the project runtime remains Node.js 20+.
+
+## Integração MCP (Model Context Protocol)
+
+Foi adicionado um serviço MCP separado em `mcp/server.js`, usando Streamable HTTP e o SDK oficial. Inicie com `npm run mcp` em um serviço separado e configure `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` e, se necessário, `MCP_PORT`.
+
+Ferramentas: listar bots, consultar estado de runtime, enfileirar start/stop/restart e atualizar nome/runtime. O MCP usa o access token Supabase do próprio usuário e mantém as consultas sob RLS; não usa service-role key. Consulte `docs/integrations/mcp.md` antes de configurar um cliente.
+
+**Não está implantado nem conectado a clientes ainda.** O cliente precisa suportar Streamable HTTP e cabeçalho Authorization. Ainda falta um fluxo OAuth/token de integração próprio. Comandos de runtime continuam apenas na fila; não há executor isolado nem garantia 24/7.
