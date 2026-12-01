@@ -39,7 +39,7 @@ const pages = {
   snapshots: ["Snapshots","BACKUPS","Pontos de restauração das suas aplicações.",`<div class="route-card empty-route"><div class="route-symbol">◷</div><h2>Snapshots indisponíveis</h2><p>O sistema de backup dos arquivos ainda não foi implementado.</p><span class="route-state pending">EM DESENVOLVIMENTO</span></div>`],
   activity: ["Atividade","AUDITORIA","Acompanhe ações realizadas na sua conta.",`<div class="route-card empty-route"><div class="route-symbol">◴</div><h2>Histórico de atividade</h2><p>A estrutura de auditoria existe no banco. A exibição será conectada na próxima etapa.</p><span class="route-state ready">ESTRUTURA PRONTA</span></div>`],
   logs: ["Logs","DIAGNÓSTICO","Saída e erros dos seus processos.",`<div class="route-card empty-route"><div class="route-symbol">≋</div><h2>Nenhum log disponível</h2><p>Logs reais aparecerão quando o executor iniciar e monitorar os processos.</p><span class="route-state pending">AGUARDANDO EXECUTOR</span></div>`],
-  storage: ["Arquivos","OBJECT STORAGE","Arquivos enviados para seus projetos.",`<div class="route-card empty-route"><div class="route-symbol">▣</div><h2>Armazenamento de arquivos</h2><p>Upload e extração segura de ZIP ainda não estão habilitados. Não envie tokens de bots nesta versão.</p><span class="route-state pending">NÃO CONECTADO</span></div>`],
+  storage: ["Arquivos","OBJECT STORAGE","Envie o pacote ZIP do seu bot para armazenamento privado.",`<div class="route-grid"><section class="route-card"><span class="section-eyebrow">NOVO PACOTE</span><h2>Enviar arquivo ZIP</h2><p>Selecione uma aplicação e envie seu projeto. Limite atual: 25 MB por arquivo.</p><form id="zipUploadForm" class="zip-upload-form"><label>Aplicação<select id="zipBotSelect" required><option value="">Carregando aplicações…</option></select></label><label>Arquivo do projeto<input id="zipFile" type="file" accept=".zip,application/zip,application/x-zip-compressed" required></label><button id="zipUploadButton" type="submit">↑ Enviar ZIP</button><p id="zipUploadStatus" class="upload-status" role="status">Os arquivos ficam privados e vinculados à sua conta.</p></form></section><section class="route-card"><div class="route-card-head"><div><span class="section-eyebrow">ARQUIVOS RECEBIDOS</span><h2>Pacotes enviados</h2><p>Somente arquivos da sua conta.</p></div><button id="refreshArtifacts" class="small-action" type="button">Atualizar</button></div><div id="artifactList" class="bot-list"><p class="muted-empty">Carregando arquivos…</p></div></section></div><section class="route-card executor-notice"><span class="route-state pending">EXECUTOR PENDENTE</span><h2>Execução isolada ainda não ativada</h2><p>O ZIP será armazenado, mas não será executado até existir um worker separado com limites de CPU, memória, disco e rede. Nunca executamos arquivos enviados dentro do servidor do painel.</p></section>`],
   api: ["Conexões de IA","INTEGRAÇÕES","Prepare a conexão de assistentes de IA com seus bots.",`<div class="route-card empty-route"><div class="route-symbol">⌘</div><h2>Conexões de IA</h2><p>A estrutura de credenciais e auditoria existe. O servidor MCP e as permissões por bot ainda precisam ser construídos.</p><span class="route-state pending">MCP NÃO PUBLICADO</span></div>`],
   variables: ["Variáveis globais","CONFIGURAÇÃO","Variáveis de ambiente dos seus projetos.",`<div class="route-card empty-route"><div class="route-symbol">{ }</div><h2>Variáveis protegidas</h2><p>O cofre de variáveis ainda não está disponível. Não coloque tokens de bots aqui por enquanto.</p><span class="route-state pending">COFRE NÃO CONFIGURADO</span></div>`],
   settings: ["Configurações","PREFERÊNCIAS","Gerencie sua conta e preferências de acesso.",`<div class="route-card settings-card"><div><span class="section-eyebrow">CONTA DISCORD</span><h2 id="settingsIdentity">Conta conectada</h2><p>O login é feito pela autorização oficial do Discord.</p></div><button id="settingsLogout" class="danger-action">Sair da conta</button></div>`],
@@ -58,6 +58,11 @@ function render(route) {
       document.querySelector("#newBotForm")?.addEventListener("submit", createBot);
       document.querySelector("#refreshBots")?.addEventListener("click", loadBots);
       loadBots();
+    }
+    if (route === "storage") {
+      document.querySelector("#zipUploadForm")?.addEventListener("submit", uploadBotZip);
+      document.querySelector("#refreshArtifacts")?.addEventListener("click", loadArtifacts);
+      loadStoragePage();
     }
     if (route === "settings") {
       const identity = session?.user?.user_metadata?.global_name || session?.user?.user_metadata?.username || session?.user?.email || "Discord conectado";
@@ -103,6 +108,79 @@ async function loadBots() {
       }
     }
   } catch (error) { const target = document.querySelector("#routeBotList") || document.querySelector("#botList"); if (target) target.textContent = error.message; }
+}
+async function loadStoragePage() {
+  const select = document.querySelector("#zipBotSelect");
+  if (!select) return;
+  try {
+    const { bots = [] } = await api("/api/bots");
+    select.replaceChildren();
+    if (!bots.length) {
+      const option = document.createElement("option"); option.value = ""; option.textContent = "Crie uma aplicação primeiro"; select.append(option);
+    } else {
+      const first = document.createElement("option"); first.value = ""; first.textContent = "Selecione uma aplicação"; select.append(first);
+      for (const bot of bots) {
+        const option = document.createElement("option"); option.value = bot.id; option.textContent = bot.name; select.append(option);
+      }
+    }
+    await loadArtifacts();
+  } catch (error) {
+    select.replaceChildren(); const option = document.createElement("option"); option.textContent = error.message; select.append(option);
+  }
+}
+async function loadArtifacts() {
+  const target = document.querySelector("#artifactList");
+  if (!target || !supabase) return;
+  target.replaceChildren();
+  const { data, error } = await supabase.from("bot_artifacts")
+    .select("id,bot_id,file_name,size_bytes,status,created_at")
+    .order("created_at", { ascending: false }).limit(50);
+  if (error) { const p=document.createElement("p"); p.className="muted-empty"; p.textContent="Não foi possível carregar os arquivos: "+error.message; target.append(p); return; }
+  if (!data?.length) { const p=document.createElement("p"); p.className="muted-empty"; p.textContent="Nenhum ZIP enviado ainda."; target.append(p); return; }
+  for (const artifact of data) {
+    const item=document.createElement("div"); item.className="bot-item";
+    const info=document.createElement("div"), name=document.createElement("b"), meta=document.createElement("small"), state=document.createElement("span");
+    name.textContent=artifact.file_name;
+    const botName=document.querySelector("#zipBotSelect option[value='"+CSS.escape(artifact.bot_id)+"']")?.textContent || "Aplicação";
+    meta.textContent=botName+" · "+(Number(artifact.size_bytes)/1024/1024).toFixed(2)+" MB";
+    state.className="route-state pending"; state.textContent="ARQUIVADO";
+    info.append(name,meta); item.append(info,state); target.append(item);
+  }
+}
+async function uploadBotZip(event) {
+  event.preventDefault();
+  const form=event.currentTarget, button=document.querySelector("#zipUploadButton");
+  const status=document.querySelector("#zipUploadStatus");
+  const botId=document.querySelector("#zipBotSelect")?.value;
+  const file=document.querySelector("#zipFile")?.files?.[0];
+  const setStatus=(message,kind="")=>{status.textContent=message;status.dataset.state=kind;};
+  if (!session?.user?.id || !botId || !file) { setStatus("Selecione uma aplicação e um arquivo ZIP."); return; }
+  if (!file.name.toLowerCase().endsWith(".zip")) { setStatus("Envie somente arquivos com extensão .zip."); return; }
+  if (file.size < 4 || file.size > 25*1024*1024) { setStatus("O ZIP deve ter entre 4 bytes e 25 MB."); return; }
+  try {
+    const signature=new Uint8Array(await file.slice(0,4).arrayBuffer());
+    if (!(signature[0]===0x50 && signature[1]===0x4b && [0x03,0x05,0x07].includes(signature[2]) && [0x04,0x06,0x08].includes(signature[3]))) {
+      setStatus("O arquivo não parece ser um ZIP válido."); return;
+    }
+    button.disabled=true; setStatus("Preparando envio seguro…");
+    const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_").slice(-100) || "bot.zip";
+    const objectPath=session.user.id+"/"+botId+"/"+crypto.randomUUID()+".zip";
+    const {data: signed,error: signError}=await supabase.storage.from("nocturne-bot-zips").createSignedUploadUrl(objectPath);
+    if(signError) throw signError;
+    setStatus("Enviando arquivo para o armazenamento privado…");
+    const {error: uploadError}=await supabase.storage.from("nocturne-bot-zips")
+      .uploadToSignedUrl(objectPath,signed.token,file,{contentType:"application/zip",upsert:false});
+    if(uploadError) throw uploadError;
+    const {error: recordError}=await supabase.from("bot_artifacts").insert({
+      owner_id:session.user.id,bot_id:botId,bucket_id:"nocturne-bot-zips",
+      object_path:objectPath,file_name:safeName,size_bytes:file.size,status:"uploaded"
+    });
+    if(recordError) throw recordError;
+    form.reset(); setStatus("ZIP armazenado com sucesso. Ele ainda não foi executado: o worker isolado será a próxima etapa.","success");
+    await loadArtifacts();
+  } catch(error) {
+    setStatus("Falha no envio: "+(error.message || "erro desconhecido"),"error");
+  } finally { button.disabled=false; }
 }
 async function refreshHealth() {
   try {
