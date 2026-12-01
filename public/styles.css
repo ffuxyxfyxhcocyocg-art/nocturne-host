@@ -361,3 +361,145 @@ body{background:#090810;color:#f4efff}
 .nocturne-env-row>span{font-size:11px;letter-spacing:2px;color:#9588a8}
 .nocturne-env-row .danger-action{padding:7px 10px;font-size:10px}
 @media(max-width:480px){.nocturne-env-row{grid-template-columns:minmax(0,1fr) auto;gap:8px}.nocturne-env-row>span{display:none}}
+
+
+/* NOCTURNE — original app-first visual system */
+:root{
+  --bg:#080c12;--side:#0d141e;--panel:#111b28;--line:#25364a;
+  --blue:#83baff;--green:#8db8ef;--text:#edf4ff;--muted:#91a2b7;
+}
+html{background:var(--bg)}
+body{background:radial-gradient(ellipse at 50% -18%,#1b3550 0,transparent 48%),#080c12;color:var(--text)}
+.sidebar{width:254px;background:rgba(11,18,28,.97);border-right:1px solid #21334a;padding:17px 12px}
+main{margin-left:254px;width:calc(100% - 254px);max-width:none;padding:0 28px 30px}
+.topbar{height:64px;position:sticky;top:0;z-index:10;background:#080e17eF;backdrop-filter:blur(18px);border-bottom:1px solid #1d2c3d}
+.brand-icon{border-radius:13px;background:linear-gradient(145deg,#233f60,#13243a);border-color:#42678e;color:#b7d8ff}
+.workspace{border-radius:14px;background:#111e2d;border-color:#293e56}
+.nav-link{min-height:41px;height:41px;border-radius:11px;font-size:13px}
+.nav-link.active{background:#1b3048;border-color:#2d4b6c;box-shadow:inset 3px 0 #8bbfff}
+.nav-link.active .nav-icon{color:#b7d8ff;background:#274666}
+.nav-icon{border-radius:8px}
+.welcome-card,.dash-welcome{border-radius:22px;border:1px solid #2b4561;background:radial-gradient(ellipse at 83% 45%,#38699b44,transparent 34%),linear-gradient(130deg,#172b40,#101a28 70%,#111a26);box-shadow:0 18px 50px #0003}
+.dash-welcome{margin-top:20px}
+.dash-welcome h1{font-size:clamp(30px,4vw,48px);letter-spacing:-1.5px}
+.dash-welcome p{max-width:460px;line-height:1.65}
+.dash-stat,.dash-panel,.route-card,.overview-card,.nocturne-feature-card{
+  border-radius:17px;background:linear-gradient(155deg,#142131,#101824);
+  border:1px solid #263a50;box-shadow:0 10px 28px #0002;
+}
+.dash-stat{padding:18px}
+.dash-stat-value{font-size:31px;letter-spacing:-1px}
+.dash-panel{padding:21px}
+.dash-panel-heading h2,.route-card h2{letter-spacing:-.3px}
+.dash-primary,.nocturne-save,.nocturne-action,.new-bot-form button{
+  border-radius:11px;background:linear-gradient(135deg,#79b5f5,#4e8ed1);
+  color:#071321;font-weight:800;box-shadow:0 7px 20px #367fc52a;
+}
+.dash-secondary,.secondary{border-radius:11px;background:#1a2a3d}
+.dash-service{border-bottom-color:#26384d}
+.dash-service-symbol,.dash-shortcuts a>span{border-radius:11px;background:#1c3047;color:#b5d6ff}
+.dash-shortcuts a{border:1px solid #273c53;border-radius:13px;background:#111e2c}
+.route-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:25px 0 18px}
+.route-heading h1{font-size:clamp(25px,3vw,36px);letter-spacing:-1px;margin:8px 0}
+.route-heading p{color:#9aabc0;line-height:1.6}
+.route-account{border:1px solid #2b4058;background:#142235;color:#b8d4f4;border-radius:30px;padding:9px 13px;font-size:10px;white-space:nowrap}
+.route-card{padding:21px;margin-bottom:14px}
+.route-grid,.nocturne-route-layout{display:grid;grid-template-columns: minmax(0,.9fr) minmax(0,1.3fr);gap:14px}
+.route-card input,.route-card select,.app-settings-form input,.app-settings-form select{
+  width:100%;min-height:46px;border-radius:11px;border:1px solid #2c4058;background:#0b1420;color:#eaf3ff;padding:11px 13px;outline:none
+}
+.route-card input:focus,.route-card select:focus,.app-settings-form input:focus,.app-settings-form select:focus{border-color:#79b5f5;box-shadow:0 0 0 3px #79b5f522}
+.route-card label,.app-settings-form label{display:grid;gap:8px;color:#b8c8dc;font-size:12px}
+.route-card button,.app-settings-form button{min-height:43px;border-radius:11px}
+.nocturne-tabs{display:flex;gap:7px;overflow-x:auto;padding:5px 0 12px;border-bottom:1px solid #26384d;scrollbar-width:none}
+.nocturne-tabs::-webkit-scrollbar{display:none}
+.nocturne-tab{flex:none;border:1px solid transparent;background:transparent;color:#9eafc4;padding:10px 13px;border-radius:10px;font-size:12px}
+.nocturne-tab.active{background:#1d3550;border-color:#355779;color:#dcecff}
+.nocturne-tab-content{padding-top:16px}
+.nocturne-app-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px;border:1px solid #2b4058;border-radius:15px;background:#111d2b;margin-bottom:12px}
+.nocturne-app-controls{display:flex;gap:7px;flex-wrap:wrap}
+.nocturne-app-controls button{border:1px solid #344b65;border-radius:10px;background:#1a2b3f;color:#d8eaff;padding:10px 13px}
+.nocturne-app-controls button:first-child{background:#244b70;border-color:#3b6c9a}
+.nocturne-feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.nocturne-feature-card{padding:18px;min-width:0}
+.nocturne-feature-card h2{font-size:16px;margin:16px 0 8px}
+.nocturne-feature-card p{color:#9eafc4;font-size:12px;line-height:1.6}
+.nocturne-inline-note{border:1px solid #2c435d;background:#122033;color:#b9cce2;border-radius:13px;padding:14px 16px;line-height:1.6;font-size:12px;margin:12px 0}
+.nocturne-console{overflow:hidden;border:1px solid #2a4058;border-radius:15px;background:#08111c}
+.console-head{display:flex;justify-content:space-between;gap:10px;padding:13px 15px;border-bottom:1px solid #26384d;color:#91bce9;font-size:10px;letter-spacing:1px}
+.nocturne-console pre{padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;color:#b8cbe0;font:12px/1.7 ui-monospace,monospace}
+.nocturne-table-wrap{overflow:auto;border:1px solid #2a4058;border-radius:14px;background:#101b28}
+.nocturne-table{width:100%;border-collapse:collapse;min-width:560px}
+.nocturne-table th,.nocturne-table td{padding:14px;text-align:left;border-bottom:1px solid #25374b;font-size:12px}
+.nocturne-table th{color:#8fa9c5;font-size:9px;letter-spacing:1px}
+.nocturne-app-row{width:100%;display:flex;align-items:center;gap:12px;padding:13px;border:1px solid #293e55;border-radius:13px;background:#111e2c;color:#eaf3ff;text-align:left;margin:7px 0}
+.nocturne-app-mark{width:38px;height:38px;flex:none;display:grid;place-items:center;border-radius:12px;background:#203d5b;color:#b8d9ff;font-weight:800}
+.nocturne-app-info{display:grid;gap:4px;min-width:0;flex:1}
+.nocturne-app-info small{color:#92a6bd;font-size:10px}
+.nocturne-state{border-radius:30px;padding:6px 9px;background:#202d3b;color:#b8cbe0;font-size:9px;letter-spacing:.4px}
+.nocturne-state.ready{background:#17352e;color:#a4e2c9}
+.nocturne-state.pending{background:#352c1c;color:#e8ca8a}
+.nocturne-env-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #26384d}
+.nocturne-env-row code{flex:1;color:#b8d9ff}
+.nocturne-env-row button,.danger-action{border:1px solid #71424a;background:#2c1b23;color:#ffc0c5;border-radius:9px;padding:8px 11px}
+footer.dash-footer{color:#71869f;border-top:1px solid #1d2c3d;margin-top:20px;padding:18px 0}
+@media(max-width:900px){
+ main{padding:0 18px 28px}
+ .route-grid,.nocturne-route-layout{grid-template-columns:1fr}
+ .nocturne-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ main{margin:0;width:100%;padding:0 13px 94px}
+ .topbar{height:58px}
+ .top-crumb{font-size:10px;gap:6px}
+ .header-right .status-pill{font-size:0;padding:8px;width:31px;height:31px;display:grid;place-items:center}
+ .header-right .status-pill i{margin:0}
+ .welcome-card,.dash-welcome{margin:12px 0;padding:21px 17px;border-radius:19px;min-height:0}
+ .dash-welcome h1{font-size:34px;line-height:1.02}
+ .dash-welcome p{font-size:12px;max-width:280px}
+ .dash-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .dash-stat{padding:13px;border-radius:14px}
+ .dash-stat-value{font-size:25px}
+ .dash-stat-top{font-size:9px}
+ .dash-stat-foot{font-size:10px;gap:4px}
+ .dash-main-grid,.dash-lower-grid{grid-template-columns:1fr;gap:10px;margin-top:10px}
+ .dash-panel{padding:15px;border-radius:15px}
+ .dash-panel-heading h2{font-size:15px}
+ .dash-panel-heading p{font-size:10px}
+ .dash-table-head{display:none}
+ .dash-bot-list .bot-item{display:flex;flex-wrap:wrap}
+ .dash-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .dash-shortcuts a{padding:12px;border-radius:12px}
+ .route-heading{display:block;margin:17px 2px 13px}
+ .route-heading h1{font-size:26px}
+ .route-heading p{font-size:12px}
+ .route-account{display:inline-flex;margin-top:8px}
+ .route-card{padding:16px;border-radius:15px}
+ .route-card h2{font-size:17px}
+ .new-bot-form{gap:12px}
+ .nocturne-feature-grid{grid-template-columns:1fr}
+ .nocturne-feature-card{padding:16px}
+ .nocturne-app-toolbar{align-items:stretch;padding:11px}
+ .nocturne-app-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .nocturne-app-controls button{padding:10px 5px;font-size:10px}
+ .nocturne-tabs{margin:0 -2px}
+ .nocturne-tab{padding:9px 11px;font-size:11px}
+ .nocturne-tab-content{padding-top:12px}
+ .nocturne-app-row{gap:9px;padding:11px}
+ .nocturne-app-mark{width:34px;height:34px}
+ .nocturne-app-info b{font-size:12px}
+ .nocturne-state{font-size:8px}
+ .nocturne-console pre{font-size:10px;padding:12px}
+ .nocturne-env-row{flex-wrap:wrap}
+ .nocturne-env-row code{min-width:55%}
+ footer.dash-footer{font-size:8px;line-height:1.6}
+ footer.dash-footer span{display:block;float:none}
+}
+@media(max-width:390px){
+ main{padding-left:10px;padding-right:10px}
+ .dash-welcome h1{font-size:30px}
+ .dash-stat-value{font-size:22px}
+ .dash-shortcuts a{padding:10px}
+ .dash-shortcuts a small{font-size:9px}
+ .nocturne-app-controls button{font-size:9px}
+}
