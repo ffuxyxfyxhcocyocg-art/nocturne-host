@@ -1,0 +1,144 @@
+-- NOCTURNE runtime control plane
+-- Reproducible schema for fresh environments. The live testing project was
+-- provisioned manually before this migration was added; do not replay it there
+-- without first reconciling Supabase migration history.
+
+create table if not exists public.bot_runtime_jobs (
+  id uuid primary key default gen_random_uuid(),
+  bot_id uuid not null references public.bot_apps(id) on delete cascade,
+  owner_id uuid not null references auth.users(id) on delete cascade,
+  action text not null check (action in ('start', 'stop', 'restart')),
+  status text not null default 'queued'
+    check (status in ('queued', 'claimed', 'running', 'succeeded', 'failed', 'cancelled')),
+  requested_at timestamptz not null default now(),
+  claimed_at timestamptz,
+  finished_at timestamptz,
+  error_message text,
+  worker_id text,
+  created_at timestamptz not null default now()
+);
+
+create index if not exists bot_runtime_jobs_queue_idx
+  on public.bot_runtime_jobs (status, requested_at);
+create index if not exists bot_runtime_jobs_owner_idx
+  on public.bot_runtime_jobs (owner_id, bot_id, requested_at desc);
+
+create table if not exists public.bot_runtime_logs (
+  id bigint generated always as identity primary key,
+  bot_id uuid not null references public.bot_apps(id) on delete cascade,
+  owner_id uuid not null references auth.users(id) on delete cascade,
+  job_id uuid references public.bot_runtime_jobs(id) on delete set null,
+  level text not null default 'info'
+    check (level in ('debug', 'info', 'warn', 'error')),
+  message text not null check (char_length(message) <= 4000),
+  created_at timestamptz not null default now()
+);
+
+create index if not exists bot_runtime_logs_bot_time_idx
+  on public.bot_runtime_logs (bot_id, created_at desc);
+
+create table if not exists public.bot_runtime_workers (
+  worker_id text primary key,
+  status text not null default 'online'
+    check (status in ('online', 'offline', 'degraded')),
+  last_heartbeat_at timestamptz not null default now(),
+  capabilities jsonb not null default '{}'::jsonb,
+  created_at timestamptz not null default now()
+);
+
+alter table public.bot_runtime_jobs enable row level security;
+alter table public.bot_runtime_logs enable row level security;
+alter table public.bot_runtime_workers enable row level security;
+
+drop policy if exists "Owners can read their runtime jobs" on public.bot_runtime_jobs;
+create policy "Owners can read their runtime jobs"
+  on public.bot_runtime_jobs for select to authenticated
+  using ((select auth.uid()) = owner_id);
+
+drop policy if exists "Owners can enqueue runtime jobs" on public.bot_runtime_jobs;
+create policy "Owners can enqueue runtime jobs"
+  on public.bot_runtime_jobs for insert to authenticated
+  with check (
+    (select auth.uid()) = owner_id
+    and status = 'queued'
+    and claimed_at is null
+    and finished_at is null
+    and worker_id is null
+    and error_message is null
+  );
+
+drop policy if exists "Owners can read their runtime logs" on public.bot_runtime_logs;
+create policy "Owners can read their runtime logs"
+  on public.bot_runtime_logs for select to authenticated
+  using ((select auth.uid()) = owner_id);
+
+-- No browser-facing policies are intentionally defined for worker heartbeats.
+revoke all on public.bot_runtime_workers from anon, authenticated;
+grant select, insert on public.bot_runtime_jobs to authenticated;
+grant select on public.bot_runtime_logs to authenticated;
+grant all on public.bot_runtime_jobs, public.bot_runtime_logs, public.bot_runtime_workers to service_role;
+
+create or replace function public.nocturne_claim_runtime_job(p_worker_id text)
+returns setof public.bot_runtime_jobs
+language plpgsql
+security definer
+set search_path = ''
+as $function$
+begin
+  if p_worker_id is null or length(p_worker_id) < 8 or length(p_worker_id) > 128 then
+    raise exception 'invalid worker id';
+  end if;
+
+  insert into public.bot_runtime_workers(worker_id, status, last_heartbeat_at)
+  values (p_worker_id, 'online', now())
+  on conflict (worker_id) do update
+    set status = 'online', last_heartbeat_at = now();
+
+  return query
+  with candidate as (
+    select j.id
+    from public.bot_runtime_jobs j
+    where j.status = 'queued'
+    order by j.requested_at asc
+    for update skip locked
+    limit 1
+  )
+  update public.bot_runtime_jobs j
+    set status = 'claimed', claimed_at = now(), worker_id = p_worker_id
+  from candidate c
+  where j.id = c.id
+  returning j.*;
+end;
+$function$;
+
+create or replace function public.nocturne_heartbeat_worker(
+  p_worker_id text,
+  p_status text default 'online',
+  p_capabilities jsonb default '{}'::jsonb
+)
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $function$
+begin
+  if p_worker_id is null or length(p_worker_id) < 8 or length(p_worker_id) > 128 then
+    raise exception 'invalid worker id';
+  end if;
+  if p_status not in ('online', 'offline', 'degraded') then
+    raise exception 'invalid worker status';
+  end if;
+
+  insert into public.bot_runtime_workers(worker_id, status, last_heartbeat_at, capabilities)
+  values (p_worker_id, p_status, now(), coalesce(p_capabilities, '{}'::jsonb))
+  on conflict (worker_id) do update
+    set status = excluded.status,
+        last_heartbeat_at = now(),
+        capabilities = excluded.capabilities;
+end;
+$function$;
+
+revoke all on function public.nocturne_claim_runtime_job(text) from public, anon, authenticated;
+revoke all on function public.nocturne_heartbeat_worker(text, text, jsonb) from public, anon, authenticated;
+grant execute on function public.nocturne_claim_runtime_job(text) to service_role;
+grant execute on function public.nocturne_heartbeat_worker(text, text, jsonb) to service_role;
