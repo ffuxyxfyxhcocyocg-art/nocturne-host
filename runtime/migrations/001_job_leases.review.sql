@@ -6,9 +6,19 @@ alter table public.bot_runtime_jobs
   add column if not exists attempts integer not null default 0,
   add column if not exists max_attempts integer not null default 3;
 
-alter table public.bot_runtime_jobs
-  add constraint bot_runtime_jobs_attempts_nonnegative
-  check (attempts >= 0 and max_attempts between 1 and 10);
+do $
+begin
+  if not exists (
+    select 1 from pg_constraint
+     where conname = 'bot_runtime_jobs_attempts_nonnegative'
+       and conrelid = 'public.bot_runtime_jobs'::regclass
+  ) then
+    alter table public.bot_runtime_jobs
+      add constraint bot_runtime_jobs_attempts_nonnegative
+      check (attempts >= 0 and max_attempts between 1 and 10);
+  end if;
+end;
+$;
 
 create index if not exists bot_runtime_jobs_claim_idx
   on public.bot_runtime_jobs (status, requested_at)
@@ -24,7 +34,7 @@ create or replace function public.nocturne_claim_runtime_job(p_worker_id text)
 returns setof public.bot_runtime_jobs
 language plpgsql
 security definer
-set search_path = public
+set search_path = pg_catalog, public
 as $$
 begin
   if p_worker_id is null or length(trim(p_worker_id)) < 8 or length(p_worker_id) > 128 then
@@ -47,7 +57,8 @@ begin
   insert into public.bot_runtime_workers(worker_id, status, last_heartbeat_at, capabilities)
   values (p_worker_id, 'online', now(), '{"queue":"lease-v1"}'::jsonb)
   on conflict (worker_id) do update
-    set status = 'online', last_heartbeat_at = now();
+    set status = 'online', last_heartbeat_at = now(),
+        capabilities = excluded.capabilities;
 
   return query
   with candidate as (
