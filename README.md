@@ -8,7 +8,8 @@ Painel de controle web para uma plataforma de hospedagem de bots Discord em dese
 - Upload de ZIP: armazenado em bucket privado; o conteúdo **ainda não é executado**.
 - Variáveis de ambiente: criptografadas no banco; ainda não são injetadas em processos.
 - Fila start/stop/restart e consulta de histórico de comandos/logs: implementadas.
-- Worker e executor isolado: **não implementados/conectados**.
+- Bootstrap do worker: criado em `worker/`; envia heartbeat e fica em `degraded` sem provedor.
+- Executor isolado: **não implementado/conectado**.
 - Logs de processos reais, status online confirmado e métricas reais de CPU/RAM: pendentes.
 
 ## Desenvolvimento
@@ -48,3 +49,8 @@ the sandbox executor is not deployed. Start/stop requests are queued, not run.
 
 ### Database migration
 The runtime control-plane schema is tracked in `supabase/migrations/20261201000000_runtime_control_plane.sql` for reproducible setup. The existing `testing` Supabase project was provisioned manually before this migration was committed; reconcile migration history before applying it to that already-provisioned database.
+
+### Worker bootstrap
+- Start locally with `npm run worker` after setting server-side `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`.
+- The current adapter is intentionally unconfigured: it reports a degraded heartbeat and does not claim jobs.
+- This is not a bot executor. Do not add direct user-code execution to the worker; integrate a separately isolated sandbox provider first.
