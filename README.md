@@ -1,25 +1,24 @@
 # NOCTURNE HOST
 
-Painel web de gerenciamento de bots Discord com API de controle separada do executor.
+Painel de controle web para uma futura plataforma de hospedagem de bots Discord.
 
-## Estado do projeto
-Esta é a primeira base funcional do painel e da API. O executor de bots ainda não está habilitado: não execute arquivos ZIP enviados por usuários diretamente no processo da API. A próxima etapa é adicionar um executor isolado, com limites de CPU, memória e armazenamento e validação de arquivos.
-
-## Requisitos
-- Node.js 20+
-- npm
+## Estado verificado
+- Interface web: implementada.
+- API de saúde: implementada.
+- Rotas de controle protegidas por chave: presentes, mas retornam indisponibilidade até a conexão do executor.
+- Executor de bots: **não implementado/conectado**.
+- Upload de ZIP, logs reais, banco de dados e métricas de recursos: ainda não habilitados.
 
 ## Desenvolvimento
+Node.js 20 ou superior:
 ```bash
 npm install
 npm run dev
 ```
-Abra http://localhost:3000.
+Acesse http://localhost:3000.
 
-## API
-- `GET /api/health`: estado do painel.
-- `GET /api/bots`: requer `Authorization: Bearer ADMIN_API_KEY`.
-- `POST /api/bots/:id/start|stop|restart`: requer chave e retorna 503 até o executor ser conectado.
+## Segurança antes de hospedar bots de terceiros
+Não execute ZIPs enviados por usuários dentro do processo web. O executor precisa isolar cada bot em sandbox/contêiner separado, com usuário sem privilégios, limites rígidos de CPU/RAM/disco/processos, rede controlada, timeout, validação contra ZIP Slip, autenticação multiusuário e armazenamento criptografado dos tokens. Não publique execução de código de terceiros até esses controles serem implementados e testados.
 
 ## Railway
-Implante o serviço web a partir deste repositório. Configure `ADMIN_API_KEY` como variável secreta no Railway. A API não executa ZIPs enviados e o deploy do painel não significa que os bots já estejam hospedados. Plano gratuito não garante disponibilidade contínua.
+O painel web e o executor são serviços diferentes. O deploy do painel não significa que bots estejam rodando. Configure segredos apenas nas variáveis do Railway; nunca faça commit de tokens ou chaves.
