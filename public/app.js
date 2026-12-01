@@ -79,7 +79,7 @@ async function createBot(event) {
   button.disabled = true;
   try {
     await api("/api/bots", { method: "POST", body: JSON.stringify({ name: document.querySelector("#newBotName").value.trim(), runtime: document.querySelector("#newBotRuntime").value }) });
-    form.reset(); await loadBots();
+    form.reset(); await loadBots(); await nocturneLoadApplications();
   } catch (error) { alert(error.message); } finally { button.disabled = false; }
 }
 async function loadBots() {
@@ -104,7 +104,7 @@ async function loadBots() {
         const info = document.createElement("div"), name = document.createElement("b"), meta = document.createElement("small"), status = document.createElement("span");
         name.textContent = bot.name; meta.textContent = (bot.runtime || "node") + " · " + (bot.status || "stopped");
         status.className = "route-state pending"; status.textContent = bot.status === "running" ? "ONLINE" : "PARADO";
-        info.append(name, meta); item.append(info, status); target.append(item);
+        info.append(name, meta); item.append(info, status); item.style.cursor = "pointer"; item.addEventListener("click", () => render("app:" + bot.id)); target.append(item);
       }
     }
   } catch (error) { const target = document.querySelector("#routeBotList") || document.querySelector("#botList"); if (target) target.textContent = error.message; }
@@ -234,3 +234,117 @@ else {
     else { loginScreen.hidden = false; document.querySelector("#sidebar").hidden = true; document.querySelector("#mainContent").hidden = true; }
   });
 }
+
+
+// NOCTURNE HOST — navigation and application workspace refresh
+const nocturneLegacyRender = render;
+const nocturneRoutes = {
+  databases:["Bancos de dados","DATA SERVICES","Crie e organize bancos de dados dos seus projetos.",[
+    ["Banco principal","Supabase · contas e aplicações","Conectado"],
+    ["Banco por aplicação","SQLite / PostgreSQL isolado","Planejado"]
+  ]],
+  domains:["Domínios","NETWORK","Gerencie domínios e endereços vinculados aos seus serviços.",[
+    ["Domínios personalizados","Vincule um domínio próprio a um serviço.","Aguardando publicação"],
+    ["Subdomínios NOCTURNE","Endereços gerenciados pela plataforma.","Aguardando motor"]
+  ]],
+  templates:["Templates","STARTER CATALOG","Comece projetos usando estruturas prontas.",[
+    ["Discord.js","Bot Discord com Node.js","Modelo de projeto"],
+    [" discord.py","Bot Discord com Python","Modelo de projeto"],
+    ["API Node.js","Servidor HTTP com Node.js","Modelo de projeto"]
+  ]],
+  builds:["Monitor de builds","BUILD PIPELINE","Acompanhe instalação, compilação e publicação dos projetos.",[]],
+  snapshots:["Snapshots","RESTORE POINTS","Pontos de restauração dos arquivos das aplicações.",[]],
+  logs:["Logs","LIVE CONSOLE","Consulte as saídas e os erros dos processos.",[]],
+  api:["Chaves de API","DEVELOPER ACCESS","Gerencie credenciais para integrações externas e automações.",[]],
+  variables:["Variáveis globais","ENVIRONMENT","Organize configurações compartilhadas entre aplicações.",[]],
+  projects:["Projetos","PROJECT WORKSPACE","Agrupe aplicações e organize ambientes de desenvolvimento.",[]],
+  github:["Integração Git","SOURCE CONTROL","Conecte repositórios para preparar deploys por atualização de código.",[]],
+  webhooks:["Webhooks","EVENT DELIVERY","Configure notificações para eventos da plataforma.",[]],
+  team:["Equipe e permissões","ACCESS CONTROL","Gerencie colaboradores e permissões por aplicação.",[]],
+  billing:["Plano e uso","SUBSCRIPTION","Consulte os limites e o consumo do seu ambiente.",[]],
+  activity:["Atividade","AUDIT TRAIL","Histórico de alterações e eventos da sua conta.",[]],
+  resources:["Recursos","RUNTIME METRICS","Acompanhe CPU, memória, armazenamento e rede.",[]],
+  deployments:["Implantações","RELEASE HISTORY","Histórico de versões e publicação das aplicações.",[]],
+  settings:["Configurações","PREFERENCES","Preferências da conta e segurança de acesso.",[]],
+  docs:["Documentação","NOCTURNE GUIDE","Guias de uso, configuração e integração da plataforma.",[]]
+};
+function nocturneEsc(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function nocturnePageShell(title,kicker,description,body){
+  return '<div class="route-heading"><div><div class="section-eyebrow">'+kicker+'</div><h1>'+title+'</h1><p>'+description+'</p></div><span class="route-account">☾ NOCTURNE HOST</span></div>'+body;
+}
+function nocturneInfoCard(title,desc,status="EM CONFIGURAÇÃO"){
+ return '<article class="nocturne-feature-card"><div class="nocturne-feature-top"><span class="nocturne-feature-mark">✦</span><span class="nocturne-state">'+status+'</span></div><h2>'+title+'</h2><p>'+desc+'</p></article>';
+}
+function nocturneGenericPage(route){
+ const p=nocturneRoutes[route]||nocturneRoutes.docs;
+ let cards=p[2].length?p[2].map(x=>nocturneInfoCard(x[0],x[1],x[2])).join(""):nocturneInfoCard("Serviço ainda não conectado","A estrutura desta área está preparada no painel. A integração com o motor e o banco será ativada antes de disponibilizar ações reais.","AGUARDANDO BACKEND");
+ let extra="";
+ if(route==="logs") extra='<div class="nocturne-console"><div class="console-head"><span>TERMINAL</span><span>SEM PROCESSO ATIVO</span></div><pre>NOCTURNE HOST · CONSOLE\nAguardando o worker de execução para receber logs reais.\nNenhuma saída foi simulada.</pre></div>';
+ if(route==="builds") extra='<div class="nocturne-table-wrap"><table class="nocturne-table"><thead><tr><th>APLICAÇÃO</th><th>VERSÃO</th><th>STATUS</th><th>INICIADO EM</th></tr></thead><tbody><tr><td colspan="4">Nenhum build registrado. O pipeline será conectado ao executor.</td></tr></tbody></table></div>';
+ if(route==="snapshots") extra='<div class="nocturne-table-wrap"><table class="nocturne-table"><thead><tr><th>NOME</th><th>APLICAÇÃO</th><th>CRIADO EM</th><th>AÇÕES</th></tr></thead><tbody><tr><td colspan="4">Nenhum snapshot disponível.</td></tr></tbody></table></div>';
+ if(route==="activity") extra='<div class="nocturne-table-wrap"><table class="nocturne-table"><thead><tr><th>EVENTO</th><th>RECURSO</th><th>DATA</th><th>RESULTADO</th></tr></thead><tbody><tr><td>Login Discord</td><td>Conta</td><td>Última sessão</td><td><span class="nocturne-state">REGISTRADO</span></td></tr><tr><td colspan="4">Os demais eventos aparecerão aqui quando a auditoria estiver conectada.</td></tr></tbody></table></div>';
+ if(route==="api") extra='<div class="nocturne-inline-note">Por segurança, as chaves só serão exibidas uma vez quando o serviço de credenciais estiver implementado. Não cole tokens nesta tela ainda.</div>';
+ if(route==="variables") extra='<div class="nocturne-inline-note">Valores secretos serão armazenados de forma protegida. O cofre ainda não está ativo; não insira tokens de bots nesta versão.</div>';
+ if(route==="billing") extra='<div class="nocturne-inline-note">Nenhum plano pago foi ativado. Os limites só serão exibidos quando forem definidos e conectados ao motor.</div>';
+ return nocturnePageShell(p[0],p[1],p[2],'<div class="nocturne-feature-grid">'+cards+'</div>'+extra);
+}
+async function nocturneLoadApplications(){
+ const target=document.querySelector("#routeBotList");
+ if(!target)return;
+ target.innerHTML='<p class="muted-empty">Carregando aplicações…</p>';
+ try{
+  const {bots=[]}=await api("/api/bots");
+  target.replaceChildren();
+  if(!bots.length){const p=document.createElement("p");p.className="muted-empty";p.textContent="Nenhuma aplicação cadastrada. Crie seu primeiro projeto.";target.append(p);return;}
+  bots.forEach(bot=>{
+   const item=document.createElement("button");item.type="button";item.className="nocturne-app-row";
+   const mark=document.createElement("span");mark.className="nocturne-app-mark";mark.textContent=(bot.name||"N").slice(0,1).toUpperCase();
+   const info=document.createElement("span");info.className="nocturne-app-info";
+   const name=document.createElement("b");name.textContent=bot.name;
+   const meta=document.createElement("small");meta.textContent=(bot.runtime||"node").toUpperCase()+" · ID "+String(bot.id).slice(0,8);
+   info.append(name,meta);
+   const state=document.createElement("span");state.className="nocturne-state";state.textContent=(bot.status||"stopped").toUpperCase();
+   const arrow=document.createElement("span");arrow.className="nocturne-app-arrow";arrow.textContent="→";
+   item.append(mark,info,state,arrow);item.addEventListener("click",()=>render("app:"+bot.id));target.append(item);
+  });
+ }catch(error){target.textContent="Falha ao carregar: "+error.message;}
+}
+async function nocturneAppDetail(id,tab="overview"){
+ let bots=[];try{({bots=[]}=await api("/api/bots"));}catch{}
+ const bot=bots.find(x=>String(x.id)===String(id));
+ if(!bot){render("applications");return;}
+ const tabs=[["overview","Visão geral"],["logs","Logs"],["commit","Commit"],["metrics","Métricas"],["backups","Backups"],["activity","Atividade"],["variables","Variáveis"],["files","Arquivos"],["settings","Configurações"]];
+ const tabLinks=tabs.map(([key,label])=>'<button class="nocturne-tab '+(tab===key?"active":"")+'" data-app-tab="'+key+'">'+label+'</button>').join("");
+ let content="";
+ if(tab==="overview") content='<div class="nocturne-feature-grid">'+nocturneInfoCard("Status da aplicação","Estado atual: "+(bot.status||"stopped").toUpperCase(),bot.status==="running"?"ONLINE":"OFFLINE")+nocturneInfoCard("Runtime",(bot.runtime||"node").toUpperCase(),"CONFIGURADO")+nocturneInfoCard("Controles","Iniciar, parar e reiniciar ficarão disponíveis após a conexão do worker.","MOTOR PENDENTE")+'</div><div class="nocturne-inline-note">O cadastro do bot está salvo. A execução de código ainda não foi ativada.</div>';
+ else if(tab==="logs") content='<div class="nocturne-console"><div class="console-head"><span>LOGS · '+nocturneEsc(bot.name)+'</span><span>AGUARDANDO WORKER</span></div><pre>Não há processo em execução para gerar logs.</pre></div>';
+ else if(tab==="metrics") content='<div class="nocturne-feature-grid">'+nocturneInfoCard("CPU","Sem leitura de uso real.","SEM DADOS")+nocturneInfoCard("Memória RAM","Sem leitura de memória do processo.","SEM DADOS")+nocturneInfoCard("Rede e uptime","Métricas disponíveis após inicialização do worker.","SEM DADOS")+'</div>';
+ else if(tab==="variables") content='<div class="nocturne-inline-note">O cofre de variáveis por aplicação ainda não foi implementado. Não armazene tokens nesta tela.</div>';
+ else if(tab==="files") content='<div class="nocturne-inline-note">Envie pacotes ZIP pela área Arquivos. A navegação e edição de arquivos dentro do container será habilitada com o worker isolado.</div><button class="nocturne-action" id="goStorage">Abrir arquivos enviados</button>';
+ else if(tab==="backups") content='<div class="nocturne-inline-note">Nenhum backup foi criado. O recurso será ativado quando o armazenamento e o worker estiverem conectados.</div>';
+ else if(tab==="commit") content='<div class="nocturne-inline-note">Commit de código será conectado ao fluxo de upload e ao deploy. Nenhum commit fictício será exibido.</div>';
+ else if(tab==="activity") content='<div class="nocturne-inline-note">O histórico individual da aplicação será exibido quando a auditoria estiver conectada.</div>';
+ else content='<div class="nocturne-feature-grid">'+nocturneInfoCard("Identificação", "Nome: "+nocturneEsc(bot.name),"SALVO")+nocturneInfoCard("Runtime",nocturneEsc(bot.runtime||"node"),"SALVO")+nocturneInfoCard("Zona de risco","Excluir aplicação exigirá confirmação explícita.","PROTEGIDO")+'</div>';
+ routeView.innerHTML=nocturnePageShell(nocturneEsc(bot.name),"APPLICATION WORKSPACE","Gerencie os detalhes e recursos desta aplicação.",'<div class="nocturne-app-toolbar"><span class="nocturne-state">'+nocturneEsc(bot.status||"stopped").toUpperCase()+'</span><div class="nocturne-app-controls"><button disabled title="Worker ainda não conectado">▶ Iniciar</button><button disabled title="Worker ainda não conectado">↻ Reiniciar</button><button disabled title="Worker ainda não conectado">■ Parar</button></div></div><div class="nocturne-tabs">'+tabLinks+'</div><section class="nocturne-tab-content">'+content+'</section>');
+ routeView.querySelectorAll("[data-app-tab]").forEach(btn=>btn.addEventListener("click",()=>render("app:"+id+":"+btn.dataset.appTab)));
+ routeView.querySelector("#goStorage")?.addEventListener("click",()=>render("storage"));
+ crumbTitle.textContent=bot.name;
+}
+render = function(route){
+ if(route==="overview"){nocturneLegacyRender("overview");return;}
+ if(route.startsWith("app:")){const [,id,tab="overview"]=route.split(":");overviewView.hidden=true;routeView.hidden=false;nocturneAppDetail(id,tab);navLinks.forEach(l=>l.classList.remove("active"));history.replaceState(null,"","#"+route);closeDrawer();return;}
+ if(route==="applications"){
+  overviewView.hidden=true;routeView.hidden=false;crumbTitle.textContent="Aplicações";
+  routeView.innerHTML=nocturnePageShell("Aplicações","APPLICATION MANAGER","Cadastre, organize e abra o painel individual de cada bot.",'<div class="nocturne-route-layout"><section class="route-card"><span class="section-eyebrow">NOVO PROJETO</span><h2>Adicionar aplicação</h2><p>Cadastre o projeto para preparar o envio do código.</p><form id="newBotForm" class="new-bot-form"><label>Nome da aplicação<input id="newBotName" maxlength="80" placeholder="Meu bot Discord" required></label><label>Runtime<select id="newBotRuntime"><option value="node">Node.js</option><option value="python">Python</option></select></label><button type="submit">＋ Criar aplicação</button></form></section><section class="route-card"><div class="route-card-head"><div><span class="section-eyebrow">SEUS PROJETOS</span><h2>Aplicações cadastradas</h2></div><button id="refreshBots" class="small-action">Atualizar</button></div><div id="routeBotList" class="nocturne-app-list"></div></section></div>');
+  document.querySelector("#newBotForm")?.addEventListener("submit",createBot);document.querySelector("#refreshBots")?.addEventListener("click",nocturneLoadApplications);nocturneLoadApplications();
+ }else if(route==="storage"){
+  const page=pages.storage;overviewView.hidden=true;routeView.hidden=false;crumbTitle.textContent="Arquivos";routeView.innerHTML=nocturnePageShell("Arquivos","ARTIFACT STORAGE",page[2],page[3]);document.querySelector("#zipUploadForm")?.addEventListener("submit",uploadBotZip);document.querySelector("#refreshArtifacts")?.addEventListener("click",loadArtifacts);loadStoragePage();
+ }else if(route==="settings"){
+  const p=nocturneRoutes.settings;overviewView.hidden=true;routeView.hidden=false;crumbTitle.textContent=p[0];routeView.innerHTML=nocturnePageShell(p[0],p[1],p[2],'<section class="route-card settings-card"><div><span class="section-eyebrow">CONTA DISCORD</span><h2 id="settingsIdentity">Conta conectada</h2><p>Autenticação oficial pelo Discord.</p></div><button id="settingsLogout" class="danger-action">Sair da conta</button></section>');const identity=session?.user?.user_metadata?.global_name||session?.user?.user_metadata?.username||"Discord conectado";document.querySelector("#settingsIdentity").textContent=identity;document.querySelector("#settingsLogout")?.addEventListener("click",signOut);
+ }else{
+  overviewView.hidden=true;routeView.hidden=false;const p=nocturneRoutes[route]||nocturneRoutes.docs;crumbTitle.textContent=p[0];routeView.innerHTML=nocturneGenericPage(route);
+ }
+ navLinks.forEach(link=>link.classList.toggle("active",link.getAttribute("href")==="#"+route));history.replaceState(null,"","#"+route);closeDrawer();
+};
+
+document.querySelector("#addBtn")?.addEventListener("click",()=>render("applications"));
