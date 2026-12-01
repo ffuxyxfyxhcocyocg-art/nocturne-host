@@ -1,6 +1,7 @@
 import express from "express";
 import helmet from "helmet";
 import path from "node:path";
+import { createCipheriv, randomBytes } from "node:crypto";
 import { fileURLToPath } from "node:url";
 
 const app = express();
@@ -8,6 +9,7 @@ const root = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT || 8080);
 const SUPABASE_URL = (process.env.SUPABASE_URL || "").replace(/\/$/, "");
 const SUPABASE_KEY = process.env.SUPABASE_PUBLISHABLE_KEY || "";
+const ENV_ENCRYPTION_KEY = process.env.NOCTURNE_ENV_ENCRYPTION_KEY || "";
 
 app.use(helmet({ contentSecurityPolicy: false }));
 app.use(express.json({ limit: "1mb" }));
@@ -165,6 +167,62 @@ app.patch("/api/bots/:id", async (req, res) => {
   } catch {
     return res.status(502).json({ error: "Falha ao atualizar a aplicação." });
   }
+});
+
+
+function encryptEnvValue(value) {
+  if (!/^[a-f0-9]{64}$/i.test(ENV_ENCRYPTION_KEY)) throw new Error("Cofre de variáveis não configurado.");
+  const iv = randomBytes(12);
+  const cipher = createCipheriv("aes-256-gcm", Buffer.from(ENV_ENCRYPTION_KEY, "hex"), iv);
+  const ciphertext = Buffer.concat([cipher.update(value, "utf8"), cipher.final()]);
+  return { ciphertext: ciphertext.toString("base64"), iv: iv.toString("base64"), auth_tag: cipher.getAuthTag().toString("base64") };
+}
+async function ownedBot(req, res, session) {
+  const id = String(req.params.id || "");
+  if (!/^[0-9a-f-]{36}$/i.test(id)) { res.status(400).json({ error: "ID de aplicação inválido." }); return null; }
+  const result = await supabase("/rest/v1/bot_apps?select=id&id=eq." + encodeURIComponent(id) + "&owner_id=eq." + encodeURIComponent(session.user.id), { token: session.token });
+  if (!result.ok || !result.data?.length) { res.status(404).json({ error: "Aplicação não encontrada na sua conta." }); return null; }
+  return id;
+}
+app.get("/api/bots/:id/env", async (req, res) => {
+  if (!configured(res)) return;
+  try {
+    const session = await currentUser(req, res); if (!session) return;
+    const id = await ownedBot(req, res, session); if (!id) return;
+    const result = await supabase("/rest/v1/bot_environment_variables?select=id,name,created_at&bot_id=eq." + encodeURIComponent(id) + "&owner_id=eq." + encodeURIComponent(session.user.id) + "&order=name.asc", { token: session.token });
+    return res.status(result.status).json(result.ok ? { variables: result.data || [] } : { error: "Não foi possível carregar as variáveis." });
+  } catch { return res.status(502).json({ error: "Falha ao carregar as variáveis." }); }
+});
+app.post("/api/bots/:id/env", async (req, res) => {
+  if (!configured(res)) return;
+  try {
+    const session = await currentUser(req, res); if (!session) return;
+    const id = await ownedBot(req, res, session); if (!id) return;
+    const name = typeof req.body?.name === "string" ? req.body.name.trim().toUpperCase() : "";
+    const value = typeof req.body?.value === "string" ? req.body.value : "";
+    if (!/^[A-Z_][A-Z0-9_]{0,63}$/.test(name)) return res.status(400).json({ error: "Nome inválido. Use letras, números e _; comece com letra ou _." });
+    if (!value || value.length > 16384) return res.status(400).json({ error: "Informe um valor de até 16 KB." });
+    let encrypted; try { encrypted = encryptEnvValue(value); } catch { return res.status(503).json({ error: "Cofre indisponível: chave de criptografia ausente ou inválida." }); }
+    const result = await supabase("/rest/v1/bot_environment_variables?on_conflict=bot_id,name", {
+      method: "POST", token: session.token,
+      body: { owner_id: session.user.id, bot_id: id, name, ...encrypted, updated_at: new Date().toISOString() },
+      prefer: "resolution=merge-duplicates,return=minimal"
+    });
+    if (!result.ok) return res.status(result.status).json({ error: "Não foi possível salvar a variável." });
+    return res.status(201).json({ saved: true, name, note: "Valor criptografado. O worker ainda não está conectado para injetá-lo no processo." });
+  } catch { return res.status(502).json({ error: "Falha ao salvar a variável." }); }
+});
+app.delete("/api/bots/:id/env/:name", async (req, res) => {
+  if (!configured(res)) return;
+  try {
+    const session = await currentUser(req, res); if (!session) return;
+    const id = await ownedBot(req, res, session); if (!id) return;
+    const name = String(req.params.name || "").toUpperCase();
+    if (!/^[A-Z_][A-Z0-9_]{0,63}$/.test(name)) return res.status(400).json({ error: "Nome de variável inválido." });
+    const result = await supabase("/rest/v1/bot_environment_variables?bot_id=eq." + encodeURIComponent(id) + "&owner_id=eq." + encodeURIComponent(session.user.id) + "&name=eq." + encodeURIComponent(name), { method: "DELETE", token: session.token, prefer: "return=minimal" });
+    if (!result.ok) return res.status(result.status).json({ error: "Não foi possível excluir a variável." });
+    return res.json({ deleted: true });
+  } catch { return res.status(502).json({ error: "Falha ao excluir a variável." }); }
 });
 
 app.delete("/api/bots/:id", async (req, res) => {
