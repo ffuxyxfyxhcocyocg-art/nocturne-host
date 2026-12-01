@@ -1,0 +1,24 @@
+name: NOCTURNE checks
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, feat/runtime-control-plane]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm install --package-lock-only --ignore-scripts
+      - run: npm ci --ignore-scripts
+      - run: node --check server.js
+      - run: node --check mcp/server.js
+      - run: node --check worker/index.js
+      - run: node --check worker/provider.js
+      - run: npm run test:worker
