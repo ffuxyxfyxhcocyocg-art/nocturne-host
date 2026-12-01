@@ -262,7 +262,7 @@ app.post("/api/keys", async (req, res) => {
     const session = await currentUser(req, res); if (!session) return;
     const label = typeof req.body?.label === "string" ? req.body.label.trim().slice(0, 60) : "Integração IA";
     const key = "nct_live_" + randomBytes(32).toString("base64url");
-    const scopes = Array.isArray(req.body?.scopes) ? [...new Set(req.body.scopes)].filter(s => API_KEY_SCOPES.includes(s)) : ["bots:read", "bots:write", "runtime:control"];
+    const scopes = Array.isArray(req.body?.scopes) ? [...new Set(req.body.scopes)].filter(s => API_KEY_SCOPES.includes(s)) : ["bots:read", "bots:write", "runtime:control", "files:read", "files:write"];
     if (!scopes.includes("bots:read")) scopes.unshift("bots:read");
     const result = await supabase("/rest/v1/api_credentials?select=id,label,key_prefix,scopes,created_at", {
       method: "POST", token: session.token,
