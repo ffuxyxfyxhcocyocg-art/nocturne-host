@@ -31,6 +31,9 @@ export function validateSandboxAdapter(adapter) {
   if (adapter.networkPolicyVerified !== true) {
     throw new Error("Sandbox adapter has not attested to network egress controls.");
   }
+  if (typeof adapter.providerName !== "string" || !/^[a-z0-9_-]{1,32}$/i.test(adapter.providerName)) {
+    throw new Error("Sandbox adapter must provide a valid providerName (1-32 characters).");
+  }
   return adapter;
 }
 
