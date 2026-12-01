@@ -1465,39 +1465,6 @@
     }
 
     // =========================================================================
-    // VIEW 6: VPS
-    // =========================================================================
-    function renderVPS() {
-      const badges = ['IPv4 e IPv6 inclusos', 'Tráfego ilimitado', 'Linux com root', 'Servidor pronto em 30 segundos', 'Processadores Ryzen 9 NVMe'];
-      return `
-        <div class="space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div class="relative flex-1 min-w-[220px] max-w-md">
-              <svg class="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#9b95b8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-              <input type="text" placeholder="Buscar VPS por hostname ou IP..." class="w-full rounded-xl border border-[#262140] bg-[#110f1d] py-2 pl-8 pr-3 text-xs text-white placeholder-[#9b95b8] focus:outline-none" />
-            </div>
-            <button onclick="openPlansModal()" class="noc-gradient-btn inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold text-white">
-              <span>+ Provisionar VPS</span>
-            </button>
-          </div>
-
-          <div class="noc-glass flex flex-col items-center justify-center rounded-2xl px-6 py-16 text-center">
-            <div class="flex h-12 w-12 items-center justify-center rounded-2xl border border-purple-400/25 bg-purple-500/15 text-purple-300">
-              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><line x1="6" y1="6.5" x2="6.01" y2="6.5"/><line x1="6" y1="17.5" x2="6.01" y2="17.5"/></svg>
-            </div>
-            <h3 class="mt-4 text-base font-bold text-[#f5f3ff]">Crie sua primeira máquina virtual Nocturne</h3>
-            <p class="mt-1.5 max-w-xl text-xs leading-relaxed text-[#9b95b8]">
-              Servidor Linux ou Windows dedicado com acesso root total. Instale e execute qualquer stack com baixa latência e proteção DDoS integrada.
-            </p>
-            <div class="mt-5 flex flex-wrap justify-center gap-2 max-w-xl">
-              ${badges.map(b => `<span class="rounded-xl border border-purple-400/20 bg-[#181529] px-2.5 py-1 text-[11px] font-medium text-[#e9d5ff]">${escapeHtml(b)}</span>`).join('')}
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    // =========================================================================
     // VIEW 7: DOMÍNIOS
     // =========================================================================
     function renderDominios() {
