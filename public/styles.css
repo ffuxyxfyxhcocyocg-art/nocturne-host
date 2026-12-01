@@ -151,3 +151,105 @@ footer{font-size:8px;color:#8095ac}
 .app-danger-zone .danger-action{margin-top:12px;cursor:pointer}
 .app-danger-zone .danger-action:disabled{opacity:.6}
 @media(max-width:650px){.app-settings-form{grid-template-columns:1fr}.app-settings-form button{width:100%}}
+
+
+/* NOCTURNE HOST — unified violet control center */
+:root{
+ --bg:#090810;--side:#100d19;--panel:#151222;--line:#302642;
+ --blue:#a78bfa;--green:#b39aff;--nocturne-accent:#a78bfa;
+ --nocturne-accent-soft:#211936;--nocturne-line:#302642;
+}
+html{background:#090810}
+body{background:radial-gradient(ellipse at 72% -15%,#24163d55,transparent 42%),#090810;color:#f5f0ff}
+.sidebar{background:linear-gradient(180deg,#120e1d 0%,#0d0b15 100%);border-right:1px solid #302642}
+.brand-icon{background:linear-gradient(145deg,#39275d,#201833);border-color:#59417e;color:#d5c4ff;box-shadow:0 5px 25px #8d65d522}
+.brand b{color:#f5efff}
+.brand small{color:#a89bbd}
+.workspace{background:linear-gradient(115deg,#211832,#171222);border-color:#3a2c50}
+.workspace-avatar{background:linear-gradient(145deg,#6745a0,#382653);color:#f0e6ff}
+.menu-search{background:#0c0a13;border-color:#332744}
+.nav-section-title{color:#a99aba}
+.nav-link{color:#c8bfd5}
+.nav-link:hover{background:#211832;border-color:#38294f;color:#fff}
+.nav-link.active{background:linear-gradient(90deg,#302044,#21172f);border-color:#4c376b;box-shadow:inset 3px 0 #b69aff;color:#fff}
+.nav-link.active .nav-icon{background:#493365;color:#e2d5ff}
+.nav-icon{background:#1b1625;color:#a99cba}
+.sidebar-bottom{background:#120e1b;border-color:#302642}
+.health-wave{color:#b69aff}
+main{background:transparent}
+.topbar{border-color:#2a2037}
+.top-crumb{color:#a99db9}
+.top-crumb i{color:#68577e}
+.top-crumb b{color:#f0eaff}
+.crumb-icon{background:#281b3a;color:#d0baff}
+.status-pill{border-color:#44345b;background:#171222;color:#d7c9ee}
+.status-pill i{background:#b69aff}
+.avatar{background:#302044;color:#e0d2ff}
+.welcome-card{
+ border-color:#4a3764;
+ background:radial-gradient(ellipse at 83% 48%,#8b5cf633 0,transparent 38%),linear-gradient(115deg,#251938,#15101f 68%,#100d18);
+ box-shadow:0 16px 45px #0003;
+}
+.welcome-eyebrow,.section-eyebrow{color:#c2a9ff}
+.welcome-card h1 em{color:#c7b0ff}
+.welcome-moon{color:#d6c4ff}
+.welcome-card p{color:#c2b7d2}
+.welcome-actions .primary{background:linear-gradient(135deg,#9b76ed,#6946a8);box-shadow:0 6px 20px #9b76ed33;color:white}
+.welcome-actions .secondary{background:#21172f;border-color:#4b3765;color:#e8dcff}
+.welcome-core{background:linear-gradient(145deg,#6545a0,#2b1d42);border-color:#b59aff;color:#eee4ff;box-shadow:0 0 45px #9b76ed55}
+.welcome-ring{border-color:#c3a9ff55}
+.spark{color:#d3c1ff}
+.usage-card,.stat-card,.panel,.overview-card,.route-card,.nocturne-feature-card{
+ border-color:#342744;
+ background:linear-gradient(145deg,#191426,#110e19);
+}
+.usage-icon,.stat-icon.blue,.card-symbol{background:#302044;color:#d2bdff}
+.plan-chip{border-color:#574273;background:#241a34;color:#d6c3ff}
+.usage-state{background:#2c213b;border-color:#5a4276;color:#d8c5ff}
+.usage-track{background:#30263e}
+.usage-track span{background:linear-gradient(90deg,#8b5cf6,#c4a7ff)}
+.legend-blue{background:#a78bfa}
+.legend-purple{background:#d0b5ff}
+.stat-icon.green{background:#2c213b;color:#c3a7ff}
+.stat-icon.violet{background:#352447;color:#d8c4ff}
+.stat-card>a,.subtle-link,.text-link{color:#c5adff}
+.panel button,.new-bot-form button,.small-action,.zip-upload-form button{
+ background:linear-gradient(135deg,#8f68df,#62439e);border-color:#9b79e8;color:#fff;
+}
+.empty-symbol,.route-symbol,.nocturne-feature-mark{background:#302044;color:#d4c0ff}
+.tag{background:#2a2038;border-color:#5b4772;color:#d9c7ff}
+.live-dot,.service-ok{background:#b69aff;box-shadow:0 0 12px #a78bfa66}
+.service-wait{background:#c3a0ff}
+.activity-icon{background:#302044;color:#d4c0ff}
+footer{color:#8e829f}
+.route-heading{border-color:#302642}
+.route-heading h1{color:#f4edff}
+.route-heading p,.route-card p{color:#afa3c0}
+.route-account{color:#d1bdff;border-color:#4b3962;background:#21172f}
+.nocturne-app-row,.bot-item{background:#171222;border-color:#382b4b;color:#f2ebff}
+.nocturne-app-row:hover{background:#241a35;border-color:#8d6dcc}
+.nocturne-app-mark{background:linear-gradient(145deg,#6745a0,#302044);color:#f0e6ff}
+.nocturne-state,.route-state.pending{color:#ddcaff;background:#302044;border-color:#5a4276}
+.nocturne-tabs{border-color:#382b4b}
+.nocturne-tab{color:#a99bbd}
+.nocturne-tab.active{color:#e1d3ff;border-bottom-color:#b69aff}
+.nocturne-app-toolbar{background:#171222;border-color:#382b4b}
+.nocturne-app-controls button,.nocturne-action{background:#241a35;border-color:#4b3962;color:#d4c4eb}
+.nocturne-console{background:#0b0911;border-color:#382b4b}
+.console-head{background:#1b1428;border-color:#382b4b;color:#d4c0ff}
+.nocturne-console pre{color:#d2c4e8}
+.nocturne-table-wrap{background:#151020;border-color:#382b4b}
+.nocturne-table th{background:#21172f;color:#c0addd}
+.nocturne-table td{border-color:#302642;color:#d0c4df}
+.app-settings-form input,.app-settings-form select,.new-bot-form input,.new-bot-form select,.zip-upload-form input,.zip-upload-form select{
+ background:#0e0b16;border-color:#443454;color:#f5efff;
+}
+.nocturne-save{background:linear-gradient(135deg,#8f68df,#62439e);border-color:#9b79e8}
+.app-danger-zone{background:linear-gradient(145deg,#24151f,#17101a);border-color:#67394f}
+.upload-status{background:#171222;border-color:#403052;color:#c2b5d2}
+@media(max-width:760px){
+ main{padding-left:14px;padding-right:14px}
+ .welcome-card{background:radial-gradient(ellipse at 85% 30%,#8b5cf633,transparent 35%),linear-gradient(115deg,#251938,#15101f 75%)}
+ .sidebar{background:linear-gradient(180deg,#120e1d 0%,#0d0b15 100%)}
+}
+@media(max-width:390px){main{padding-left:10px;padding-right:10px}}
