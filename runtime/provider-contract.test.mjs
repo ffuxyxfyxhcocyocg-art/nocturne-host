@@ -27,6 +27,7 @@ test("accepts only adapters with isolation and network policy attestations", () 
   const adapter = Object.assign(completeAdapter(), {
     isolationVerified: true,
     networkPolicyVerified: true,
+    providerName: "test-provider",
   });
   assert.equal(validateSandboxAdapter(adapter), adapter);
 });
