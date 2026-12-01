@@ -8,8 +8,7 @@
     "dev": "node --watch server.js",
     "worker": "node worker/index.js",
     "mcp": "node mcp/server.js",
-    "test:worker": "node --test worker/*.test.js",
-    "test:mcp": "node --test mcp/*.test.js"
+    "test:worker": "node --test worker/*.test.js"
   },
   "engines": {
     "node": ">=20"
