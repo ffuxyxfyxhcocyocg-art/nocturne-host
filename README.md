@@ -41,3 +41,6 @@ heartbeats.
 
 **Current state:** the queue and worker lease/heartbeat primitives are present;
 the sandbox executor is not deployed. Start/stop requests are queued, not run.
+
+### Database migration
+The runtime control-plane schema is tracked in `supabase/migrations/20261201000000_runtime_control_plane.sql` for reproducible setup. The existing `testing` Supabase project was provisioned manually before this migration was committed; reconcile migration history before applying it to that already-provisioned database.
