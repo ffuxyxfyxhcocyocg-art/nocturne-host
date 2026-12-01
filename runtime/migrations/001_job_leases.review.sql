@@ -6,7 +6,7 @@ alter table public.bot_runtime_jobs
   add column if not exists attempts integer not null default 0,
   add column if not exists max_attempts integer not null default 3;
 
-do $
+do $migration$
 begin
   if not exists (
     select 1 from pg_constraint
@@ -18,7 +18,7 @@ begin
       check (attempts >= 0 and max_attempts between 1 and 10);
   end if;
 end;
-$;
+$migration$;
 
 create index if not exists bot_runtime_jobs_claim_idx
   on public.bot_runtime_jobs (status, requested_at)
