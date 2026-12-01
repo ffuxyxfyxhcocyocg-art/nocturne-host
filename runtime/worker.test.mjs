@@ -18,6 +18,7 @@ test("claims, provisions, starts, and completes one job", async () => {
     async failJob(_job, _worker, error) { throw error; },
   };
   const adapter = {
+    providerName: "fake-test",
     isolationVerified: true,
     networkPolicyVerified: true,
     async create({ files }) { calls.push(["upload", Object.keys(files)]); return { sandboxId: "sb-1" }; },
