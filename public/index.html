@@ -570,6 +570,9 @@
       templatesCategory: 'Todas as categorias',
       apiKey: '',
       apiKeyVisible: false,
+      apiAccessToken: sessionStorage.getItem('nocturne_access_token') || '',
+      apiKeys: [],
+      apiKeysLoaded: false,
       globalVars: [
         { key: '', value: '' }
       ],
@@ -1511,56 +1514,118 @@
     // VIEW 13: CHAVES DE API
     // =========================================================================
     function renderChavesAPI() {
-      const masked = '••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••';
+      if (state.apiAccessToken && !state.apiKeysLoaded) loadApiKeys();
+      if (!state.apiAccessToken) {
+        return `
+          <div class="max-w-3xl space-y-5">
+            <div><h1 class="text-lg font-bold text-white">Nocturne API</h1><p class="mt-1 text-xs text-[#9b95b8]">Entre na sua conta para criar e administrar suas chaves de integração.</p></div>
+            <div class="noc-glass rounded-2xl p-5 space-y-3">
+              <label class="block text-xs text-[#c8c1df]">E-mail</label>
+              <input id="apiLoginEmail" type="email" autocomplete="email" placeholder="seu@email.com" class="w-full rounded-xl border border-[#262140] bg-[#0a0912] px-3 py-3 text-sm text-white outline-none focus:border-red-400">
+              <label class="block text-xs text-[#c8c1df]">Senha</label>
+              <input id="apiLoginPassword" type="password" autocomplete="current-password" placeholder="Sua senha" class="w-full rounded-xl border border-[#262140] bg-[#0a0912] px-3 py-3 text-sm text-white outline-none focus:border-red-400">
+              <button onclick="loginApiKeyPanel()" class="noc-gradient-btn w-full rounded-xl px-4 py-3 text-sm font-bold text-white">Entrar para configurar API</button>
+              <p class="text-[11px] text-[#9b95b8]">A autenticação é feita pelo Supabase da NOCTURNE. Sua senha não é salva no painel.</p>
+            </div>
+          </div>`;
+      }
+      const masked = '••••••••••••••••••••••••••••••••••••••••';
+      const rows = state.apiKeys.map(k => `
+        <div class="flex flex-col gap-2 rounded-xl border border-[#262140] bg-[#0a0912] p-3 sm:flex-row sm:items-center sm:justify-between">
+          <div class="min-w-0"><div class="text-sm font-semibold text-white">${escapeHtml(k.label || 'Integração')}</div><div class="mt-1 font-mono text-[11px] text-red-300">${escapeHtml(k.key_prefix)}••••••••</div><div class="mt-1 text-[10px] text-[#9b95b8]">Permissões: ${escapeHtml((k.scopes || []).join(', '))} · ${k.revoked_at ? 'Revogada' : 'Ativa'}</div></div>
+          ${k.revoked_at ? '<span class="text-xs text-[#9b95b8]">Revogada</span>' : `<button onclick="revokeApiKey('${k.id}')" class="rounded-lg border border-rose-500/30 px-3 py-2 text-xs text-rose-300">Revogar</button>`}
+        </div>`).join('');
       return `
         <div class="max-w-3xl space-y-5">
-          <div>
-            <h1 class="text-lg font-bold text-[#f5f3ff]">Nocturne API Key</h1>
-            <p class="mt-1 text-xs leading-relaxed text-[#9b95b8]">
-              Use sua API Key para autenticar requisições à API REST v2 da Nocturne Cloud. Mantenha-a em segredo — qualquer pessoa com acesso a ela pode gerenciar seus containers.
-            </p>
+          <div class="flex flex-wrap items-center justify-between gap-2"><div><h1 class="text-lg font-bold text-white">Nocturne API</h1><p class="mt-1 text-xs text-[#9b95b8]">Crie uma chave para conectar IAs e ferramentas compatíveis. A chave completa aparece apenas uma vez.</p></div><button onclick="logoutApiKeyPanel()" class="rounded-xl border border-[#262140] px-3 py-2 text-xs text-[#c8c1df]">Sair</button></div>
+          ${state.apiKey ? `
+            <div class="noc-glass rounded-2xl border border-red-400/30 p-4 space-y-3">
+              <div class="text-sm font-bold text-white">Sua nova chave — copie agora</div>
+              <div class="break-all rounded-xl border border-[#262140] bg-[#08070d] p-3 font-mono text-xs text-red-200">${escapeHtml(state.apiKey)}</div>
+              <button onclick="copyTextToClipboard(state.apiKey, 'Chave copiada!')" class="noc-gradient-btn rounded-xl px-4 py-2 text-xs font-bold text-white">Copiar chave</button>
+              <p class="text-[11px] text-amber-200">Não compartilhe esta chave publicamente. Se perder, revogue e gere outra.</p>
+            </div>` : ''}
+          <div class="noc-glass rounded-2xl p-5 space-y-3">
+            <div><h2 class="text-sm font-bold text-white">Gerar chave de API</h2><p class="mt-1 text-xs text-[#9b95b8]">A chave será vinculada à sua conta e guardada no banco somente como hash.</p></div>
+            <input id="apiKeyLabel" maxlength="60" value="Integração IA" placeholder="Nome da integração" class="w-full rounded-xl border border-[#262140] bg-[#0a0912] px-3 py-3 text-sm text-white outline-none focus:border-red-400">
+            <div class="flex flex-wrap gap-2 text-[11px] text-[#c8c1df]"><span class="rounded-lg bg-[#181529] px-2 py-1">bots:read</span><span class="rounded-lg bg-[#181529] px-2 py-1">bots:write</span><span class="rounded-lg bg-[#181529] px-2 py-1">runtime:control</span></div>
+            <button onclick="createNocturneApiKey()" class="noc-gradient-btn rounded-xl px-4 py-2.5 text-xs font-bold text-white">+ Gerar API Key</button>
           </div>
-
-          <div class="noc-glass rounded-2xl p-5 space-y-4">
-            <div>
-              <h2 class="text-sm font-bold text-[#f5f3ff]">Sua API Key</h2>
-              <p class="text-xs text-[#9b95b8]">Envie no header <code class="rounded bg-[#181529] px-1.5 py-0.5 font-mono text-red-300">api-token</code> das suas requisições.</p>
-            </div>
-
-            <div class="rounded-xl border border-[#262140] bg-[#0a0912] px-3.5 py-2.5 font-mono text-xs text-[#fee2e2] overflow-x-auto">
-              ${state.apiKeyVisible ? escapeHtml(state.apiKey) : masked}
-            </div>
-
-            <div class="flex flex-wrap items-center gap-2">
-              <button onclick="state.apiKeyVisible = !state.apiKeyVisible; render();" class="inline-flex items-center gap-1.5 rounded-xl border border-[#262140] bg-[#181529] px-3.5 py-1.5 text-xs font-semibold text-white hover:border-red-400/40">
-                <span>${state.apiKeyVisible ? 'Ocultar' : 'Mostrar'}</span>
-              </button>
-              <button onclick="copyTextToClipboard(state.apiKey, 'Nocturne API Key copiada!')" class="inline-flex items-center gap-1.5 rounded-xl border border-[#262140] bg-[#181529] px-3.5 py-1.5 text-xs font-semibold text-white hover:border-red-400/40">
-                <span>Copiar</span>
-              </button>
-              <button onclick="regenerateApiKey()" class="inline-flex items-center gap-1.5 rounded-xl border border-rose-500/35 bg-rose-500/10 px-3.5 py-1.5 text-xs font-semibold text-rose-300 hover:bg-rose-500/20">
-                <span>Redefinir</span>
-              </button>
-            </div>
+          <div class="noc-glass rounded-2xl p-5 space-y-3">
+            <h2 class="text-sm font-bold text-white">Chaves da conta</h2>
+            ${state.apiKeys.length ? rows : '<p class="text-xs text-[#9b95b8]">Nenhuma chave criada ainda.</p>'}
           </div>
-
-          <div class="noc-glass rounded-2xl p-5 space-y-4">
-            <div class="flex items-center gap-2">
-              <span class="font-mono text-xs text-red-400">&lt;/&gt;</span>
-              <h2 class="text-sm font-bold text-[#f5f3ff]">Como usar</h2>
-            </div>
-
-            <p class="text-xs text-[#9b95b8]">Inclua o header <code class="font-mono text-white">api-token</code> em cada requisição feita à API Nocturne:</p>
-
-            <div class="flex items-center justify-between gap-2 rounded-xl border border-[#262140] bg-[#0a0912] p-3 font-mono text-xs text-red-300 overflow-x-auto">
-              <code>curl -H "api-token: SUA_API_KEY" https://api.nocturne.cloud/v2/user</code>
-              <button onclick="copyTextToClipboard('curl -H &quot;api-token: ' + state.apiKey + '&quot; https://api.nocturne.cloud/v2/user', 'Comando curl copiado!')" class="shrink-0 rounded-lg border border-[#262140] bg-[#181529] px-2.5 py-1 text-[10px] font-semibold text-white hover:border-red-400/40">
-                Copiar
-              </button>
-            </div>
+          <div class="noc-glass rounded-2xl p-5 space-y-3">
+            <h2 class="text-sm font-bold text-white">Conectar uma IA compatível com MCP</h2>
+            <p class="text-xs text-[#9b95b8]">Endpoint MCP da NOCTURNE:</p>
+            <code class="block break-all rounded-xl bg-[#08070d] p-3 text-[11px] text-red-200">https://vwbmgocgvtcfqmxcdkxx.supabase.co/functions/v1/nocturne-api/mcp</code>
+            <p class="text-xs text-[#9b95b8]">A integração usa o cabeçalho <code class="text-red-200">api-token</code> com sua chave NOCTURNE e o cabeçalho <code class="text-red-200">apikey</code> com a chave pública do Supabase. Não coloque a chave secreta do Supabase em nenhuma IA.</p>
+            <p class="text-[11px] text-amber-200">Neste momento a IA consegue listar, cadastrar, renomear e enfileirar ações de bots. Edição de arquivos e hospedagem real dependem do worker, que ainda não está ativo.</p>
           </div>
-        </div>
-      `;
+        </div>`;
+    }
+
+    async function apiPanelRequest(path, options = {}) {
+      const response = await fetch(path, { ...options, headers: { 'Content-Type': 'application/json', ...(options.headers || {}), ...(state.apiAccessToken ? { Authorization: 'Bearer ' + state.apiAccessToken } : {}) } });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || 'Falha na solicitação.');
+      return data;
+    }
+    async function loginApiKeyPanel() {
+      const email = document.getElementById('apiLoginEmail')?.value?.trim();
+      const password = document.getElementById('apiLoginPassword')?.value || '';
+      if (!email || !password) return showToast('Informe e-mail e senha.', 'error');
+      try {
+        const response = await fetch('/api/auth/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, password }) });
+        const data = await response.json();
+        if (!response.ok || !data.access_token) throw new Error(data.msg || data.error_description || data.message || 'Não foi possível entrar.');
+        state.apiAccessToken = data.access_token;
+        sessionStorage.setItem('nocturne_access_token', data.access_token);
+        state.apiKeysLoaded = false;
+        showToast('Sessão iniciada.', 'success');
+        render();
+      } catch (error) { showToast(error.message || 'Falha ao entrar.', 'error'); }
+    }
+    async function loadApiKeys() {
+      try {
+        const data = await apiPanelRequest('/api/keys');
+        state.apiKeys = data.keys || [];
+        state.apiKeysLoaded = true;
+        render();
+      } catch (error) {
+        state.apiKeysLoaded = true;
+        if (/sessão|expirada|inválida/i.test(error.message)) logoutApiKeyPanel(false);
+        else showToast(error.message, 'error');
+      }
+    }
+    async function createNocturneApiKey() {
+      try {
+        const label = document.getElementById('apiKeyLabel')?.value?.trim() || 'Integração IA';
+        const data = await apiPanelRequest('/api/keys', { method: 'POST', body: JSON.stringify({ label }) });
+        state.apiKey = data.key;
+        state.apiKeyVisible = true;
+        state.apiKeysLoaded = false;
+        await loadApiKeys();
+        showToast('Chave criada. Copie-a agora.', 'success');
+      } catch (error) { showToast(error.message, 'error'); }
+    }
+    async function revokeApiKey(id) {
+      if (!confirm('Revogar esta chave? A integração que usa essa chave perderá o acesso.')) return;
+      try {
+        await apiPanelRequest('/api/keys/' + encodeURIComponent(id), { method: 'DELETE' });
+        state.apiKeysLoaded = false;
+        await loadApiKeys();
+        showToast('Chave revogada.', 'success');
+      } catch (error) { showToast(error.message, 'error'); }
+    }
+    function logoutApiKeyPanel(show = true) {
+      state.apiAccessToken = '';
+      state.apiKeys = [];
+      state.apiKeysLoaded = false;
+      state.apiKey = '';
+      sessionStorage.removeItem('nocturne_access_token');
+      render();
+      if (show) showToast('Sessão encerrada.', 'info');
     }
 
     // =========================================================================
