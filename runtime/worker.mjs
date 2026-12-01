@@ -116,7 +116,7 @@ class SupabaseRepository {
     await this.request(`bot_runtime_jobs?${q}`, {
       method: "PATCH",
       headers: { Prefer: "return=minimal" },
-      body: JSON.stringify({ status: "completed", finished_at: new Date().toISOString(), error_message: null }),
+      body: JSON.stringify({ status: "succeeded", finished_at: new Date().toISOString(), error_message: null }),
     });
   }
 
