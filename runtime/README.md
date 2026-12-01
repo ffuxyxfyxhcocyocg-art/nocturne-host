@@ -6,7 +6,7 @@ This branch contains a worker orchestration prototype. It is intentionally not c
 
 The queue worker and lifecycle orchestration are implemented in code, but no worker is deployed and no real sandbox provider is configured. The tests use a fake provider adapter; they verify orchestration logic only, not real container isolation or a live Discord bot.
 
-The Supabase API can register bot metadata, store text files, and enqueue start/stop/restart jobs. The worker implementation can claim lease-based jobs, fetch owner-scoped bot files, ask a trusted adapter to provision/start/stop/restart a sandbox, collect bounded logs, redact secrets, and complete/retry jobs.
+The Supabase API can register bot metadata, store text files, and enqueue start/stop/restart jobs. The worker implementation can claim lease-based jobs, fetch owner-scoped bot files, ask a trusted adapter to provision/start/stop/restart a sandbox, collect bounded logs, redact secrets, and mark jobs succeeded or retry/fail them.
 
 ## Files added
 
