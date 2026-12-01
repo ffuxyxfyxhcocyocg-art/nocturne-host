@@ -110,13 +110,60 @@
 </head>
 <body class="nocturne-nebula min-h-screen text-[#f5f3ff] antialiased selection:bg-red-500/30 selection:text-red-100">
 
+
+  <section id="authScreen" class="fixed inset-0 z-[100] flex min-h-screen items-center justify-center overflow-hidden px-4 py-10">
+    <div class="pointer-events-none absolute inset-0">
+      <div class="absolute -left-24 top-[-8rem] h-80 w-80 rounded-full bg-red-600/15 blur-[100px]"></div>
+      <div class="absolute -right-20 bottom-[-8rem] h-96 w-96 rounded-full bg-red-900/20 blur-[110px]"></div>
+      <div class="absolute inset-0 opacity-[0.12]" style="background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:46px 46px"></div>
+    </div>
+    <div class="relative grid w-full max-w-5xl overflow-hidden rounded-[2rem] border border-red-500/20 bg-[#0b090f]/95 shadow-[0_30px_120px_rgba(0,0,0,.75)] backdrop-blur-2xl lg:grid-cols-[1.1fr_.9fr]">
+      <div class="relative hidden min-h-[570px] flex-col justify-between overflow-hidden border-r border-white/5 p-10 lg:flex">
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_20%_20%,rgba(185,28,28,.24),transparent_55%),linear-gradient(145deg,rgba(30,10,15,.7),transparent)]"></div>
+        <div class="relative flex items-center gap-3">
+          <div class="flex h-12 w-12 items-center justify-center rounded-2xl border border-red-400/30 bg-red-500/10 text-red-200">
+            <svg viewBox="0 0 64 64" class="h-8 w-8" fill="none"><path d="M32 5C35 21 43 29 59 32 43 35 35 43 32 59 29 43 21 35 5 32 21 29 29 21 32 5Z" fill="currentColor"/><ellipse cx="32" cy="32" rx="25" ry="8" transform="rotate(-25 32 32)" stroke="currentColor" stroke-opacity=".55" stroke-width="2"/></svg>
+          </div>
+          <div><div class="text-lg font-black tracking-[.22em] text-white">NOCTURNE</div><div class="mt-0.5 font-mono text-[10px] tracking-[.3em] text-red-300/70">CLOUD PLATFORM</div></div>
+        </div>
+        <div class="relative max-w-md">
+          <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-red-400/20 bg-red-500/10 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[.18em] text-red-200"><span class="h-1.5 w-1.5 rounded-full bg-red-400 shadow-[0_0_12px_#f87171]"></span> Seu espaço de controle</div>
+          <h1 class="text-5xl font-black leading-[1.08] tracking-tight text-white">Sua infraestrutura.<br><span class="text-red-400">Seu controle.</span></h1>
+          <p class="mt-5 max-w-sm text-sm leading-7 text-[#a9a1b5]">Entre com sua conta Discord e gerencie seus projetos e integrações em um só lugar.</p>
+        </div>
+        <div class="relative flex items-center justify-between border-t border-white/10 pt-5 font-mono text-[10px] uppercase tracking-[.16em] text-[#716a7b]"><span>NOCTURNE HOST</span><span>ACCESS GATE · 01</span></div>
+        <div class="pointer-events-none absolute bottom-20 right-[-3rem] h-64 w-64 rounded-full border border-red-400/10"></div>
+        <div class="pointer-events-none absolute bottom-28 right-[-1rem] h-48 w-48 rounded-full border border-red-400/10"></div>
+      </div>
+      <div class="flex min-h-[530px] flex-col justify-center p-7 sm:p-10 lg:p-12">
+        <div class="mb-10 flex items-center gap-3 lg:hidden">
+          <div class="flex h-11 w-11 items-center justify-center rounded-xl border border-red-400/30 bg-red-500/10 text-red-200"><span class="text-2xl">✦</span></div>
+          <div><div class="font-black tracking-[.2em] text-white">NOCTURNE</div><div class="font-mono text-[9px] tracking-[.24em] text-red-300/70">CLOUD PLATFORM</div></div>
+        </div>
+        <div class="mb-3 font-mono text-[10px] uppercase tracking-[.25em] text-red-300">Bem-vindo de volta</div>
+        <h2 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Acesse sua conta</h2>
+        <p class="mt-3 text-sm leading-6 text-[#9b95b8]">Use o Discord para entrar com segurança no painel NOCTURNE.</p>
+        <button id="discordLoginButton" onclick="startDiscordLogin()" class="mt-9 flex w-full items-center justify-center gap-3 rounded-2xl bg-[#5865F2] px-5 py-4 text-sm font-extrabold text-white shadow-[0_12px_35px_rgba(88,101,242,.25)] transition hover:bg-[#4752c4] hover:shadow-[0_14px_40px_rgba(88,101,242,.38)] active:scale-[.99]">
+          <svg viewBox="0 0 24 24" class="h-6 w-6" fill="currentColor" aria-hidden="true"><path d="M19.73 5.1A19.2 19.2 0 0 0 15 3.64l-.23.47a17.7 17.7 0 0 0-5.54 0L9 3.64A19.1 19.1 0 0 0 4.27 5.1C1.28 9.52.47 13.83.88 18.08a19.3 19.3 0 0 0 5.8 2.93l1.25-2.03a12.5 12.5 0 0 1-1.97-.96l.48-.37a13.7 13.7 0 0 0 11.12 0l.48.37c-.63.38-1.29.7-1.98.96l1.25 2.03a19.2 19.2 0 0 0 5.8-2.93c.48-4.93-.82-9.2-3.38-12.98ZM8.55 14.9c-1.08 0-1.97-.99-1.97-2.2s.87-2.2 1.97-2.2 1.99.99 1.97 2.2c0 1.21-.87 2.2-1.97 2.2Zm6.9 0c-1.08 0-1.97-.99-1.97-2.2s.87-2.2 1.97-2.2 1.99.99 1.97 2.2c0 1.21-.87 2.2-1.97 2.2Z"/></svg>
+          Entrar com Discord
+        </button>
+        <p id="authError" class="mt-4 hidden rounded-xl border border-red-500/20 bg-red-500/10 px-3 py-2.5 text-xs leading-5 text-red-200"></p>
+        <div class="mt-8 flex items-start gap-3 rounded-xl border border-white/5 bg-white/[.025] p-3.5">
+          <svg viewBox="0 0 24 24" class="mt-0.5 h-4 w-4 shrink-0 text-red-300" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 6v5c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+          <p class="text-[11px] leading-5 text-[#81798e]">Sua autenticação é processada pelo Discord e pelo Supabase Auth. A NOCTURNE não pede sua senha do Discord.</p>
+        </div>
+        <div class="mt-auto pt-10 text-center font-mono text-[9px] tracking-[.16em] text-[#5e5868]">PROTEGIDO POR AUTENTICAÇÃO OAUTH 2.0</div>
+      </div>
+    </div>
+  </section>
+
   <!-- Toast Notification Container (no alert()) -->
   <div id="toastContainer" class="fixed top-4 right-4 z-[70] flex flex-col gap-2 pointer-events-none"></div>
 
   <!-- Mobile Sidebar Backdrop -->
   <div id="sidebarBackdrop" class="fixed inset-0 z-40 hidden bg-black/75 backdrop-blur-xs lg:hidden" onclick="toggleMobileSidebar(false)"></div>
 
-  <div class="flex min-h-screen">
+  <div id="appShell" class="hidden flex min-h-screen">
     <!-- FIXED LEFT SIDEBAR (248px) -->
     <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 flex w-[248px] -translate-x-full flex-col border-r border-[#262140] bg-[#0a0912]/95 backdrop-blur-xl transition-transform duration-200 ease-out lg:translate-x-0">
       <!-- Nocturne Brand Header -->
@@ -282,6 +329,7 @@
 
       <!-- Sidebar Footer Links + Status + User Card -->
       <div class="border-t border-[#262140]/80 p-3 space-y-1.5">
+        <button onclick="signOutNocturne()" class="flex w-full items-center gap-2 rounded-xl px-2.5 py-2 text-xs font-semibold text-[#b9afc9] hover:bg-red-500/10 hover:text-red-200"><span>↪</span><span>Sair da conta</span></button>
         <button onclick="showToast('Documentação Nocturne API v2 & CLI carregada.', 'info')" class="flex w-full items-center justify-between rounded-xl px-2.5 py-1.5 text-[12.5px] font-medium text-[#9b95b8] hover:bg-[#181529] hover:text-[#f5f3ff] transition-colors">
           <span class="flex items-center gap-2">
             <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -1519,18 +1567,7 @@
       if (!state.apiConfigLoaded) loadApiConfig();
       if (state.apiAccessToken && !state.apiKeysLoaded) loadApiKeys();
       if (!state.apiAccessToken) {
-        return `
-          <div class="max-w-3xl space-y-5">
-            <div><h1 class="text-lg font-bold text-white">Nocturne API</h1><p class="mt-1 text-xs text-[#9b95b8]">Entre na sua conta para criar e administrar suas chaves de integração.</p></div>
-            <div class="noc-glass rounded-2xl p-5 space-y-3">
-              <label class="block text-xs text-[#c8c1df]">E-mail</label>
-              <input id="apiLoginEmail" type="email" autocomplete="email" placeholder="seu@email.com" class="w-full rounded-xl border border-[#262140] bg-[#0a0912] px-3 py-3 text-sm text-white outline-none focus:border-red-400">
-              <label class="block text-xs text-[#c8c1df]">Senha</label>
-              <input id="apiLoginPassword" type="password" autocomplete="current-password" placeholder="Sua senha" class="w-full rounded-xl border border-[#262140] bg-[#0a0912] px-3 py-3 text-sm text-white outline-none focus:border-red-400">
-              <button onclick="loginApiKeyPanel()" class="noc-gradient-btn w-full rounded-xl px-4 py-3 text-sm font-bold text-white">Entrar para configurar API</button>
-              <p class="text-[11px] text-[#9b95b8]">A autenticação é feita pelo Supabase da NOCTURNE. Sua senha não é salva no painel.</p>
-            </div>
-          </div>`;
+        return '<div class="noc-glass max-w-3xl rounded-2xl p-5 text-sm text-[#b9afc9]">Entre com Discord na tela inicial para administrar suas chaves de API.</div>';
       }
       const masked = '••••••••••••••••••••••••••••••••••••••••';
       const rows = state.apiKeys.map(k => `
@@ -1583,21 +1620,6 @@
       if (!response.ok) throw new Error(data.error || 'Falha na solicitação.');
       return data;
     }
-    async function loginApiKeyPanel() {
-      const email = document.getElementById('apiLoginEmail')?.value?.trim();
-      const password = document.getElementById('apiLoginPassword')?.value || '';
-      if (!email || !password) return showToast('Informe e-mail e senha.', 'error');
-      try {
-        const response = await fetch('/api/auth/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, password }) });
-        const data = await response.json();
-        if (!response.ok || !data.access_token) throw new Error(data.msg || data.error_description || data.message || 'Não foi possível entrar.');
-        state.apiAccessToken = data.access_token;
-        sessionStorage.setItem('nocturne_access_token', data.access_token);
-        state.apiKeysLoaded = false;
-        showToast('Sessão iniciada.', 'success');
-        render();
-      } catch (error) { showToast(error.message || 'Falha ao entrar.', 'error'); }
-    }
     async function loadApiKeys() {
       try {
         const data = await apiPanelRequest('/api/keys');
@@ -1630,14 +1652,82 @@
         showToast('Chave revogada.', 'success');
       } catch (error) { showToast(error.message, 'error'); }
     }
-    function logoutApiKeyPanel(show = true) {
+    function setAuthError(message) {
+      const el = document.getElementById('authError');
+      if (!el) return;
+      el.textContent = message;
+      el.classList.toggle('hidden', !message);
+    }
+    function showAuthenticatedApp() {
+      document.getElementById('authScreen')?.classList.add('hidden');
+      document.getElementById('appShell')?.classList.remove('hidden');
+      updateNavHighlight();
+      updateBreadcrumb();
+      render();
+    }
+    function showDiscordLogin(message = '') {
+      document.getElementById('appShell')?.classList.add('hidden');
+      document.getElementById('authScreen')?.classList.remove('hidden');
+      setAuthError(message);
+    }
+    async function startDiscordLogin() {
+      const button = document.getElementById('discordLoginButton');
+      if (button) { button.disabled = true; button.textContent = 'Conectando ao Discord...'; }
+      try {
+        const response = await fetch('/api/config');
+        const config = await response.json();
+        if (!response.ok || !config.url || !config.publishableKey) throw new Error('A autenticação ainda não está configurada no servidor.');
+        const redirectTo = window.location.origin + window.location.pathname;
+        const authorizeUrl = new URL(config.url.replace(/\\/$/, '') + '/auth/v1/authorize');
+        authorizeUrl.searchParams.set('provider', 'discord');
+        authorizeUrl.searchParams.set('redirect_to', redirectTo);
+        authorizeUrl.searchParams.set('apikey', config.publishableKey);
+        window.location.assign(authorizeUrl.toString());
+      } catch (error) {
+        setAuthError(error.message || 'Não foi possível iniciar o login.');
+        if (button) { button.disabled = false; button.innerHTML = '<span>Entrar com Discord</span>'; }
+      }
+    }
+    async function completeDiscordLogin() {
+      const hash = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+      const accessToken = hash.get('access_token');
+      const oauthError = hash.get('error_description') || hash.get('error');
+      if (oauthError) {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+        sessionStorage.removeItem('nocturne_access_token');
+        state.apiAccessToken = '';
+        showDiscordLogin('O Discord não concluiu o acesso. Verifique se o provedor Discord está ativado no Supabase e tente novamente.');
+        return;
+      }
+      if (accessToken) {
+        state.apiAccessToken = accessToken;
+        sessionStorage.setItem('nocturne_access_token', accessToken);
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+      if (!state.apiAccessToken) return showDiscordLogin();
+      try {
+        const response = await fetch('/api/me', { headers: { Authorization: 'Bearer ' + state.apiAccessToken } });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok || !data.user) throw new Error('Sessão inválida ou expirada.');
+        state.apiKeysLoaded = false;
+        showAuthenticatedApp();
+      } catch {
+        state.apiAccessToken = '';
+        sessionStorage.removeItem('nocturne_access_token');
+        showDiscordLogin('Sua sessão expirou. Entre novamente com Discord.');
+      }
+    }
+    function signOutNocturne() {
       state.apiAccessToken = '';
       state.apiKeys = [];
       state.apiKeysLoaded = false;
       state.apiKey = '';
       sessionStorage.removeItem('nocturne_access_token');
-      render();
-      if (show) showToast('Sessão encerrada.', 'info');
+      showDiscordLogin('Você saiu da sua conta.');
+    }
+    function logoutApiKeyPanel(show = true) {
+      signOutNocturne();
+      if (!show) setAuthError('');
     }
 
     // =========================================================================
@@ -2096,9 +2186,7 @@
     });
 
     document.addEventListener('DOMContentLoaded', () => {
-      updateNavHighlight();
-      updateBreadcrumb();
-      render();
+      completeDiscordLogin();
     });
   </script>
 </body>
