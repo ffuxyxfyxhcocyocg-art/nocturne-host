@@ -1,13 +1,15 @@
 # NOCTURNE HOST
 
-Painel de controle web para uma futura plataforma de hospedagem de bots Discord.
+Painel de controle web para uma plataforma de hospedagem de bots Discord em desenvolvimento.
 
 ## Estado verificado
-- Interface web: implementada.
-- API de saúde: implementada.
-- Rotas de controle protegidas por chave: presentes, mas retornam indisponibilidade até a conexão do executor.
-- Executor de bots: **não implementado/conectado**.
-- Upload de ZIP, logs reais, banco de dados e métricas de recursos: ainda não habilitados.
+- Painel web e API: implementados.
+- Autenticação e cadastro/gerenciamento de aplicações: implementados.
+- Upload de ZIP: armazenado em bucket privado; o conteúdo **ainda não é executado**.
+- Variáveis de ambiente: criptografadas no banco; ainda não são injetadas em processos.
+- Fila start/stop/restart e consulta de histórico de comandos/logs: implementadas.
+- Worker e executor isolado: **não implementados/conectados**.
+- Logs de processos reais, status online confirmado e métricas reais de CPU/RAM: pendentes.
 
 ## Desenvolvimento
 Node.js 20 ou superior:
