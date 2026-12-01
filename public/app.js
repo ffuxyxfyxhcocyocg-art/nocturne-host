@@ -377,7 +377,7 @@ async function nocturneLoadRuntimeLogs(id) {
  const output=routeView.querySelector("#runtimeLogOutput"); if(!output)return;
  try {
   const {logs=[]}=await api("/api/bots/"+encodeURIComponent(id)+"/runtime/logs");
-  output.textContent=logs.length?logs.slice().reverse().map(x=>"["+new Date(x.created_at).toLocaleString("pt-BR")+"] ["+String(x.level).toUpperCase()+"] "+x.message).join("\\n"):"Nenhum log recebido do worker até agora.";
+  output.textContent=logs.length?logs.slice().reverse().map(x=>"["+new Date(x.created_at).toLocaleString("pt-BR")+"] ["+String(x.level).toUpperCase()+"] "+x.message).join("\n"):"Nenhum log recebido do worker até agora.";
  } catch(error){output.textContent="Falha ao carregar logs: "+error.message;}
 }
 async function nocturneSendRuntimeAction(id,action) {
