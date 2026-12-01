@@ -137,6 +137,54 @@ app.post("/api/bots", async (req, res) => {
   }
 });
 
+
+app.patch("/api/bots/:id", async (req, res) => {
+  if (!configured(res)) return;
+  try {
+    const session = await currentUser(req, res);
+    if (!session) return;
+    const id = String(req.params.id || "");
+    if (!/^[0-9a-f-]{36}$/i.test(id)) return res.status(400).json({ error: "ID de aplicação inválido." });
+    const body = {};
+    if (typeof req.body?.name === "string") {
+      const name = req.body.name.trim().slice(0, 80);
+      if (!name) return res.status(400).json({ error: "O nome não pode ficar vazio." });
+      body.name = name;
+    }
+    if (req.body?.runtime !== undefined) {
+      if (!["node", "python"].includes(req.body.runtime)) return res.status(400).json({ error: "Runtime inválido." });
+      body.runtime = req.body.runtime;
+    }
+    if (!Object.keys(body).length) return res.status(400).json({ error: "Nenhuma alteração informada." });
+    const result = await supabase("/rest/v1/bot_apps?id=eq." + encodeURIComponent(id) + "&owner_id=eq." + encodeURIComponent(session.user.id) + "&select=id,name,runtime,status,created_at", {
+      method: "PATCH", token: session.token, body, prefer: "return=representation"
+    });
+    if (!result.ok) return res.status(result.status).json({ error: "Não foi possível atualizar a aplicação." });
+    if (!result.data?.length) return res.status(404).json({ error: "Aplicação não encontrada na sua conta." });
+    return res.json({ bot: result.data[0] });
+  } catch {
+    return res.status(502).json({ error: "Falha ao atualizar a aplicação." });
+  }
+});
+
+app.delete("/api/bots/:id", async (req, res) => {
+  if (!configured(res)) return;
+  try {
+    const session = await currentUser(req, res);
+    if (!session) return;
+    const id = String(req.params.id || "");
+    if (!/^[0-9a-f-]{36}$/i.test(id)) return res.status(400).json({ error: "ID de aplicação inválido." });
+    const result = await supabase("/rest/v1/bot_apps?id=eq." + encodeURIComponent(id) + "&owner_id=eq." + encodeURIComponent(session.user.id) + "&select=id", {
+      method: "DELETE", token: session.token, prefer: "return=representation"
+    });
+    if (!result.ok) return res.status(result.status).json({ error: "Não foi possível excluir a aplicação." });
+    if (!result.data?.length) return res.status(404).json({ error: "Aplicação não encontrada na sua conta." });
+    return res.json({ deleted: true });
+  } catch {
+    return res.status(502).json({ error: "Falha ao excluir a aplicação." });
+  }
+});
+
 app.get("*", (_req, res) => res.sendFile(path.join(root, "public", "index.html")));
 app.use((err, _req, res, _next) => {
   console.error("NOCTURNE API error:", err?.message || "unknown");

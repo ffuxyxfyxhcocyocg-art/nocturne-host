@@ -324,10 +324,22 @@ async function nocturneAppDetail(id,tab="overview"){
  else if(tab==="backups") content='<div class="nocturne-inline-note">Nenhum backup foi criado. O recurso será ativado quando o armazenamento e o worker estiverem conectados.</div>';
  else if(tab==="commit") content='<div class="nocturne-inline-note">Commit de código será conectado ao fluxo de upload e ao deploy. Nenhum commit fictício será exibido.</div>';
  else if(tab==="activity") content='<div class="nocturne-inline-note">O histórico individual da aplicação será exibido quando a auditoria estiver conectada.</div>';
- else content='<div class="nocturne-feature-grid">'+nocturneInfoCard("Identificação", "Nome: "+nocturneEsc(bot.name),"SALVO")+nocturneInfoCard("Runtime",nocturneEsc(bot.runtime||"node"),"SALVO")+nocturneInfoCard("Zona de risco","Excluir aplicação exigirá confirmação explícita.","PROTEGIDO")+'</div>';
+ else if(tab==="settings") content='<section class="route-card"><span class="section-eyebrow">CONFIGURAÇÃO DA APLICAÇÃO</span><h2>Editar aplicação</h2><p>Altere o nome e o ambiente de execução deste projeto.</p><form id="appSettingsForm" class="app-settings-form"><label>Nome<input id="appEditName" maxlength="80" required value="'+nocturneEsc(bot.name)+'"></label><label>Runtime<select id="appEditRuntime"><option value="node" '+((bot.runtime||"node")==="node"?"selected":"")+'>Node.js</option><option value="python" '+(bot.runtime==="python"?"selected":"")+'>Python</option></select></label><button type="submit" class="nocturne-save">Salvar alterações</button><p id="appSettingsStatus" class="upload-status" role="status">As alterações serão salvas na sua conta.</p></form></section><section class="route-card app-danger-zone"><span class="section-eyebrow">ZONA DE PERIGO</span><h2>Excluir aplicação</h2><p>Remove o cadastro desta aplicação da sua conta. Esta ação não pode ser desfeita. Arquivos enviados podem exigir limpeza separada.</p><button id="deleteAppButton" class="danger-action" type="button">Excluir aplicação</button></section>';
+ else content='<div class="nocturne-feature-grid">'+nocturneInfoCard("Identificação", "Nome: "+nocturneEsc(bot.name),"SALVO")+nocturneInfoCard("Runtime",nocturneEsc(bot.runtime||"node"),"SALVO")+'</div>';
  routeView.innerHTML=nocturnePageShell(nocturneEsc(bot.name),"APPLICATION WORKSPACE","Gerencie os detalhes e recursos desta aplicação.",'<div class="nocturne-app-toolbar"><span class="nocturne-state">'+nocturneEsc(bot.status||"stopped").toUpperCase()+'</span><div class="nocturne-app-controls"><button disabled title="Worker ainda não conectado">▶ Iniciar</button><button disabled title="Worker ainda não conectado">↻ Reiniciar</button><button disabled title="Worker ainda não conectado">■ Parar</button></div></div><div class="nocturne-tabs">'+tabLinks+'</div><section class="nocturne-tab-content">'+content+'</section>');
  routeView.querySelectorAll("[data-app-tab]").forEach(btn=>btn.addEventListener("click",()=>render("app:"+id+":"+btn.dataset.appTab)));
  routeView.querySelector("#goStorage")?.addEventListener("click",()=>render("storage"));
+ routeView.querySelector("#appSettingsForm")?.addEventListener("submit",async event=>{
+  event.preventDefault();const button=event.currentTarget.querySelector("button[type=submit]");const status=routeView.querySelector("#appSettingsStatus");button.disabled=true;
+  try{await api("/api/bots/"+encodeURIComponent(id),{method:"PATCH",body:JSON.stringify({name:routeView.querySelector("#appEditName").value.trim(),runtime:routeView.querySelector("#appEditRuntime").value})});status.textContent="Alterações salvas.";status.dataset.state="success";await nocturneAppDetail(id,"settings");}
+  catch(error){status.textContent="Falha ao salvar: "+error.message;status.dataset.state="error";button.disabled=false;}
+ });
+ routeView.querySelector("#deleteAppButton")?.addEventListener("click",async()=>{
+  if(!confirm("Tem certeza que deseja excluir "+bot.name+"? Esta ação não pode ser desfeita."))return;
+  const button=routeView.querySelector("#deleteAppButton");button.disabled=true;button.textContent="Excluindo…";
+  try{await api("/api/bots/"+encodeURIComponent(id),{method:"DELETE"});render("applications");}
+  catch(error){button.disabled=false;button.textContent="Excluir aplicação";alert(error.message);}
+ });
  crumbTitle.textContent=bot.name;
 }
 render = function(route){
