@@ -22,3 +22,22 @@ Não execute ZIPs enviados por usuários dentro do processo web. O executor prec
 
 ## Railway
 O painel web e o executor são serviços diferentes. O deploy do painel não significa que bots estejam rodando. Configure segredos apenas nas variáveis do Railway; nunca faça commit de tokens ou chaves.
+
+## Runtime queue milestone (2026-12-01)
+The control plane now has owner-scoped start/stop/restart requests and log retrieval.
+The database queue uses row locking with `SKIP LOCKED` so multiple worker instances
+cannot claim the same request. Worker-only RPC functions are executable only by
+the Supabase `service_role`; browser roles cannot claim jobs or update worker
+heartbeats.
+
+### Worker contract
+- Poll `nocturne_claim_runtime_job(worker_id)` using a server-side service-role credential.
+- Send periodic `nocturne_heartbeat_worker(worker_id, status, capabilities)` calls.
+- Acknowledge completion/failure and append bounded logs using server-side credentials.
+- Do not mark a bot online merely because a job was queued or claimed.
+- Do not execute user ZIPs in the web service or in a shared worker process.
+- Production execution requires a separate sandbox per bot, with strict CPU,
+  memory, disk, PID, network, timeout, and secret-isolation controls.
+
+**Current state:** the queue and worker lease/heartbeat primitives are present;
+the sandbox executor is not deployed. Start/stop requests are queued, not run.
