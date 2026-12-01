@@ -33,7 +33,9 @@ heartbeats.
 ### Worker contract
 - Poll `nocturne_claim_runtime_job(worker_id)` using a server-side service-role credential.
 - Send periodic `nocturne_heartbeat_worker(worker_id, status, capabilities)` calls.
-- Acknowledge completion/failure and append bounded logs using server-side credentials.
+- Transition claimed jobs to running with `nocturne_start_runtime_job(job_id, worker_id)`.
+- Append bounded logs with `nocturne_append_runtime_log(job_id, worker_id, level, message)`.
+- Finish claimed/running jobs with `nocturne_finish_runtime_job(job_id, worker_id, success, error_message)`.
 - Do not mark a bot online merely because a job was queued or claimed.
 - Do not execute user ZIPs in the web service or in a shared worker process.
 - Production execution requires a separate sandbox per bot, with strict CPU,
