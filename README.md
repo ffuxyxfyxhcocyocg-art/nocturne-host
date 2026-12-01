@@ -54,3 +54,5 @@ The runtime control-plane schema is tracked in `supabase/migrations/202612010000
 - Start locally with `npm run worker` after setting server-side `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`.
 - The current adapter is intentionally unconfigured: it reports a degraded heartbeat and does not claim jobs.
 - This is not a bot executor. Do not add direct user-code execution to the worker; integrate a separately isolated sandbox provider first.
+
+Daytona SDK research and integration gates are documented in `docs/architecture/daytona-integration.md`. SDK 2.x requires Node.js 22.15+, so it is not yet added as a dependency while the project runtime remains Node.js 20+.
