@@ -60,13 +60,13 @@
   <p class="usage-note">Os dados de consumo aparecerão aqui quando o executor de bots estiver conectado. Nenhum limite ou uso está sendo estimado.</p>
  </section>
  <section class="overview-stats">
-  <article class="stat-card"><div class="stat-head"><span>APLICAÇÕES</span><b class="stat-icon blue">▦</b></div><strong>0</strong><small>0 bots cadastrados</small><a href="#applications">Gerenciar aplicações <span>→</span></a></article>
-  <article class="stat-card"><div class="stat-head"><span>ONLINE AGORA</span><b class="stat-icon green">⌁</b></div><strong>0</strong><small>Nenhuma instância em execução</small><a href="#applications">Ver status <span>→</span></a></article>
+  <article class="stat-card"><div class="stat-head"><span>APLICAÇÕES</span><b class="stat-icon blue">▦</b></div><strong id="applicationCount">0</strong><small id="applicationSummary">0 bots cadastrados</small><a href="#applications">Gerenciar aplicações <span>→</span></a></article>
+  <article class="stat-card"><div class="stat-head"><span>ONLINE AGORA</span><b class="stat-icon green">⌁</b></div><strong id="onlineCount">0</strong><small id="onlineSummary">Nenhuma instância em execução</small><a href="#applications">Ver status <span>→</span></a></article>
   <article class="stat-card"><div class="stat-head"><span>IMPLANTAÇÕES</span><b class="stat-icon violet">⇧</b></div><strong>0</strong><small>Nenhuma implantação registrada</small><a href="#deployments">Ver implantações <span>→</span></a></article>
  </section>
  <section class="overview-bottom">
   <article class="panel applications-panel" id="applications"><div class="panel-heading"><div><div class="section-eyebrow">WORKSPACE</div><h2>Suas aplicações</h2><p>Seus bots e serviços aparecerão nesta área.</p></div><button id="addBtn">＋ Nova aplicação</button></div><div id="botList" class="bot-list"></div>
- <div class="empty"><div class="empty-symbol">☾</div><h3>Seu próximo projeto começa aqui</h3><p>Adicione uma aplicação quando o motor de execução estiver configurado e pronto para receber bots com segurança.</p><span class="tag">EXECUTOR NÃO CONECTADO</span></div></article>
+ <div class="empty" id="overviewEmpty"><div class="empty-symbol">☾</div><h3>Seu próximo projeto começa aqui</h3><p>Adicione uma aplicação quando o motor de execução estiver configurado e pronto para receber bots com segurança.</p><span class="tag">EXECUTOR NÃO CONECTADO</span></div></article>
   <article class="panel platform-panel" id="resources"><div class="panel-heading"><div><div class="section-eyebrow">SISTEMA</div><h2>Status da plataforma</h2><p>Condição dos serviços principais.</p></div><span class="live-dot"></span></div>
    <div class="service-row"><span><i class="service-ok"></i><span><b>Painel web</b><small>Interface hospedada</small></span></span><strong id="apiStatus">Verificando…</strong></div>
    <div class="service-row"><span><i class="service-ok"></i><span><b>Banco de dados</b><small>Supabase · contas e aplicações</small></span></span><strong id="databaseStatus">Verificando…</strong></div>\n   <div class="service-row"><span><i class="service-wait"></i><span><b>Motor de bots</b><small>Execução de processos</small></span></span><strong id="engineStatus">Pendente</strong></div>
