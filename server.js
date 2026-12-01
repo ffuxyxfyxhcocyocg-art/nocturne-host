@@ -225,6 +225,49 @@ app.delete("/api/bots/:id/env/:name", async (req, res) => {
   } catch { return res.status(502).json({ error: "Falha ao excluir a variável." }); }
 });
 
+
+app.get("/api/bots/:id/runtime/jobs", async (req, res) => {
+  if (!configured(res)) return;
+  try {
+    const session = await currentUser(req, res); if (!session) return;
+    const id = await ownedBot(req, res, session); if (!id) return;
+    const result = await supabase("/rest/v1/bot_runtime_jobs?select=id,action,status,requested_at,claimed_at,finished_at,error_message&bot_id=eq." + encodeURIComponent(id) + "&owner_id=eq." + encodeURIComponent(session.user.id) + "&order=requested_at.desc&limit=20", { token: session.token });
+    return res.status(result.status).json(result.ok ? { jobs: result.data || [] } : { error: "Não foi possível carregar os comandos." });
+  } catch { return res.status(502).json({ error: "Falha ao consultar os comandos." }); }
+});
+app.get("/api/bots/:id/runtime/logs", async (req, res) => {
+  if (!configured(res)) return;
+  try {
+    const session = await currentUser(req, res); if (!session) return;
+    const id = await ownedBot(req, res, session); if (!id) return;
+    const result = await supabase("/rest/v1/bot_runtime_logs?select=id,job_id,level,message,created_at&bot_id=eq." + encodeURIComponent(id) + "&owner_id=eq." + encodeURIComponent(session.user.id) + "&order=created_at.desc&limit=100", { token: session.token });
+    return res.status(result.status).json(result.ok ? { logs: result.data || [] } : { error: "Não foi possível carregar os logs." });
+  } catch { return res.status(502).json({ error: "Falha ao consultar os logs." }); }
+});
+app.post("/api/bots/:id/runtime/actions", async (req, res) => {
+  if (!configured(res)) return;
+  try {
+    const session = await currentUser(req, res); if (!session) return;
+    const id = await ownedBot(req, res, session); if (!id) return;
+    const action = req.body?.action;
+    if (!["start", "stop", "restart"].includes(action)) return res.status(400).json({ error: "Comando inválido." });
+    const pending = await supabase("/rest/v1/bot_runtime_jobs?select=id&bot_id=eq." + encodeURIComponent(id) + "&owner_id=eq." + encodeURIComponent(session.user.id) + "&status=in.(queued,claimed)&limit=1", { token: session.token });
+    if (!pending.ok) return res.status(pending.status).json({ error: "Não foi possível verificar a fila." });
+    if (pending.data?.length) return res.status(409).json({ error: "Já existe um comando aguardando processamento para esta aplicação." });
+    const result = await supabase("/rest/v1/bot_runtime_jobs?select=id,action,status,requested_at", {
+      method: "POST", token: session.token,
+      body: { bot_id: id, owner_id: session.user.id, action, status: "queued" },
+      prefer: "return=representation"
+    });
+    if (!result.ok) return res.status(result.status).json({ error: "Não foi possível registrar o comando." });
+    return res.status(202).json({
+      job: result.data?.[0] || null,
+      accepted: true,
+      message: "Comando registrado na fila. O bot ainda não foi iniciado: falta conectar o worker isolado."
+    });
+  } catch { return res.status(502).json({ error: "Falha ao registrar o comando." }); }
+});
+
 app.delete("/api/bots/:id", async (req, res) => {
   if (!configured(res)) return;
   try {
