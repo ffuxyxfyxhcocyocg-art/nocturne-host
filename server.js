@@ -274,7 +274,12 @@ app.post("/api/bots/:id/runtime/actions", async (req, res) => {
       body: { bot_id: id, owner_id: session.user.id, action, status: "queued" },
       prefer: "return=representation"
     });
-    if (!result.ok) return res.status(result.status).json({ error: "Não foi possível registrar o comando." });
+    if (!result.ok) {
+      if (result.status === 409 || result.data?.code === "23505") {
+        return res.status(409).json({ error: "Já existe um comando aguardando processamento para esta aplicação." });
+      }
+      return res.status(result.status).json({ error: "Não foi possível registrar o comando." });
+    }
     return res.status(202).json({
       job: result.data?.[0] || null,
       accepted: true,
