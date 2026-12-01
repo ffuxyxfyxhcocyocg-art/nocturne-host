@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-<div class="mobile-scrim" id="scrim"></div>
+<section id="loginScreen" class="login-screen"><div class="login-card"><div class="login-brand"><span>☾</span><div><b>NOCTURNE</b><small>BOT HOSTING PLATFORM</small></div></div><div class="login-divider"></div><div class="login-eyebrow">SEU ESPAÇO. SEUS BOTS.</div><h1>Entre na <em>NOCTURNE</em></h1><p>Conecte sua conta Discord para acessar sua hospedagem e gerenciar seus bots.</p><button id="discordLogin" class="discord-login" type="button"><span>◉</span> Continuar com Discord</button><div id="loginMessage" class="login-message" role="status"></div><small class="login-legal">Autorização segura pela sua conta Discord.</small></div><div class="login-footer">NOCTURNE HOST <span>SECURE ACCESS</span></div></section><div class="mobile-scrim" id="scrim"></div>
 <aside class="sidebar" id="sidebar" aria-label="Menu principal">
  <div class="side-head">
   <a class="brand" href="#overview"><span class="brand-icon">☾</span><span><b>NOCTURNE</b><small>HOST CONTROL CENTER</small></span></a>
@@ -47,7 +47,7 @@
   <div class="top-crumb"><span class="crumb-icon">☾</span><span>NOCTURNE HOST</span><i>/</i><b>Visão geral</b></div>
   <div class="header-right"><span class="status-pill"><i></i> Painel web online</span><div class="avatar">N</div></div>
  </header>
- <section class="welcome-card" id="overview">
+ <div id="overviewView" class="route-view">\n <section class="welcome-card" id="overview">
   <div class="welcome-copy"><div class="welcome-eyebrow">SEU PAINEL DE CONTROLE</div><h1>Bem-vindo ao <em>NOCTURNE</em> <span class="welcome-moon">☾</span></h1><p>Acompanhe suas aplicações e o estado do seu ambiente em um só lugar.</p>
    <div class="welcome-actions"><a href="#applications" class="primary">＋ Nova aplicação</a><a href="#applications" class="secondary">▦ Ver aplicações</a></div>
   </div><div class="welcome-art"><div class="welcome-ring ring-a"></div><div class="welcome-ring ring-b"></div><div class="welcome-core">N</div><span class="spark spark-a">✦</span><span class="spark spark-b">✧</span></div>
@@ -65,20 +65,7 @@
   <article class="stat-card"><div class="stat-head"><span>IMPLANTAÇÕES</span><b class="stat-icon violet">⇧</b></div><strong>0</strong><small>Nenhuma implantação registrada</small><a href="#deployments">Ver implantações <span>→</span></a></article>
  </section>
  <section class="overview-bottom">
-  <article class="panel applications-panel" id="applications"><div class="panel-heading"><div><div class="section-eyebrow">WORKSPACE</div><h2>Suas aplicações</h2><p>Seus bots e serviços aparecerão nesta área.</p></div><button id="addBtn">＋ Nova aplicação</button></div><div id="accountPanel" style="margin:18px 0;padding:18px;border:1px solid #30313a;border-radius:14px;background:#15161c">
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><div class="section-eyebrow">CONTA NOCTURNE</div><h3 id="accountTitle" style="margin:5px 0">Entre para conectar seu ambiente</h3><p id="accountMessage" style="margin:0;color:#9b9ca8">Suas aplicações serão salvas na sua conta.</p></div><button id="logoutBtn" type="button" style="display:none">Sair</button></div>
-  <form id="authForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:15px">
-   <input id="authEmail" type="email" autocomplete="email" placeholder="Seu e-mail" required style="padding:12px;border:1px solid #383944;border-radius:9px;background:#101116;color:#fff;min-width:0">
-   <input id="authPassword" type="password" autocomplete="current-password" placeholder="Senha (mínimo 8 caracteres)" minlength="8" required style="padding:12px;border:1px solid #383944;border-radius:9px;background:#101116;color:#fff;min-width:0">
-   <div style="display:flex;gap:8px;flex-wrap:wrap"><button id="loginBtn" type="submit">Entrar</button><button id="signupBtn" type="button" class="secondary">Criar conta</button></div>
-  </form>
-  <form id="botForm" style="display:none;gap:10px;grid-template-columns:1fr auto auto;margin-top:15px">
-   <input id="botName" type="text" maxlength="80" placeholder="Nome da aplicação" required style="padding:12px;border:1px solid #383944;border-radius:9px;background:#101116;color:#fff;min-width:0">
-   <select id="botRuntime" style="padding:12px;border:1px solid #383944;border-radius:9px;background:#101116;color:#fff"><option value="node">Node.js</option><option value="python">Python</option></select>
-   <button type="submit">＋ Adicionar</button>
-  </form>
-  <div id="botList" style="display:grid;gap:8px;margin-top:14px"></div>
- </div>
+  <article class="panel applications-panel" id="applications"><div class="panel-heading"><div><div class="section-eyebrow">WORKSPACE</div><h2>Suas aplicações</h2><p>Seus bots e serviços aparecerão nesta área.</p></div><button id="addBtn">＋ Nova aplicação</button></div><div id="botList" class="bot-list"></div>
  <div class="empty"><div class="empty-symbol">☾</div><h3>Seu próximo projeto começa aqui</h3><p>Adicione uma aplicação quando o motor de execução estiver configurado e pronto para receber bots com segurança.</p><span class="tag">EXECUTOR NÃO CONECTADO</span></div></article>
   <article class="panel platform-panel" id="resources"><div class="panel-heading"><div><div class="section-eyebrow">SISTEMA</div><h2>Status da plataforma</h2><p>Condição dos serviços principais.</p></div><span class="live-dot"></span></div>
    <div class="service-row"><span><i class="service-ok"></i><span><b>Painel web</b><small>Interface hospedada</small></span></span><strong id="apiStatus">Verificando…</strong></div>
@@ -88,6 +75,6 @@
  </section>
  <section class="panel activity-panel" id="activity"><div class="panel-heading"><div><div class="section-eyebrow">HISTÓRICO</div><h2>Atividade recente</h2><p>Últimos eventos do seu ambiente.</p></div><a href="#logs" class="subtle-link">Ver tudo →</a></div><div class="activity-row"><span class="activity-icon">✦</span><div><b>NOCTURNE HOST foi inicializado</b><small>Seu painel está disponível para configuração.</small></div><time>Ambiente de testes</time></div></section>
  <div class="hidden-anchors"><span id="deployments"></span><span id="databases"></span><span id="domains"></span><span id="builds"></span><span id="snapshots"></span><span id="logs"></span><span id="storage"></span><span id="api"></span><span id="variables"></span><span id="settings"></span><span id="docs"></span></div>
- <footer>NOCTURNE HOST <span>DARK CONTROL CENTER · VERSÃO 0.3.0</span></footer>
-</main><script src="/app.js"></script>
+ <footer>NOCTURNE HOST <span>DARK CONTROL CENTER · VERSÃO 0.3.0</span></footer>\n </div>\n <div id="routeView" class="route-view" hidden></div>\n
+</main><script type="module" src="/app.js"></script>
 </body></html>
