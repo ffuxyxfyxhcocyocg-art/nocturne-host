@@ -79,7 +79,7 @@ async function createBot(event) {
   button.disabled = true;
   try {
     await api("/api/bots", { method: "POST", body: JSON.stringify({ name: document.querySelector("#newBotName").value.trim(), runtime: document.querySelector("#newBotRuntime").value }) });
-    form.reset(); await loadBots();
+    form.reset(); await loadBots(); await nocturneLoadApplications();
   } catch (error) { alert(error.message); } finally { button.disabled = false; }
 }
 async function loadBots() {
@@ -104,7 +104,7 @@ async function loadBots() {
         const info = document.createElement("div"), name = document.createElement("b"), meta = document.createElement("small"), status = document.createElement("span");
         name.textContent = bot.name; meta.textContent = (bot.runtime || "node") + " · " + (bot.status || "stopped");
         status.className = "route-state pending"; status.textContent = bot.status === "running" ? "ONLINE" : "PARADO";
-        info.append(name, meta); item.append(info, status); target.append(item);
+        info.append(name, meta); item.append(info, status); item.style.cursor = "pointer"; item.addEventListener("click", () => render("app:" + bot.id)); target.append(item);
       }
     }
   } catch (error) { const target = document.querySelector("#routeBotList") || document.querySelector("#botList"); if (target) target.textContent = error.message; }
@@ -346,5 +346,5 @@ render = function(route){
  }
  navLinks.forEach(link=>link.classList.toggle("active",link.getAttribute("href")==="#"+route));history.replaceState(null,"","#"+route);closeDrawer();
 };
-navLinks.forEach(link=>{link.onclick=event=>{event.preventDefault();render(link.getAttribute("href").slice(1));};});
+
 document.querySelector("#addBtn")?.addEventListener("click",()=>render("applications"));
