@@ -14,10 +14,10 @@ The Supabase API can register bot metadata, store text files, and enqueue start/
 - `lifecycle.mjs`: per-bot create/start/stop/restart orchestration and log redaction.
 - `lifecycle.test.mjs` and `worker.test.mjs`: fake-provider tests for upload handoff, start, logs, stop, restart, ownership checks, and queue completion.
 - `Dockerfile`: non-root worker image.
-- `migrations/001_job_leases.review.sql`: queue lease/retry migration draft.
+- `migrations/001_job_leases.sql`: lease/retry migration, applied and verified in Supabase.
 - The existing `bot_runtime_instances` table is reused; its live schema was inspected and the worker maps to `provider_instance_id`, `provider`, `desired_state`, and `status`.
 
-The latest GitHub Actions run on this branch passed all 14 runtime tests. These are unit tests with a fake adapter, not end-to-end infrastructure tests.
+The latest GitHub Actions run on this branch passed all 15 runtime tests. These are unit tests with a fake adapter, not end-to-end infrastructure tests.
 
 ## Required worker environment
 
@@ -46,9 +46,9 @@ Required sandbox properties:
 
 The adapter must implement `create`, `start`, `stop`, `restart`, `getLogs`, and `destroy`, and must truthfully attest to per-bot isolation and network policy. Do not set the attestation flags to true unless the provider actually enforces those properties.
 
-## Database changes still required
+## Database state
 
-The worker depends on the lease/retry SQL draft in `runtime/migrations/001_job_leases.review.sql`, which has NOT been applied. The existing `bot_runtime_instances` table was inspected and already contains the provider instance/status fields; the worker now maps to that schema. Review the lease migration against the current database before applying, including RPC ACLs, lease recovery, allowed job status values, and service-role access. Do not connect a production worker before this review is complete.
+The lease/retry migration `runtime/migrations/001_job_leases.sql` has been applied. Verification confirmed the lease columns exist, both RPCs exist with `search_path=pg_catalog`, and only `service_role` can execute them. A safe renew-lease check against a nonexistent job returned `false` as expected. The existing `bot_runtime_instances` table was inspected and the worker maps to its live schema. No bot records or runtime jobs existed during the check.
 
 ## Infrastructure research
 
@@ -61,11 +61,10 @@ No provider has been integrated or end-to-end tested. A free worker host does no
 
 ## Release gates
 
-1. Choose an infrastructure option that cannot incur charges without explicit adult/account-owner approval.
-2. Review and apply the two database migrations only after schema/ACL checks.
-3. Select and integrate a sandbox provider with enforceable per-bot isolation and network controls.
-4. Deploy the worker with server-side secrets only.
-5. Test harmless demo uploads, startup, logs, stop, restart, crash recovery, resource limits, and cross-tenant isolation.
-6. Only then enable public bot uploads or advertise 24/7 hosting.
+1. Choose an infrastructure option that cannot incur charges without explicit account-owner approval.
+2. Select and integrate a sandbox provider with enforceable per-bot isolation and network controls.
+3. Deploy the worker with server-side secrets only.
+4. Test harmless demo uploads, startup, logs, stop, restart, crash recovery, resource limits, and cross-tenant isolation.
+5. Only then enable public bot uploads or advertise 24/7 hosting.
 
 Do not deploy this branch to the live panel. Do not create or enable billable runtime resources. Never advertise 24/7 until measured end-to-end tests prove it.
