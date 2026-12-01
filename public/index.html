@@ -1600,61 +1600,9 @@
             <p class="text-xs text-[#9b95b8]">Endpoint MCP da NOCTURNE:</p>
             <code class="block break-all rounded-xl bg-[#08070d] p-3 text-[11px] text-red-200">https://vwbmgocgvtcfqmxcdkxx.supabase.co/functions/v1/nocturne-api/mcp</code>
             <p class="text-xs text-[#9b95b8]">Configure os cabeçalhos HTTP exatamente assim: <code class="text-red-200">api-token: SUA_CHAVE_NOCTURNE</code> e <code class="text-red-200">apikey: CHAVE_PUBLICA_SUPABASE</code>. Não envie a chave NOCTURNE em <code class="text-red-200">Authorization: Bearer</code>, pois o gateway do Supabase rejeita esse formato com 401:</p><div class="break-all rounded-xl border border-[#262140] bg-[#08070d] p-3 font-mono text-[11px] text-red-200">${escapeHtml(state.apiPublishableKey || 'Carregando chave pública...')}</div><button onclick="copyTextToClipboard(state.apiPublishableKey, 'Chave pública copiada!')" class="rounded-xl border border-[#262140] px-3 py-2 text-xs text-white">Copiar chave pública</button><p class="text-[11px] text-amber-200">Nunca use uma chave secreta/service_role na IA. Somente a chave publishable acima.</p>
-            <div class="rounded-xl border border-red-400/20 bg-[#08070d] p-4 space-y-3">
-              <div><h3 class="text-sm font-bold text-white">Teste temporário de conexão MCP</h3><p class="mt-1 text-xs text-[#9b95b8]">Cole sua chave NOCTURNE para testar. Ela será usada somente nesta tentativa e não será salva no painel.</p></div>
-              <input id="mcpTestToken" type="password" autocomplete="off" spellcheck="false" placeholder="nct_live_..." class="w-full rounded-xl border border-[#262140] bg-[#110f1d] px-3 py-3 font-mono text-xs text-white outline-none focus:border-red-400">
-              <button id="mcpTestButton" onclick="testMcpConnection()" class="noc-gradient-btn rounded-xl px-4 py-2.5 text-xs font-bold text-white">TESTAR CONEXÃO MCP</button>
-              <p id="mcpTestResult" role="status" aria-live="polite" class="text-xs text-[#9b95b8]">O teste consulta a lista de ferramentas sem executar ações nos bots.</p>
-            </div>
             <p class="text-[11px] text-amber-200">Ferramentas MCP: listar bots, cadastrar e renomear, enfileirar iniciar/parar/reiniciar e listar, ler, criar, editar ou excluir arquivos de texto (até 256 KiB por arquivo). Os arquivos ficam salvos no banco da NOCTURNE; aplicar as mudanças no processo hospedado e executar os bots ainda depende do worker, que não está ativo.</p>
           </div>
         </div>`;
-    }
-
-    async function testMcpConnection() {
-      const input = document.getElementById('mcpTestToken');
-      const button = document.getElementById('mcpTestButton');
-      const output = document.getElementById('mcpTestResult');
-      const token = input?.value?.trim() || '';
-      if (!token.startsWith('nct_live_')) {
-        if (output) output.textContent = 'Informe uma chave NOCTURNE válida (começando com nct_live_).';
-        return;
-      }
-      if (!state.apiPublishableKey) {
-        if (output) output.textContent = 'A chave pública do Supabase ainda não carregou. Atualize a página e tente novamente.';
-        input.value = '';
-        return;
-      }
-      if (button) { button.disabled = true; button.textContent = 'TESTANDO...'; }
-      if (output) output.textContent = 'Consultando a autenticação e as ferramentas MCP...';
-      try {
-        const response = await fetch('https://vwbmgocgvtcfqmxcdkxx.supabase.co/functions/v1/nocturne-api/mcp', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'api-token': token,
-            'apikey': state.apiPublishableKey
-          },
-          body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/list', params: {} })
-        });
-        const data = await response.json().catch(() => ({}));
-        if (!response.ok) {
-          const detail = data.error || data.message || 'A API recusou a requisição.';
-          if (output) output.textContent = 'Falha HTTP ' + response.status + ': ' + detail;
-        } else if (data.error) {
-          if (output) output.textContent = 'MCP respondeu com erro: ' + (data.error.message || 'erro desconhecido');
-        } else {
-          const count = data.result?.tools?.length;
-          if (output) output.textContent = Number.isInteger(count)
-            ? 'Conexão autenticada! ' + count + ' ferramentas MCP encontradas. HTTP ' + response.status + '.'
-            : 'Resposta recebida, mas o formato da lista de ferramentas não foi reconhecido.';
-        }
-      } catch (error) {
-        if (output) output.textContent = 'Não foi possível concluir o teste: ' + (error.message || 'falha de rede');
-      } finally {
-        if (input) input.value = '';
-        if (button) { button.disabled = false; button.textContent = 'TESTAR CONEXÃO MCP'; }
-      }
     }
 
     async function loadApiConfig() {
