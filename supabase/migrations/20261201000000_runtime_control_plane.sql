@@ -142,3 +142,93 @@ revoke all on function public.nocturne_claim_runtime_job(text) from public, anon
 revoke all on function public.nocturne_heartbeat_worker(text, text, jsonb) from public, anon, authenticated;
 grant execute on function public.nocturne_claim_runtime_job(text) to service_role;
 grant execute on function public.nocturne_heartbeat_worker(text, text, jsonb) to service_role;
+
+
+-- Worker-owned lifecycle transitions. A worker may only transition jobs it claimed.
+create or replace function public.nocturne_start_runtime_job(
+  p_job_id uuid,
+  p_worker_id text
+)
+returns boolean
+language plpgsql
+security definer
+set search_path = ''
+as $function$
+begin
+  update public.bot_runtime_jobs
+    set status = 'running'
+  where id = p_job_id
+    and worker_id = p_worker_id
+    and status = 'claimed';
+  return found;
+end;
+$function$;
+
+create or replace function public.nocturne_finish_runtime_job(
+  p_job_id uuid,
+  p_worker_id text,
+  p_success boolean,
+  p_error_message text default null
+)
+returns boolean
+language plpgsql
+security definer
+set search_path = ''
+as $function$
+begin
+  if p_success is null then
+    raise exception 'success flag is required';
+  end if;
+
+  update public.bot_runtime_jobs
+    set status = case when p_success then 'succeeded' else 'failed' end,
+        finished_at = now(),
+        error_message = case
+          when p_success then null
+          else left(coalesce(p_error_message, 'Worker reported failure'), 1000)
+        end
+  where id = p_job_id
+    and worker_id = p_worker_id
+    and status in ('claimed', 'running');
+  return found;
+end;
+$function$;
+
+create or replace function public.nocturne_append_runtime_log(
+  p_job_id uuid,
+  p_worker_id text,
+  p_level text,
+  p_message text
+)
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $function$
+begin
+  if p_level not in ('debug', 'info', 'warn', 'error') then
+    raise exception 'invalid log level';
+  end if;
+  if p_message is null or char_length(p_message) > 4000 then
+    raise exception 'invalid log message';
+  end if;
+
+  insert into public.bot_runtime_logs(bot_id, owner_id, job_id, level, message)
+  select j.bot_id, j.owner_id, j.id, p_level, p_message
+  from public.bot_runtime_jobs j
+  where j.id = p_job_id
+    and j.worker_id = p_worker_id
+    and j.status in ('claimed', 'running');
+
+  if not found then
+    raise exception 'job is not active for this worker';
+  end if;
+end;
+$function$;
+
+revoke all on function public.nocturne_start_runtime_job(uuid, text) from public, anon, authenticated;
+revoke all on function public.nocturne_finish_runtime_job(uuid, text, boolean, text) from public, anon, authenticated;
+revoke all on function public.nocturne_append_runtime_log(uuid, text, text, text) from public, anon, authenticated;
+grant execute on function public.nocturne_start_runtime_job(uuid, text) to service_role;
+grant execute on function public.nocturne_finish_runtime_job(uuid, text, boolean, text) to service_role;
+grant execute on function public.nocturne_append_runtime_log(uuid, text, text, text) to service_role;
