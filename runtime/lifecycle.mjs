@@ -74,6 +74,9 @@ export async function executeBotAction({ job, bot, files, instance, adapter, rep
   }
 
   let sandboxId = instance?.provider_instance_id || instance?.provider_sandbox_id || null;
+  if (sandboxId && instance?.provider && instance.provider !== adapter.providerName) {
+    throw new Error("Sandbox instance belongs to a different provider adapter.");
+  }
 
   if (job.action === "stop") {
     if (sandboxId) {
