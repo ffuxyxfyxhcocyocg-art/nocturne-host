@@ -232,3 +232,43 @@ revoke all on function public.nocturne_append_runtime_log(uuid, text, text, text
 grant execute on function public.nocturne_start_runtime_job(uuid, text) to service_role;
 grant execute on function public.nocturne_finish_runtime_job(uuid, text, boolean, text) to service_role;
 grant execute on function public.nocturne_append_runtime_log(uuid, text, text, text) to service_role;
+
+
+-- Provider-neutral per-bot runtime state. Only the server-side worker may write it.
+create table if not exists public.bot_runtime_instances (
+  id uuid primary key default gen_random_uuid(),
+  bot_id uuid not null unique references public.bot_apps(id) on delete cascade,
+  owner_id uuid not null references auth.users(id) on delete cascade,
+  provider text not null check (char_length(provider) between 1 and 32),
+  provider_instance_id text,
+  provider_process_id text,
+  desired_state text not null default 'stopped'
+    check (desired_state in ('running', 'stopped')),
+  status text not null default 'stopped'
+    check (status in ('provisioning', 'starting', 'online', 'stopping', 'stopped', 'failed', 'unknown')),
+  gateway_ready_at timestamptz,
+  last_heartbeat_at timestamptz,
+  started_at timestamptz,
+  stopped_at timestamptz,
+  cpu_percent numeric(5,2) check (cpu_percent is null or cpu_percent between 0 and 100),
+  memory_bytes bigint check (memory_bytes is null or memory_bytes >= 0),
+  error_message text check (error_message is null or char_length(error_message) <= 1000),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create unique index if not exists bot_runtime_instances_provider_id_idx
+  on public.bot_runtime_instances(provider, provider_instance_id)
+  where provider_instance_id is not null;
+create index if not exists bot_runtime_instances_owner_idx
+  on public.bot_runtime_instances(owner_id, bot_id);
+
+alter table public.bot_runtime_instances enable row level security;
+drop policy if exists "Owners can read their runtime instance" on public.bot_runtime_instances;
+create policy "Owners can read their runtime instance"
+  on public.bot_runtime_instances for select to authenticated
+  using ((select auth.uid()) = owner_id);
+
+revoke all on public.bot_runtime_instances from anon, authenticated;
+grant select on public.bot_runtime_instances to authenticated;
+grant all on public.bot_runtime_instances to service_role;
