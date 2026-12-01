@@ -573,6 +573,8 @@
       apiAccessToken: sessionStorage.getItem('nocturne_access_token') || '',
       apiKeys: [],
       apiKeysLoaded: false,
+      apiPublishableKey: '',
+      apiConfigLoaded: false,
       globalVars: [
         { key: '', value: '' }
       ],
@@ -1514,6 +1516,7 @@
     // VIEW 13: CHAVES DE API
     // =========================================================================
     function renderChavesAPI() {
+      if (!state.apiConfigLoaded) loadApiConfig();
       if (state.apiAccessToken && !state.apiKeysLoaded) loadApiKeys();
       if (!state.apiAccessToken) {
         return `
@@ -1559,12 +1562,21 @@
             <h2 class="text-sm font-bold text-white">Conectar uma IA compatível com MCP</h2>
             <p class="text-xs text-[#9b95b8]">Endpoint MCP da NOCTURNE:</p>
             <code class="block break-all rounded-xl bg-[#08070d] p-3 text-[11px] text-red-200">https://vwbmgocgvtcfqmxcdkxx.supabase.co/functions/v1/nocturne-api/mcp</code>
-            <p class="text-xs text-[#9b95b8]">A integração usa o cabeçalho <code class="text-red-200">api-token</code> com sua chave NOCTURNE e o cabeçalho <code class="text-red-200">apikey</code> com a chave pública do Supabase. Não coloque a chave secreta do Supabase em nenhuma IA.</p>
+            <p class="text-xs text-[#9b95b8]">A integração usa o cabeçalho <code class="text-red-200">api-token</code> com sua chave NOCTURNE e o cabeçalho <code class="text-red-200">apikey</code> com esta chave pública do Supabase:</p><div class="break-all rounded-xl border border-[#262140] bg-[#08070d] p-3 font-mono text-[11px] text-red-200">${escapeHtml(state.apiPublishableKey || 'Carregando chave pública...')}</div><button onclick="copyTextToClipboard(state.apiPublishableKey, 'Chave pública copiada!')" class="rounded-xl border border-[#262140] px-3 py-2 text-xs text-white">Copiar chave pública</button><p class="text-[11px] text-amber-200">Nunca use uma chave secreta/service_role na IA. Somente a chave publishable acima.</p>
             <p class="text-[11px] text-amber-200">Neste momento a IA consegue listar, cadastrar, renomear e enfileirar ações de bots. Edição de arquivos e hospedagem real dependem do worker, que ainda não está ativo.</p>
           </div>
         </div>`;
     }
 
+    async function loadApiConfig() {
+      try {
+        const response = await fetch('/api/config');
+        const data = await response.json();
+        state.apiPublishableKey = data.publishableKey || '';
+      } catch { state.apiPublishableKey = ''; }
+      state.apiConfigLoaded = true;
+      if (state.currentRoute === 'chaves-api') render();
+    }
     async function apiPanelRequest(path, options = {}) {
       const response = await fetch(path, { ...options, headers: { 'Content-Type': 'application/json', ...(options.headers || {}), ...(state.apiAccessToken ? { Authorization: 'Bearer ' + state.apiAccessToken } : {}) } });
       const data = await response.json().catch(() => ({}));
