@@ -34,7 +34,7 @@ create or replace function public.nocturne_claim_runtime_job(p_worker_id text)
 returns setof public.bot_runtime_jobs
 language plpgsql
 security definer
-set search_path = pg_catalog, public
+set search_path = pg_catalog
 as $$
 begin
   if p_worker_id is null or length(trim(p_worker_id)) < 8 or length(p_worker_id) > 128 then
@@ -55,7 +55,7 @@ begin
      and j.lease_expires_at < now();
 
   insert into public.bot_runtime_workers(worker_id, status, last_heartbeat_at, capabilities)
-  values (p_worker_id, 'online', now(), '{"queue":"lease-v1"}'::jsonb)
+  values (p_worker_id, 'online', now(), '{"queue":"lease-v1","runtimes":["node","python"]}'::jsonb)
   on conflict (worker_id) do update
     set status = 'online', last_heartbeat_at = now(),
         capabilities = excluded.capabilities;
@@ -97,7 +97,7 @@ create or replace function public.nocturne_renew_runtime_job_lease(
 returns boolean
 language plpgsql
 security definer
-set search_path = public
+set search_path = pg_catalog
 as $$
 declare
   updated_count integer;
