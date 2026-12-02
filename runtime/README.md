@@ -68,3 +68,20 @@ No provider has been integrated or end-to-end tested. A free worker host does no
 5. Only then enable public bot uploads or advertise 24/7 hosting.
 
 Do not deploy this branch to the live panel. Do not create or enable billable runtime resources. Never advertise 24/7 until measured end-to-end tests prove it.
+
+## Hostless worker preparation
+
+The worker can be launched as a standalone Hostless background worker from this branch using:
+
+- Repository: `ffuxyxfyxhcocyocg-art/nocturne-host`
+- Branch: `feat/nocturne-runtime-engine`
+- Working directory: `runtime`
+- Runtime: Node.js 20 or newer
+- Build command: `npm install --omit=dev`
+- Start command: `npm start`
+
+Required server-side environment variables are the four listed above. Do not put secrets in GitHub files, build arguments, logs, or the browser. Configure them only in the worker's private environment settings.
+
+**Do not create or start this Hostless worker yet.** The trusted sandbox adapter is not implemented or configured, so `NOCTURNE_SANDBOX_ADAPTER` has no valid module to load and the worker will exit. Hostless is only a possible control-plane host; it does not isolate or run customer bots. The account-wide free allowance is shared across apps, workers, cron, and databases. Capacity above that allowance is billable, and the spending limit is not a guaranteed invoice cap. The account owner must review the actual plan and cost screen; do not add a payment method or enable paid capacity.
+
+Hostless docs: [Background workers](https://docs.hostless.cloud/app/workers), [Free tier limits](https://docs.hostless.cloud/plans/free-tier).
